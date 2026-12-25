@@ -9,8 +9,8 @@ SAFETY_EN = '''    <p class="safety">This guide is a compass, not a diagnosis. I
 '''
 
 # Match the author <p> line and insert the safety <p> right after it.
-FR_AUTHOR = '<p class="author">Dr FENOHASINA T.J. Felicien — Psychiatre</p>\n'
-EN_AUTHOR = '<p class="author">Dr FENOHASINA T.J. Felicien — Psychiatrist</p>\n'
+FR_AUTHOR = '<p class="author">Dr FENOHASINA T.J. Felicien, Psychiatre</p>\n'
+EN_AUTHOR = '<p class="author">Dr FENOHASINA T.J. Felicien, Psychiatrist</p>\n'
 
 def apply(path, author_line, safety_line):
     p = pathlib.Path(path)

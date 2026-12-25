@@ -3,8 +3,8 @@ import pathlib
 EDITS_EN = [
     # --- AFFECTION ---
     ('en/needs/affection.html',
-     "Receiving love is practised, just as much as giving it — often it is even the harder of the two.</li>",
-     "Receiving love is practised, just as much as giving it — often it is even the harder of the two <em>(e.g. letting a compliment land without brushing it off, or letting someone help us without rushing to pay them back)</em>.</li>"),
+     "Receiving love is practised, just as much as giving it. Often it is even the harder of the two.</li>",
+     "Receiving love is practised, just as much as giving it. Often it is even the harder of the two <em>(e.g. letting a compliment land without brushing it off, or letting someone help us without rushing to pay them back)</em>.</li>"),
     ('en/needs/affection.html',
      'even though one sees many people.<a class="ref-anchor"',
      'even though one sees many people <em>(e.g. coming home from a lively evening with the sense of an inner absence, as if no one really saw us)</em>.<a class="ref-anchor"'),
@@ -25,14 +25,14 @@ EDITS_EN = [
 
     # --- CREATION ---
     ('en/needs/creation.html',
-     "Creating is worth practising even without recognised talent — the value lies in the act, not in how it will be received.</li>",
-     "Creating is worth practising even without recognised talent — the value lies in the act, not in how it will be received <em>(e.g. keeping a notebook no one will see, or improvising on the piano without an audience)</em>.</li>"),
+     "Creating is worth practising even without recognised talent: the value lies in the act, not in how it will be received.</li>",
+     "Creating is worth practising even without recognised talent: the value lies in the act, not in how it will be received <em>(e.g. keeping a notebook no one will see, or improvising on the piano without an audience)</em>.</li>"),
     ('en/needs/creation.html',
      "deep boredom even in a life that is objectively full.</li>",
      "deep boredom even in a life that is objectively full <em>(e.g. a smooth and outwardly successful life, with the vague sense that \"it isn't really me living it\")</em>.</li>"),
     ('en/needs/creation.html',
-     "<strong>external metrics</strong> — likes, sales, algorithms.</li>",
-     "<strong>external metrics</strong> — likes, sales, algorithms <em>(e.g. only posting a photo if it is likely to \"do well\", until you forget why you took it)</em>.</li>"),
+     "<strong>external metrics</strong>: likes, sales, algorithms.</li>",
+     "<strong>external metrics</strong>: likes, sales, algorithms <em>(e.g. only posting a photo if it is likely to \"do well\", until you forget why you took it)</em>.</li>"),
 
     # --- IDENTITY ---
     ('en/needs/identity.html',
@@ -42,8 +42,8 @@ EDITS_EN = [
      '(from family, society). Clarifying values is a well-studied lever.<a class="ref-anchor"',
      '(from family, society) <em>(e.g. asking whether "being successful" still matters once you mute the family voice that keeps repeating it)</em>. Clarifying values is a well-studied lever.<a class="ref-anchor"'),
     ('en/needs/identity.html',
-     "Showy purchases as a signal of who we are — we end up defining ourselves by what we own.</li>",
-     "Showy purchases as a signal of who we are — we end up defining ourselves by what we own <em>(e.g. piling up visible labels so others can \"guess\" who we are)</em>.</li>"),
+     "Showy purchases as a signal of who we are: we end up defining ourselves by what we own.</li>",
+     "Showy purchases as a signal of who we are: we end up defining ourselves by what we own <em>(e.g. piling up visible labels so others can \"guess\" who we are)</em>.</li>"),
 
     # --- FREEDOM (liberté) ---
     ('en/needs/freedom.html',
@@ -53,16 +53,16 @@ EDITS_EN = [
      "<strong>deciding on your own</strong>, even for minor choices, without seeking someone else's approval.</li>",
      "<strong>deciding on your own</strong>, even for minor choices, without seeking someone else's approval <em>(e.g. hesitating between two dishes at a restaurant until you have asked everyone at the table)</em>.</li>"),
     ('en/needs/freedom.html',
-     "<strong>deciding more and more on your own</strong> — start with small things.</li>",
-     "<strong>deciding more and more on your own</strong> — start with small things <em>(e.g. planning your weekend without asking anyone, then your next holiday, then a change of life without waiting for permission)</em>.</li>"),
+     "<strong>deciding more and more on your own</strong>: start with small things.</li>",
+     "<strong>deciding more and more on your own</strong>: start with small things <em>(e.g. planning your weekend without asking anyone, then your next holiday, then a change of life without waiting for permission)</em>.</li>"),
 
     # --- LEISURE (loisir) ---
     ('en/needs/leisure.html',
-     "<strong>Guilt</strong> the moment you stop — rest itself becomes a performance.</li>",
-     "<strong>Guilt</strong> the moment you stop — rest itself becomes a performance <em>(e.g. running through the to-do list in bed on Sunday morning, or \"just checking\" work email on holiday)</em>.</li>"),
+     "<strong>Guilt</strong> the moment you stop: rest itself becomes a performance.</li>",
+     "<strong>Guilt</strong> the moment you stop: rest itself becomes a performance <em>(e.g. running through the to-do list in bed on Sunday morning, or \"just checking\" work email on holiday)</em>.</li>"),
     ('en/needs/leisure.html',
-     'from work outside hours — beyond simply being physically absent.<a class="ref-anchor"',
-     'from work outside hours — beyond simply being physically absent <em>(e.g. not opening your laptop on a day off, even "just five minutes")</em>.<a class="ref-anchor"'),
+     'from work outside hours, beyond simply being physically absent.<a class="ref-anchor"',
+     'from work outside hours, beyond simply being physically absent <em>(e.g. not opening your laptop on a day off, even "just five minutes")</em>.<a class="ref-anchor"'),
     ('en/needs/leisure.html',
      "<strong>Over-planned holidays</strong> that leave no real room to unwind.</li>",
      "<strong>Over-planned holidays</strong> that leave no real room to unwind <em>(e.g. ticking off three countries in two weeks with a to-do list of monuments to see)</em>.</li>"),
@@ -86,8 +86,8 @@ EDITS_EN = [
      "<strong>regular routines</strong> (hours, places, small rituals) that create an inner sense of safety.</li>",
      "<strong>regular routines</strong> (hours, places, small rituals) that create an inner sense of safety <em>(e.g. the same wake-up, the same breakfast, the same morning commute)</em>.</li>"),
     ('en/needs/protection.html',
-     "<strong>asking, receiving, leaning</strong> on others when needed — that is a sign of maturity, not weakness.</li>",
-     "<strong>asking, receiving, leaning</strong> on others when needed — that is a sign of maturity, not weakness <em>(e.g. letting a friend help carry a box at moving day, or admitting you need professional support without treating it as a defeat)</em>.</li>"),
+     "<strong>asking, receiving, leaning</strong> on others when needed: that is a sign of maturity, not weakness.</li>",
+     "<strong>asking, receiving, leaning</strong> on others when needed: that is a sign of maturity, not weakness <em>(e.g. letting a friend help carry a box on moving day, or admitting you need professional support without treating it as a defeat)</em>.</li>"),
 
     # --- SUBSISTENCE ---
     ('en/needs/subsistence.html',
