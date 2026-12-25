@@ -2,10 +2,10 @@
 import pathlib
 import re
 
-SAFETY_FR = '''    <p class="safety">Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24/7, gratuit).</p>
+SAFETY_FR = '''    <p class="safety">Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24/7, gratuit). Danger immédiat&nbsp;: <strong>15</strong> ou <strong>112</strong>.</p>
 '''
 
-SAFETY_EN = '''    <p class="safety">This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country.</p>
+SAFETY_EN = '''    <p class="safety">This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe).</p>
 '''
 
 # Match the author <p> line and insert the safety <p> right after it.
