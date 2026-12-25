@@ -20,8 +20,8 @@ SRC = ROOT / 'src'
 # --- Configuration ---------------------------------------------------------
 
 BASE_URL = 'https://example.com'  # kept in sync by scripts/set_base_url.py
-AUTHOR_FR = 'Dr FENOHASINA T.J. Felicien — Psychiatre'
-AUTHOR_EN = 'Dr FENOHASINA T.J. Felicien — Psychiatrist'
+AUTHOR_FR = 'Dr FENOHASINA T.J. Felicien, Psychiatre'
+AUTHOR_EN = 'Dr FENOHASINA T.J. Felicien, Psychiatrist'
 
 # FR slug -> EN slug mapping (paired pages).
 SLUG_PAIRS_FR_EN = {
@@ -131,7 +131,7 @@ def rel_from(from_path: str, to_path: str) -> str:
 
 def prefix_for(out_path: str) -> str:
     """Returns '', '../', '../../' based on nesting depth of out_path.
-    Used for asset paths (favicon, styles, main.js — all at the repo root)."""
+    Used for asset paths (favicon, styles, main.js: all at the repo root)."""
     depth = len(pathlib.PurePosixPath(out_path).parts) - 1
     return '../' * depth
 
