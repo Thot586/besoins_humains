@@ -1,0 +1,660 @@
+{
+  "textes": {
+    "site": "Fundamental human needs",
+    "auteur": "Dr FENOHASINA T.J. Felicien, Psychiatrist",
+    "nav": {
+      "accueil": "The 9 needs",
+      "comprendre": "Understand",
+      "sources": "Sources",
+      "imprimer": "Print",
+      "theme": "Change theme",
+      "langue": "Language",
+      "contenu": "Skip to content",
+      "precedent": "Previous need",
+      "suivant": "Next need",
+      "tous": "See the 9 needs"
+    },
+    "accueil": {
+      "titre": "The 9 human needs",
+      "chapo": "Eating, loving, understanding, choosing. The economist Manfred Max-Neef described 9 needs, shared by everyone.[[maxneef1991]] This guide helps you see what nourishes you and what you lack.",
+      "bouton": "See the 9 needs",
+      "bouton2": "Understand the idea",
+      "alt_image": "9 objects on 9 linked bases: a meal, an umbrella, a deckchair, a letter, a round table, a mirror, a book, an easel, an open cage.",
+      "idees_titre": "3 ideas to start",
+      "idees": [
+        [
+          "Everyone has the same needs.",
+          "What changes is how we meet them: from one person, time or culture to another.[[maxneef1992]]"
+        ],
+        [
+          "None comes before the others.",
+          "With one exception: staying alive.[[maxneef1992]]"
+        ],
+        [
+          "One answer can feed several needs.",
+          "An educational game, for example: you relax, you understand, you invent.[[maxneef1992]]"
+        ]
+      ],
+      "liste_titre": "Which need speaks to you?",
+      "liste_chapo": "Under each need, a sentence people sometimes tell themselves when it is missing. If it speaks to you, open the page.",
+      "liste_note": "The 3 groups are this guide's own choice, to help you find your way."
+    },
+    "groupes": {
+      "corps": [
+        "Settle",
+        "body, safety, rest"
+      ],
+      "autres": [
+        "Connect",
+        "close ones, the group, oneself among others"
+      ],
+      "agir": [
+        "Move forward",
+        "learn, invent, choose"
+      ]
+    },
+    "besoin": {
+      "apporte": "What it brings",
+      "signes": "Signs that it is missing",
+      "signes_note": "One sign alone proves nothing. If it lasts or worries you, talk to a doctor.",
+      "nourrit": "What feeds it",
+      "trompe": "What only seems to help",
+      "trompe_note": "These answers give the feeling of meeting the need, without meeting it. Max-Neef calls them pseudo-satisfiers. The examples are this guide's own choice.",
+      "premier_pas": "A first step",
+      "liens": "It often goes with",
+      "sources": "Sources for this page",
+      "dans_page": "On this page"
+    },
+    "comprendre": {
+      "titre": "One need, many answers",
+      "description": "Understand the difference between a need and an answer, recognise the answers that nourish, and take stock.",
+      "chapo": "The need does not change. Our answers do. Some nourish. Others only seem to.",
+      "parties": [
+        {
+          "id": "difference",
+          "titre": "The need and the answer",
+          "texte": [
+            "Food and shelter are not needs. They are answers to a need: subsistence.[[maxneef1992]]",
+            "Max-Neef calls these answers <strong>satisfiers</strong>: a gesture, a relationship, an institution, an object. The same need can have very different answers. It can also go unanswered."
+          ]
+        },
+        {
+          "id": "force",
+          "titre": "A lack, and also a strength",
+          "texte": [
+            "We feel a need when it is missing. It also sets us in motion.[[maxneef1992]] The need to understand drives us to learn. The need for affection draws us to others."
+          ]
+        },
+        {
+          "id": "cinq",
+          "titre": "5 kinds of answers",
+          "texte": [
+            "Not all answers are equal. Max-Neef describes 5 kinds. The examples come from his tables.[[maxneef1992]]"
+          ]
+        }
+      ],
+      "legende": {
+        "vise": "need targeted",
+        "nourrit": "also fed",
+        "gene": "hindered"
+      },
+      "sortes": [
+        {
+          "nom": "It feeds several needs",
+          "terme": "synergic",
+          "exemple": "An association where everyone decides",
+          "vise": [
+            "participation"
+          ],
+          "nourrit": [
+            "protection",
+            "affection",
+            "loisir",
+            "creation",
+            "identite",
+            "liberte"
+          ],
+          "gene": []
+        },
+        {
+          "nom": "It feeds a single need",
+          "terme": "singular",
+          "exemple": "A sports show",
+          "vise": [
+            "loisir"
+          ],
+          "nourrit": [],
+          "gene": []
+        },
+        {
+          "nom": "It stifles others",
+          "terme": "inhibiting",
+          "exemple": "An over-protective family",
+          "vise": [
+            "protection"
+          ],
+          "nourrit": [],
+          "gene": [
+            "affection",
+            "comprehension",
+            "participation",
+            "loisir",
+            "identite",
+            "liberte"
+          ]
+        },
+        {
+          "nom": "It only seems to help",
+          "terme": "pseudo-satisfier",
+          "exemple": "Objects that display success",
+          "note": "The feeling fades, the need remains.",
+          "vise": [
+            "identite"
+          ],
+          "nourrit": [],
+          "gene": []
+        },
+        {
+          "nom": "It destroys",
+          "terme": "violator or destructor",
+          "exemple": "Censorship, in the name of safety",
+          "note": "Even the targeted need is not met.",
+          "vise": [
+            "protection"
+          ],
+          "nourrit": [],
+          "gene": [
+            "comprehension",
+            "participation",
+            "loisir",
+            "creation",
+            "identite",
+            "liberte"
+          ]
+        }
+      ],
+      "retenir": "To remember: look for answers that feed several needs at once.",
+      "point": {
+        "titre": "Take stock",
+        "texte": "Take one need at a time. There is no score and no right result.",
+        "questions": [
+          "What already feeds it?",
+          "What only seems to help?",
+          "What small step this week?"
+        ],
+        "bouton": "Print the grid",
+        "colonne": "Need"
+      },
+      "limites": {
+        "titre": "Limits",
+        "texte": "This list helps you think. It is not a test or a validated measuring tool. Max-Neef designed it for groups and local communities. This guide also applies it to each person's life."
+      }
+    },
+    "sources": {
+      "titre": "Sources and method"
+    },
+    "securite": "This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe)."
+  },
+  "besoins": {
+    "subsistance": {
+      "page": "en/needs/subsistence.html",
+      "nom": "Subsistence",
+      "sous_titre": "Inhabiting the body with care",
+      "texte": "The body carries everything we live. Sleeping well, eating well, moving regularly: this is the base on which everything else rests. Not a performance, but a daily care. When we neglect it, everything else becomes harder.",
+      "description": "Subsistence: inhabiting the body with care, so that attention remains free for what matters.",
+      "apporte": [
+        "A body that is well supports <strong>clearer attention, better memory, better-regulated emotions</strong>. When it falters, everything else becomes fuzzier.[[mcewen2007]]",
+        "Regular sleep, sufficient meals and daily movement free up energy for what matters most.",
+        "Health is not a goal in itself. It helps you live what matters. It also depends on housing, work and income.[[marmot2020]]",
+        "Quiet consistency is worth more than heroic bursts we cannot keep up."
+      ],
+      "signes": [
+        "<strong>Lasting fatigue</strong> that rest does not erase <em>(e.g. sleeping twelve hours on a Saturday and waking up just as drained)</em>.",
+        "Attention that scatters; even small decisions feel heavy.",
+        "Irritability without clear reason, unstable mood, unexplained body aches.",
+        "Loss of appetite for life, even for things you usually enjoy. If this lasts 2 weeks, see a doctor. It may be depression.[[simon2024]]"
+      ],
+      "nourrit": [
+        "<strong>Keep regular sleep hours</strong>: go to bed and get up at roughly the same times, cool bedroom, low light in the evening. Regularity matters. So does duration: 7 to 9 hours a night for an adult, 7 to 8 hours after age 65.[[hirshkowitz2015]]",
+        "Draw inspiration from a Mediterranean-style diet (vegetables, fruit, whole grains, olive oil, fish), as a flexible frame, not a rigid rule.",
+        "<strong>Move every day</strong>. Regular activity (even moderate, even in short bouts: walking, stairs, cycling) is linked to a longer life. Regularity counts more than performance.[[ekelund2019]]",
+        "Lasting, unexplained fatigue deserves a medical opinion. The body often speaks before words do."
+      ],
+      "trompe": [
+        "<strong>Piling up supplements</strong> instead of caring for the basics (sleep, meals, movement).",
+        "<strong>Repeated diets</strong> that lose and regain weight: often ineffective long-term, emotionally draining.",
+        "Discipline so strict that it forgets the simple pleasure of inhabiting a body.",
+        "Constantly tracking one's own data (steps, sleep, heart rate) like a dashboard <em>(e.g. checking step or sleep stats ten times a day, until measurement replaces the felt sense)</em>. The body becomes an object to optimise, and life retreats."
+      ],
+      "liens": [
+        {
+          "vers": "protection",
+          "raison": "Shared bodily foundations"
+        },
+        {
+          "vers": "loisir",
+          "raison": "Balance of effort &amp; recovery"
+        }
+      ],
+      "groupe": "corps",
+      "image": "repas",
+      "alt_image": "A bowl of soup with its spoon. Bread with one slice cut. A jug of water.",
+      "signe_court": "The tiredness stays, even after rest.",
+      "premier_pas": "Tonight, go to bed at the same time as last night. Tomorrow, walk a little, even for 10 minutes."
+    },
+    "protection": {
+      "page": "en/needs/protection.html",
+      "nom": "Protection",
+      "sous_titre": "Inner safety, a base for exploration",
+      "texte": "Feeling safe means living in a predictable world, free of lasting threat. This safety is not a wall that confines: it is a base that lets us explore, love, take chosen risks. It is built in early bonds and maintained throughout life.",
+      "description": "Protection: inner safety as a base for exploration and connection.",
+      "apporte": [
+        "Feeling safe inside <strong>opens</strong> us up: we become curious, we trust, we truly rest.[[elliot2003]]",
+        "The way adults experience love is linked to their attachment style.[[hazan1987]]",
+        "A predictable daily frame frees attention for what really matters.",
+        "Going through a hardship and recovering does not mean we were not hurt: it means we have the capacity to get moving again.[[southwick2014]]"
+      ],
+      "signes": [
+        "<strong>Feeling on alert all the time</strong>, even when the situation is objectively safe <em>(e.g. flinching at the smallest noise at home, staying \"on watch\" even on a Sunday with nothing planned)</em>.",
+        "A need to control everything around us (those close, the environment) to feel at ease.",
+        "Difficulty delegating, trusting, accepting the help offered.",
+        "Fragile sleep, frequent awakenings, nightmares, a sense of being always \"on alert\"."
+      ],
+      "nourrit": [
+        "Build <strong>regular routines</strong> (hours, places, small rituals) that create an inner sense of safety <em>(e.g. the same wake-up, the same breakfast, the same morning commute)</em>.",
+        "Learn to tell real present threats from fears that come from the past (long work, often done with a professional).",
+        "Prove to oneself, step by step, that one is capable, by taking on small challenges suited to one's current level.[[bandura1997]]",
+        "Accept <strong>asking, receiving, leaning</strong> on others when needed: that is a sign of maturity, not weakness <em>(e.g. letting a friend help carry a box on moving day, or admitting you need professional support without treating it as a defeat)</em>."
+      ],
+      "trompe": [
+        "<strong>Piling up more and more things</strong> to calm a fear. Savings or insurance do protect you. Endless hoarding does not calm the fear.",
+        "<strong>Isolating preemptively</strong> to avoid any vulnerability.",
+        "Trying to control everyone around us: it creates an illusion of safety, but damages the bond.",
+        "Plunging into work to stop feeling the anxiety."
+      ],
+      "liens": [
+        {
+          "vers": "subsistance",
+          "raison": "Shared bodily foundations"
+        },
+        {
+          "vers": "affection",
+          "raison": "Safety through attachment"
+        }
+      ],
+      "groupe": "corps",
+      "image": "parapluie",
+      "alt_image": "A large open umbrella. Its curved handle is light red. Underneath, a pair of rain boots.",
+      "signe_court": "I stay on my guard, even when all is calm.",
+      "premier_pas": "Pick one moment of the day. Do it every day at the same time, in the same place."
+    },
+    "loisir": {
+      "page": "en/needs/leisure.html",
+      "nom": "Leisure",
+      "sous_titre": "Doing nothing useful, with care",
+      "texte": "Playing, daydreaming, letting the mind wander. True leisure is not a way to work better afterwards, nor work carried on in disguise: it is time without purpose in which life is tasted directly.",
+      "description": "Leisure: doing nothing useful, with care. Time without purpose, so that life may be felt directly.",
+      "apporte": [
+        "<strong>Switching off</strong> from work in free time is linked to better well-being.[[sonnentag2007]]",
+        "The quality of rest matters, not only its length. A calm Sunday can be more restful than a tense week.",
+        "<abbr title=\"Activity with no external goal or imposed rule, played for its own sake (it may feed creativity).\">Free play</abbr> and sometimes boredom can feed creativity.",
+        "Knowing how to slow down is a skill, not laziness: it is learned, and it can also be forgotten."
+      ],
+      "signes": [
+        "<strong>Guilt</strong> the moment you stop: rest itself becomes a performance <em>(e.g. running through the to-do list in bed on Sunday morning, or \"just checking\" work email on holiday)</em>.",
+        "Staying exhausted even after holidays.",
+        "Constantly scrolling as if it were rest: often, it does not restore you.",
+        "Trying to make every leisure useful or productive: goals and metrics invading free time."
+      ],
+      "nourrit": [
+        "<strong>Detach mentally</strong> from work outside hours, beyond simply being physically absent <em>(e.g. not opening your laptop on a day off, even \"just five minutes\")</em>.[[sonnentag2007]]",
+        "Treat free time as a non-negotiable priority, not a variable adjusted by what is left over.",
+        "Identify what truly rests you. Contact with nature improves mood, according to several studies.[[mcmahan2015]]",
+        "Turn off notifications and drop constant availability: attention is a limited resource."
+      ],
+      "trompe": [
+        "<strong>Over-planned holidays</strong> that leave no real room to unwind <em>(e.g. ticking off three countries in two weeks with a to-do list of monuments to see)</em>.",
+        "Using only alcohol and screens to switch off.",
+        "Highly competitive games that exhaust rather than relax.",
+        "Filling every minute with content to never meet oneself alone."
+      ],
+      "liens": [
+        {
+          "vers": "subsistance",
+          "raison": "Bodily recovery"
+        },
+        {
+          "vers": "creation",
+          "raison": "Incubation &amp; free play"
+        }
+      ],
+      "groupe": "corps",
+      "image": "transat",
+      "alt_image": "A wooden deckchair with striped cloth. Beside it, a small table with a glass, and a hat on the ground.",
+      "signe_court": "I feel guilty as soon as I stop.",
+      "premier_pas": "Set aside one hour this week, with no goal and no screen."
+    },
+    "affection": {
+      "page": "en/needs/affection.html",
+      "nom": "Affection",
+      "sous_titre": "Loving and letting oneself be loved",
+      "texte": "Loving and feeling loved is no luxury. The quality of your bonds matters for your health and your taste for life. A few deep relationships matter a lot. Varied ties matter too.",
+      "description": "Affection: loving and letting oneself be loved, in a few deep relationships.",
+      "apporte": [
+        "A deep bond <strong>gives meaning</strong>: it connects us to someone who knows who we are, to whom we speak, and to whom we are missed when absent.[[baumeister1995]]",
+        "The quality of our relationships changes how stress moves through us.[[uchino2006]]",
+        "Receiving love is practised, just as much as giving it. Sometimes it is even the harder of the two <em>(e.g. letting a compliment land without brushing it off, or letting someone help us without rushing to pay them back)</em>.",
+        "Strong social ties are linked to a longer life. The gap is close to that between smoking and quitting. This comes from studies of over 300,000 people.[[holtlunstad2010]]"
+      ],
+      "signes": [
+        "<strong>Feeling lonely</strong> even though one sees many people <em>(e.g. coming home from a lively evening with the sense of an inner absence, as if no one really saw us)</em>.[[cacioppo2010]]",
+        "Difficulty welcoming the affection received, as if it were not meant for us.",
+        "Endlessly seeking validation, without really investing in return.",
+        "Always feeling worn out by relationships, or avoiding them in advance out of fear."
+      ],
+      "nourrit": [
+        "Understand one's own <abbr title=\"From Bowlby and Ainsworth's work: the way we relate is shaped partly early in life. It tends to replay later, and can change.\"><strong>attachment style</strong></abbr> (more secure, anxious, or avoidant) to better recognise one's reactions in relationships.[[hazan1987]]",
+        "Give time to <strong>a few deep relationships</strong>. Keep lighter ties too: neighbours, groups, activities.",
+        "Dare to show a fragility, but only with someone who can receive it without judging.",
+        "Reduce the invisible barriers: overstuffed calendars, screens everywhere, attention constantly interrupted <em>(e.g. leaving the phone in another room during a visit)</em>."
+      ],
+      "trompe": [
+        "Piling up <strong>online contacts</strong> without ever building a deep bond.",
+        "Relying on a single person and letting friends and family drop away.",
+        "Stringing together relationships without ever committing: intimacy stays forever postponed.",
+        "Replacing concrete bonds with attachment to a cause, an abstract group, or an admired figure seen from afar."
+      ],
+      "liens": [
+        {
+          "vers": "protection",
+          "raison": "Secure attachment"
+        },
+        {
+          "vers": "participation",
+          "raison": "Bonds and belonging"
+        }
+      ],
+      "groupe": "autres",
+      "image": "lettre",
+      "alt_image": "An open envelope with a written letter. A light red heart-shaped seal. A flower.",
+      "signe_court": "I feel lonely, even with people around.",
+      "premier_pas": "Get in touch with someone who matters. Leave your phone aside while you talk."
+    },
+    "participation": {
+      "page": "en/needs/participation.html",
+      "nom": "Participation",
+      "sous_titre": "Contributing, holding a role",
+      "texte": "Belonging to a group and holding a role recognised by others, however modest. When a big personal goal fades or ends, contributing to something larger than oneself can give the next direction, not to shine, but to be useful together.",
+      "description": "Participation: contributing, holding a recognised role, belonging to a collective.",
+      "apporte": [
+        "Active belonging <strong>anchors</strong> you in a place. Where more people join groups, there are fewer deaths.[[kawachi1997]] This link does not prove a cause.",
+        "Volunteering is linked to better mood.[[jenkinson2013]] The evidence is still limited.",
+        "Holding a role recognised by others gives our identity something concrete to hold on to.",
+        "<abbr title=\"Balance over time between giving, receiving, and returning, not instant bookkeeping, but sustained trust.\">Reciprocity</abbr> (giving, receiving, coming back to others) is the cement that holds bonds over time."
+      ],
+      "signes": [
+        "Feeling <strong>useless</strong> and on the margin, even when surrounded by others <em>(e.g. at work or in the family, feeling that everything would keep running just the same without us)</em>. Unemployment, for example, weighs on mental health.[[paul2009]]",
+        "Cynicism and disengagement from public life, born of repeated disappointments.",
+        "Difficulty investing long-term in a collective project.",
+        "Seeking belonging in extreme groups that want to absorb everything about us."
+      ],
+      "nourrit": [
+        "Choose a commitment that matches your <strong>core values</strong>, not just any engagement <em>(e.g. giving time to a cause that genuinely moves you, rather than to whichever one is in the news that week)</em>.",
+        "Accept gradual, concrete responsibilities, at the scale of one's own life.",
+        "Cultivate reliability and reciprocity: show up again and again, rather than flaring briefly.",
+        "Connect your action to a purpose bigger than yourself, without asking it to save the world."
+      ],
+      "trompe": [
+        "<strong>Passive online belonging</strong>: consuming without ever giving anything back <em>(e.g. being a member of dozens of online groups without ever having posted a single message)</em>.",
+        "Joining a rigid ideology to find meaning there: belonging becomes more important than thinking.",
+        "Passively following influencers or closed communities, without ever holding an active role.",
+        "Constantly criticising as the only form of engagement, without ever stepping into action oneself."
+      ],
+      "liens": [
+        {
+          "vers": "affection",
+          "raison": "Bonds &amp; belonging"
+        },
+        {
+          "vers": "identite",
+          "raison": "Role &amp; recognition"
+        }
+      ],
+      "groupe": "autres",
+      "image": "tablee",
+      "alt_image": "A round table with 6 chairs around it. One light red chair is pulled out. Cups and a large sheet of paper.",
+      "signe_court": "I feel useless, on the sidelines.",
+      "premier_pas": "Offer one specific kind of help to a group near you. A small task is enough."
+    },
+    "identite": {
+      "page": "en/needs/identity.html",
+      "nom": "Identity",
+      "sous_titre": "Continuity and coherence of self",
+      "texte": "A continuity with oneself, a stable value, a coherence between what we think and what we do. After a big goal, an identity built only on performance can waver: we then have to find what remains once the role fades. That is sometimes where life begins again.",
+      "description": "Identity: continuity and coherence of self, what remains once the role fades.",
+      "apporte": [
+        "<strong>Coherence</strong> between one's values and one's actions feeds meaning day after day.[[ryandeci2017]]",
+        "Telling one's own life story (past, present, future) builds identity: it is told, reshaped, refined over time.[[mcadams2001]]",
+        "Being kind to oneself <abbr title=\"Treating oneself with the kindness one would offer a struggling friend (Kristin Neff).\">(self-compassion)</abbr> can be learned. Therapies that teach it reduce anxiety and depression, though no more than other care.[[wilson2019]]",
+        "Learning to recognise oneself <strong>without depending on others' approval</strong>, a lifelong task."
+      ],
+      "signes": [
+        "<strong>A sense of identity emptiness</strong>, instability of self, sometimes after a loss or a big achievement <em>(e.g. landing the dream job and no longer knowing who you are without that project, or losing a loved one and feeling a part of yourself disappear with them)</em>.",
+        "Adapting to each person like a chameleon, until one no longer knows who one is.",
+        "Being very sensitive to even small criticism, dwelling on it long after.[[crocker2003]]",
+        "Instability in major life choices; decisions questioned endlessly."
+      ],
+      "nourrit": [
+        "Distinguish <strong>one's true values</strong> (those that really belong to us) from values we adopted without choosing (from family, society) <em>(e.g. asking whether \"being successful\" still matters once you mute the family voice that keeps repeating it)</em>. Clarifying values may help, according to laboratory studies.[[ryandeci2017]][[levin2012]]",
+        "Act in line with one's values without waiting for outside approval, even when no one is watching.",
+        "Practise self-compassion regularly: speak to yourself as you would speak to a dear friend.",
+        "Build an <strong>integrated life story</strong> in which every chapter has its place, including the failures."
+      ],
+      "trompe": [
+        "Identity that depends entirely on <strong>others' recognition</strong>: success, applause, the gaze.",
+        "Showy purchases as a signal of who we are: we end up defining ourselves by what we own <em>(e.g. piling up visible labels so others can \"guess\" who we are)</em>.",
+        "Comparing oneself downward to feel better at someone else's expense.",
+        "Clinging to a rigid ideology to avoid doubt: certainty replaces reflection."
+      ],
+      "liens": [
+        {
+          "vers": "liberte",
+          "raison": "Coherence values &amp; actions"
+        },
+        {
+          "vers": "participation",
+          "raison": "Social recognition"
+        }
+      ],
+      "groupe": "autres",
+      "image": "miroir",
+      "alt_image": "An oval mirror on a small cabinet with a drawer. In front, a brush is reflected in the glass.",
+      "signe_court": "I no longer really know who I am.",
+      "premier_pas": "Write down 3 things that matter to you. Ask yourself whether they really come from you."
+    },
+    "comprehension": {
+      "page": "en/needs/understanding.html",
+      "nom": "Understanding",
+      "sous_titre": "Learning, mastering, comprehending",
+      "texte": "Learning, understanding, becoming good in a field. The meaning of things also passes through the effort of understanding them: not only the world, but also what we do within it. Competence patiently built sustains engagement.",
+      "description": "Understanding: learning, mastering, comprehending so as to gain a foothold in the world.",
+      "apporte": [
+        "Learning gives us <strong>a foothold</strong> on the world: it becomes less threatening, more habitable.[[bandura1997]]",
+        "Feeling competent feeds confidence and engagement, without constant need for outside encouragement.[[vansteenkiste2020]]",
+        "That state of being <strong>totally absorbed</strong> in a task, both focused and happy (called <abbr title=\"Psychologist Csikszentmihalyi's term: optimal experience where a challenge just matched to one's skill makes effort and time disappear.\">\"flow\"</abbr>), can signal that an activity suits you.[[csikszentmihalyi1990]]",
+        "Taking time to go deep into one field helps you feel competent in it."
+      ],
+      "signes": [
+        "<strong>Putting everything off</strong>, becoming unable to decide <em>(e.g. scrolling through online courses for weeks without ever enrolling in one)</em>. Putting things off often serves to escape a bad feeling in the moment.[[sirois2013]]",
+        "Perfectionism that blocks even the attempt.",
+        "Feeling like an impostor; giving up at the first difficulty.",
+        "Curiosity gone out: everything becomes grey."
+      ],
+      "nourrit": [
+        "<strong>Practise regularly with immediate feedback</strong> on what you do (corrections, guidance). Ericsson showed the importance of this kind of practice; later meta-analyses qualified it: its effect varies by domain.[[ericsson1993]][[macnamara2014]]",
+        "Choose a task a little above your level, with help if needed. Neither too easy nor too hard. This right level shifts over time <em>(e.g. learning a piece a notch above your current level, rather than the virtuoso piece that makes you quit at the first bar)</em>.[[vygotsky1978]]",
+        "Accept <strong>being bad at the start</strong>: it is a normal stage, not proof you cannot succeed.",
+        "Celebrate progress rather than only the final result."
+      ],
+      "trompe": [
+        "<strong>Collecting diplomas and certificates</strong> without really practising what they certify.",
+        "Passively watching videos or short content without ever engaging actively.",
+        "Comparing oneself to impossible standards: it paralyses any attempt.",
+        "Believing you must wait for motivation to start <em>(e.g. telling yourself \"I'll get to it once I'm ready\", while five clumsy minutes would be enough to get the wheel turning)</em>. Motivation often comes through action."
+      ],
+      "liens": [
+        {
+          "vers": "creation",
+          "raison": "Mastery &amp; expression"
+        },
+        {
+          "vers": "liberte",
+          "raison": "Cognitive agency"
+        }
+      ],
+      "groupe": "agir",
+      "image": "connaissances",
+      "alt_image": "An open book, with cards and balls linked by rods rising from it.",
+      "signe_court": "I keep putting everything off.",
+      "premier_pas": "Choose just one thing to learn. Start today, for 5 minutes."
+    },
+    "creation": {
+      "page": "en/needs/creation.html",
+      "nom": "Creation",
+      "sous_titre": "Inventing, expressing, producing",
+      "texte": "Creating, inventing, producing. Creating is worth doing for its own sake, not for the outcome. It opens a path when performance no longer suffices: a way to inhabit the world without needing to win anything.",
+      "description": "Creation: inventing, expressing, producing. A path that opens when performance is no longer enough.",
+      "apporte": [
+        "Creating is a <strong>personal way of inhabiting</strong> the world, leaving a mark, without claiming to speak for all.",
+        "The happy concentration of creating can be enough, whatever the result.[[csikszentmihalyi1990]]",
+        "Writing about what you have lived through can help a little. The measured effect is small.[[pennebaker1997]][[frattaroli2006]]",
+        "Creating is worth practising even without recognised talent: the value lies in the act, not in how it will be received <em>(e.g. keeping a notebook no one will see, or improvising on the piano without an audience)</em>."
+      ],
+      "signes": [
+        "A sense of <strong>inner emptiness</strong>, deep boredom even in a life that is objectively full <em>(e.g. a smooth and outwardly successful life, with the vague sense that \"it isn't really me living it\")</em>.",
+        "Difficulty putting into words or expressing what we feel inside.",
+        "Consuming culture passively without ever producing anything oneself.",
+        "Perfectionism that blocks everything before we have even started."
+      ],
+      "nourrit": [
+        "<strong>Practise regularly without judging yourself</strong>: keep a journal, sketch, improvise, cook, take photos.",
+        "Separate creation from outside evaluation: create first for yourself, only then for an audience.",
+        "Set aside each week a protected, non-negotiable time to create.",
+        "Accept making \"bad work\": it is a necessary stage, and where the good begins."
+      ],
+      "trompe": [
+        "Creating while chasing <strong>external metrics</strong>: likes, sales, algorithms <em>(e.g. only posting a photo if it is likely to \"do well\", until you forget why you took it)</em>.",
+        "Waiting passively for inspiration: it tends to arrive in the act, rarely before.",
+        "Comparing oneself to professionals when what we are looking for is not the same as theirs.",
+        "Over-constraining oneself with performance goals that kill the pleasure of making."
+      ],
+      "liens": [
+        {
+          "vers": "comprehension",
+          "raison": "Mastery &amp; expression"
+        },
+        {
+          "vers": "loisir",
+          "raison": "Free play &amp; flow"
+        }
+      ],
+      "groupe": "agir",
+      "image": "chevalet",
+      "alt_image": "A wooden easel holds a canvas in progress. In front, a paint palette and a pot of brushes.",
+      "signe_court": "I am bored, even when my days are full.",
+      "premier_pas": "Make something small with your hands, just for yourself. Show it to no one."
+    },
+    "liberte": {
+      "page": "en/needs/freedom.html",
+      "nom": "Freedom",
+      "sous_titre": "Acting on one's own values",
+      "texte": "Being the real driver of one's own life. Choosing in line with one's values, not out of mere reaction. Freedom is not escaping every commitment: it is engaging one's days with discernment, saying yes and no from oneself.",
+      "description": "Freedom: being the causal agent of one's own life, choosing according to one's own values.",
+      "apporte": [
+        "Autonomy as <strong>inner coherence</strong>, not absolute independence from everyone.[[ryandeci2017]][[vansteenkiste2020]]",
+        "Acting on one's own values is a richer freedom than the mere absence of constraint. Economist Amartya Sen speaks of <abbr title=\"In Amartya Sen: the concrete possibilities to lead a life one has reason to value (capability approach).\">\"real freedoms\"</abbr>: actually being able to lead the life you find good.[[sen1999]]",
+        "Inner freedom can be built through small decisions repeated over time <em>(e.g. starting by saying no to a drink you don't want, then to a meeting that doesn't concern you, then to a project you didn't really choose)</em>.",
+        "Being able to say no <strong>opens</strong> the capacity to truly say yes. Without it, every yes stays ambiguous."
+      ],
+      "signes": [
+        "Difficulty <strong>deciding on your own</strong>, even for minor choices, without seeking someone else's approval <em>(e.g. hesitating between two dishes at a restaurant until you have asked everyone at the table)</em>.",
+        "Resentment towards figures of authority: they decide, one endures.",
+        "Rebellion by reaction, without a personal project: one knows what one is against, not what one is for.",
+        "Passivity after ordeals that could not be controlled: this is <abbr title=\"Idea from Seligman and Maier (1967), corrected by them in 2016, based mostly on animal work.\">learned helplessness</abbr>. Passivity seems to come by itself. What is learned is that you can act on the situation.[[maier2016]]"
+      ],
+      "nourrit": [
+        "Practise <strong>deciding more and more on your own</strong>: start with small things <em>(e.g. planning your weekend without asking anyone, then your next holiday, then a change of life without waiting for permission)</em>.",
+        "Spot the contexts that reduce your autonomy (relationships, contracts, habits) and those that support it.",
+        "Develop the capacity to assert yourself in key relationships: set your limits without justifying them endlessly.",
+        "Return regularly to your values, since they shift with experience."
+      ],
+      "trompe": [
+        "<strong>Saying no to everything</strong> systematically: reaction is not freedom, it is another form of dependence.",
+        "Consumerism as fake freedom of choice: choosing among twenty brands is not choosing one's life.",
+        "Refusing every commitment in the name of freedom: freedom without commitment dissolves.",
+        "Defensive emotional independence that avoids vulnerability under the guise of autonomy."
+      ],
+      "liens": [
+        {
+          "vers": "identite",
+          "raison": "Coherence values &amp; actions"
+        },
+        {
+          "vers": "comprehension",
+          "raison": "Cognitive agency"
+        }
+      ],
+      "groupe": "agir",
+      "image": "cage",
+      "alt_image": "An old brass cage, empty, with its door wide open. A feather lies outside.",
+      "signe_court": "I find it hard to decide without others' advice.",
+      "premier_pas": "Make one small decision on your own today. Your meal, for example."
+    }
+  },
+  "sources": {
+    "maxneef1991": "<span class=\"ref-tag th\">TH</span>Max-Neef, M. A. (1991). <em>Human scale development: Conception, application and further reflections</em>. The Apex Press.",
+    "maxneef1992": "<span class=\"ref-tag th\">TH</span>Max-Neef, M. (1992). Development and human needs. In P. Ekins &amp; M. Max-Neef (Eds.), <em>Real-life economics: Understanding wealth creation</em>. Routledge. <a href=\"https://doi.org/10.4324/9780203012796\">doi:10.4324/9780203012796</a>",
+    "ryandeci2017": "<span class=\"ref-tag th\">TH</span>Ryan, R. M., &amp; Deci, E. L. (2017). <em>Self-determination theory: Basic psychological needs in motivation, development, and wellness</em>. Guilford Press.",
+    "vansteenkiste2020": "<span class=\"ref-tag th\">TH</span>Vansteenkiste, M., Ryan, R. M., &amp; Soenens, B. (2020). Basic psychological need theory: Advancements, critical themes, and future directions. <em>Motivation and Emotion</em>, <em>44</em>(1), 1-31. <a href=\"https://doi.org/10.1007/s11031-019-09818-1\">doi:10.1007/s11031-019-09818-1</a>",
+    "steger2012": "<span class=\"ref-tag th\">TH</span>Steger, M. F. (2012). Making meaning in life. <em>Psychological Inquiry</em>, <em>23</em>(4), 381-385. <a href=\"https://doi.org/10.1080/1047840X.2012.720832\">doi:10.1080/1047840X.2012.720832</a>",
+    "ryff2014": "<span class=\"ref-tag th\">TH</span>Ryff, C. D. (2014). Psychological well-being revisited: Advances in the science and practice of eudaimonia. <em>Psychotherapy and Psychosomatics</em>, <em>83</em>(1), 10-28. <a href=\"https://doi.org/10.1159/000353263\">doi:10.1159/000353263</a>",
+    "wong2011": "<span class=\"ref-tag th\">TH</span>Wong, P. T. P. (2011). Positive psychology 2.0: Towards a balanced interactive model of the good life. <em>Canadian Psychology</em>, <em>52</em>(2), 69-81. <a href=\"https://doi.org/10.1037/a0022511\">doi:10.1037/a0022511</a>",
+    "baumeister1995": "<span class=\"ref-tag th\">TH</span>Baumeister, R. F., &amp; Leary, M. R. (1995). The need to belong: Desire for interpersonal attachments as a fundamental human motivation. <em>Psychological Bulletin</em>, <em>117</em>(3), 497-529. <a href=\"https://doi.org/10.1037/0033-2909.117.3.497\">doi:10.1037/0033-2909.117.3.497</a>",
+    "southwick2014": "<span class=\"ref-tag th\">TH</span>Southwick, S. M., Bonanno, G. A., Masten, A. S., Panter-Brick, C., &amp; Yehuda, R. (2014). Resilience definitions, theory, and challenges: Interdisciplinary perspectives. <em>European Journal of Psychotraumatology</em>, <em>5</em>, 25338. <a href=\"https://doi.org/10.3402/ejpt.v5.25338\">doi:10.3402/ejpt.v5.25338</a>",
+    "sen1999": "<span class=\"ref-tag th\">TH</span>Sen, A. (1999). <em>Development as freedom</em>. Oxford University Press.",
+    "seligman2011": "<span class=\"ref-tag th\">TH</span>Seligman, M. E. P. (2011). <em>Flourish: A visionary new understanding of happiness and well-being</em>. Free Press.",
+    "huta2014": "<span class=\"ref-tag th\">TH</span>Huta, V., &amp; Waterman, A. S. (2014). Eudaimonia and its distinction from hedonia: Developing a classification and terminology for understanding conceptual and operational definitions. <em>Journal of Happiness Studies</em>, <em>15</em>(6), 1425-1456. <a href=\"https://doi.org/10.1007/s10902-013-9485-0\">doi:10.1007/s10902-013-9485-0</a>",
+    "bowlby1982": "<span class=\"ref-tag th\">TH</span>Bowlby, J. (1982). <em>Attachment and loss, Vol. 1: Attachment</em> (2nd ed.). Basic Books.",
+    "marmot2020": "<span class=\"ref-tag obs\">OBS</span>Marmot, M., Allen, J., Boyce, T., Goldblatt, P., &amp; Morrison, J. (2020). <em>Health equity in England: The Marmot Review 10 years on</em>. Institute of Health Equity. <a href=\"https://www.instituteofhealthequity.org/resources-reports/marmot-review-10-years-on\">instituteofhealthequity.org</a>",
+    "ekelund2019": "<span class=\"ref-tag ma\">MA</span>Ekelund, U., Tarp, J., Steene-Johannessen, J., et al. (2019). Dose-response associations between accelerometry measured physical activity and sedentary time and all cause mortality: Systematic review and harmonised meta-analysis. <em>BMJ</em>, <em>366</em>, l4570. <a href=\"https://doi.org/10.1136/bmj.l4570\">doi:10.1136/bmj.l4570</a>",
+    "mcewen2007": "<span class=\"ref-tag th\">TH</span>McEwen, B. S. (2007). Physiology and neurobiology of stress and adaptation: Central role of the brain. <em>Physiological Reviews</em>, <em>87</em>(3), 873-904. <a href=\"https://doi.org/10.1152/physrev.00041.2006\">doi:10.1152/physrev.00041.2006</a>",
+    "elliot2003": "<span class=\"ref-tag obs\">OBS</span>Elliot, A. J., &amp; Reis, H. T. (2003). Attachment and exploration in adulthood. <em>Journal of Personality and Social Psychology</em>, <em>85</em>(2), 317-331. <a href=\"https://doi.org/10.1037/0022-3514.85.2.317\">doi:10.1037/0022-3514.85.2.317</a>",
+    "hirshkowitz2015": "<span class=\"ref-tag th\">TH</span>Hirshkowitz, M., Whiton, K., Albert, S. M., et al. (2015). National Sleep Foundation's sleep time duration recommendations: Methodology and results summary. <em>Sleep Health</em>, <em>1</em>(1), 40-43. <a href=\"https://doi.org/10.1016/j.sleh.2014.12.010\">doi:10.1016/j.sleh.2014.12.010</a>",
+    "simon2024": "<span class=\"ref-tag th\">TH</span>Simon, G. E., Moise, N., &amp; Mohr, D. C. (2024). Management of depression in adults: A review. <em>JAMA</em>, <em>332</em>(2), 141-152. <a href=\"https://doi.org/10.1001/jama.2024.5756\">doi:10.1001/jama.2024.5756</a>",
+    "bandura1997": "<span class=\"ref-tag th\">TH</span>Bandura, A. (1997). <em>Self-efficacy: The exercise of control</em>. W. H. Freeman.",
+    "holtlunstad2010": "<span class=\"ref-tag ma\">MA</span>Holt-Lunstad, J., Smith, T. B., &amp; Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. <em>PLoS Medicine</em>, <em>7</em>(7), e1000316. <a href=\"https://doi.org/10.1371/journal.pmed.1000316\">doi:10.1371/journal.pmed.1000316</a>",
+    "holtlunstad2015": "<span class=\"ref-tag ma\">MA</span>Holt-Lunstad, J., Smith, T. B., Baker, M., Harris, T., &amp; Stephenson, D. (2015). Loneliness and social isolation as risk factors for mortality: A meta-analytic review. <em>Perspectives on Psychological Science</em>, <em>10</em>(2), 227-237. <a href=\"https://doi.org/10.1177/1745691614568352\">doi:10.1177/1745691614568352</a>",
+    "hazan1987": "<span class=\"ref-tag th\">TH</span>Hazan, C., &amp; Shaver, P. (1987). Romantic love conceptualized as an attachment process. <em>Journal of Personality and Social Psychology</em>, <em>52</em>(3), 511-524. <a href=\"https://doi.org/10.1037/0022-3514.52.3.511\">doi:10.1037/0022-3514.52.3.511</a>",
+    "uchino2006": "<span class=\"ref-tag th\">TH</span>Uchino, B. N. (2006). Social support and health: A review of physiological processes potentially underlying links to disease outcomes. <em>Journal of Behavioral Medicine</em>, <em>29</em>(4), 377-387. <a href=\"https://doi.org/10.1007/s10865-006-9056-5\">doi:10.1007/s10865-006-9056-5</a>",
+    "cacioppo2010": "<span class=\"ref-tag th\">TH</span>Hawkley, L. C., &amp; Cacioppo, J. T. (2010). Loneliness matters: A theoretical and empirical review of consequences and mechanisms. <em>Annals of Behavioral Medicine</em>, <em>40</em>(2), 218-227. <a href=\"https://doi.org/10.1007/s12160-010-9210-8\">doi:10.1007/s12160-010-9210-8</a>",
+    "kawachi1997": "<span class=\"ref-tag obs\">OBS</span>Kawachi, I., Kennedy, B. P., Lochner, K., &amp; Prothrow-Stith, D. (1997). Social capital, income inequality, and mortality. <em>American Journal of Public Health</em>, <em>87</em>(9), 1491-1498. <a href=\"https://doi.org/10.2105/AJPH.87.9.1491\">doi:10.2105/AJPH.87.9.1491</a>",
+    "jenkinson2013": "<span class=\"ref-tag ma\">MA</span>Jenkinson, C. E., Dickens, A. P., Jones, K., et al. (2013). Is volunteering a public health intervention? A systematic review and meta-analysis of the health and survival of volunteers. <em>BMC Public Health</em>, <em>13</em>, 773. <a href=\"https://doi.org/10.1186/1471-2458-13-773\">doi:10.1186/1471-2458-13-773</a>",
+    "paul2009": "<span class=\"ref-tag ma\">MA</span>Paul, K. I., &amp; Moser, K. (2009). Unemployment impairs mental health: Meta-analyses. <em>Journal of Vocational Behavior</em>, <em>74</em>(3), 264-282. <a href=\"https://doi.org/10.1016/j.jvb.2009.01.001\">doi:10.1016/j.jvb.2009.01.001</a>",
+    "csikszentmihalyi1990": "<span class=\"ref-tag th\">TH</span>Csikszentmihalyi, M. (1990). <em>Flow: The psychology of optimal experience</em>. Harper &amp; Row.",
+    "ericsson1993": "<span class=\"ref-tag th\">TH</span>Ericsson, K. A., Krampe, R. T., &amp; Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. <em>Psychological Review</em>, <em>100</em>(3), 363-406. <a href=\"https://doi.org/10.1037/0033-295X.100.3.363\">doi:10.1037/0033-295X.100.3.363</a>",
+    "macnamara2014": "<span class=\"ref-tag ma\">MA</span>Macnamara, B. N., Hambrick, D. Z., &amp; Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. <em>Psychological Science</em>, <em>25</em>(8), 1608-1618. <a href=\"https://doi.org/10.1177/0956797614535810\">doi:10.1177/0956797614535810</a> (correction, 2018: <a href=\"https://doi.org/10.1177/0956797618769891\">doi:10.1177/0956797618769891</a>)",
+    "vygotsky1978": "<span class=\"ref-tag th\">TH</span>Vygotsky, L. S. (1978). <em>Mind in society: The development of higher psychological processes</em>. Harvard University Press.",
+    "sirois2013": "<span class=\"ref-tag th\">TH</span>Sirois, F., &amp; Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: Consequences for future self. <em>Social and Personality Psychology Compass</em>, <em>7</em>(2), 115-127. <a href=\"https://doi.org/10.1111/spc3.12011\">doi:10.1111/spc3.12011</a>",
+    "pennebaker1997": "<span class=\"ref-tag th\">TH</span>Pennebaker, J. W. (1997). Writing about emotional experiences as a therapeutic process. <em>Psychological Science</em>, <em>8</em>(3), 162-166. <a href=\"https://doi.org/10.1111/j.1467-9280.1997.tb00403.x\">doi:10.1111/j.1467-9280.1997.tb00403.x</a>",
+    "frattaroli2006": "<span class=\"ref-tag ma\">MA</span>Frattaroli, J. (2006). Experimental disclosure and its moderators: A meta-analysis. <em>Psychological Bulletin</em>, <em>132</em>(6), 823-865. <a href=\"https://doi.org/10.1037/0033-2909.132.6.823\">doi:10.1037/0033-2909.132.6.823</a>",
+    "sonnentag2007": "<span class=\"ref-tag obs\">OBS</span>Sonnentag, S., &amp; Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. <em>Journal of Occupational Health Psychology</em>, <em>12</em>(3), 204-221. <a href=\"https://doi.org/10.1037/1076-8998.12.3.204\">doi:10.1037/1076-8998.12.3.204</a>",
+    "mcmahan2015": "<span class=\"ref-tag ma\">MA</span>McMahan, E. A., &amp; Estes, D. (2015). The effect of contact with natural environments on positive and negative affect: A meta-analysis. <em>The Journal of Positive Psychology</em>, <em>10</em>(6), 507-519. <a href=\"https://doi.org/10.1080/17439760.2014.994224\">doi:10.1080/17439760.2014.994224</a>",
+    "mcadams2001": "<span class=\"ref-tag th\">TH</span>McAdams, D. P. (2001). The psychology of life stories. <em>Review of General Psychology</em>, <em>5</em>(2), 100-122. <a href=\"https://doi.org/10.1037/1089-2680.5.2.100\">doi:10.1037/1089-2680.5.2.100</a>",
+    "crocker2003": "<span class=\"ref-tag th\">TH</span>Crocker, J., &amp; Wolfe, C. T. (2001). Contingencies of self-worth. <em>Psychological Review</em>, <em>108</em>(3), 593-623. <a href=\"https://doi.org/10.1037/0033-295X.108.3.593\">doi:10.1037/0033-295X.108.3.593</a>",
+    "wilson2019": "<span class=\"ref-tag ma\">MA</span>Wilson, A. C., Mackintosh, K., Power, K., &amp; Chan, S. W. Y. (2019). Effectiveness of self-compassion related therapies: A systematic review and meta-analysis. <em>Mindfulness</em>, <em>10</em>(6), 979-995. <a href=\"https://doi.org/10.1007/s12671-018-1037-6\">doi:10.1007/s12671-018-1037-6</a>",
+    "levin2012": "<span class=\"ref-tag ma\">MA</span>Levin, M. E., Hildebrandt, M. J., Lillis, J., &amp; Hayes, S. C. (2012). The impact of treatment components suggested by the psychological flexibility model: A meta-analysis of laboratory-based component studies. <em>Behavior Therapy</em>, <em>43</em>(4), 741-756. <a href=\"https://doi.org/10.1016/j.beth.2012.05.003\">doi:10.1016/j.beth.2012.05.003</a>",
+    "maier2016": "<span class=\"ref-tag th\">TH</span>Maier, S. F., &amp; Seligman, M. E. P. (2016). Learned helplessness at fifty: Insights from neuroscience. <em>Psychological Review</em>, <em>123</em>(4), 349-367. <a href=\"https://doi.org/10.1037/rev0000033\">doi:10.1037/rev0000033</a>",
+    "neff2003": "<span class=\"ref-tag th\">TH</span>Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity</em>, <em>2</em>(2), 85-101. <a href=\"https://doi.org/10.1080/15298860309032\">doi:10.1080/15298860309032</a>",
+    "kasser2002": "<span class=\"ref-tag th\">TH</span>Kasser, T. (2002). <em>The high price of materialism</em>. MIT Press."
+  }
+}
