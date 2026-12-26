@@ -1,356 +1,472 @@
-"""Static site generator for Guide Pratique Besoins Humains.
+"""Fabrique les pages du guide à partir de src/contenu/*.json et src/sources_*.html.
 
-Reads src/pages.json (manifest) and src/body/<file>.html (page bodies),
-assembles the shared shell (head, header, breadcrumb, footer) around each
-body, and writes the result to the `out` path declared in the manifest.
-
-Usage:
-    python scripts/build.py
+python3 scripts/build.py          écrit les pages et sitemap.xml
+python3 scripts/build.py --check  sort 1 si un fichier n'est pas à jour
 """
-from __future__ import annotations
-
+import html
 import json
 import pathlib
 import posixpath
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / 'src'
-
-# --- Configuration ---------------------------------------------------------
-
-BASE_URL = 'https://example.com'  # kept in sync by scripts/set_base_url.py
-AUTHOR_FR = 'Dr FENOHASINA T.J. Felicien, Psychiatre'
-AUTHOR_EN = 'Dr FENOHASINA T.J. Felicien, Psychiatrist'
-
-# FR slug -> EN slug mapping (paired pages).
-SLUG_PAIRS_FR_EN = {
-    'index': 'index',
-    'references': 'references',
-    'subsistance': 'subsistence',
-    'protection': 'protection',
-    'affection': 'affection',
-    'comprehension': 'understanding',
-    'participation': 'participation',
-    'loisir': 'leisure',
-    'creation': 'creation',
-    'identite': 'identity',
-    'liberte': 'freedom',
+BASE_URL = 'https://thot586.github.io/besoins_humains'
+LANGS = ('fr', 'en')
+DATA = {l: json.loads((ROOT / f'src/contenu/{l}.json').read_text(encoding='utf-8')) for l in LANGS}
+ROUTES = {
+    'home': {'fr': 'index.html', 'en': 'en/index.html'},
+    'understand': {'fr': 'comprendre.html', 'en': 'en/understand.html'},
+    'sources': {'fr': 'references.html', 'en': 'en/references.html'},
+    **{k: {l: DATA[l]['besoins'][k]['page'] for l in LANGS} for k in DATA['fr']['besoins']},
+}
+# Les seuls textes écrits ici : des noms lus par les lecteurs d'écran, et 1 description reprise.
+LABELS = {
+    'fr': {'source': 'Source', 'back': 'Retour au texte', 'site_nav': 'Menu du guide', 'other': 'EN, English',
+           'sources_desc': 'Références et méthodologie du guide sur les besoins humains fondamentaux.'},
+    'en': {'source': 'Source', 'back': 'Back to the text', 'site_nav': 'Guide menu', 'other': 'FR, Français',
+           'sources_desc': 'References and methodology of the guide on fundamental human needs.'},
 }
 
-L10N = {
-    'fr': {
-        'site_title': 'Besoins humains fondamentaux',
-        'skip': 'Aller au contenu',
-        'theme_label': 'Changer de thème',
-        'lang_nav_label': 'Langue',
-        'back': 'Retour',
-        'home': 'Accueil',
-        'print': 'Imprimer',
-        'print_label': 'Imprimer cette page',
-        'bc_label': 'Navigation',
-        'refs_link': 'Références',
-        'home_link': 'Accueil',
-        'author': AUTHOR_FR,
-        'safety_html': (
-            "Ce guide est une boussole, pas un diagnostic. "
-            "Si vous traversez une période difficile, parlez-en à un professionnel. "
-            "En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24/7, gratuit). Danger immédiat&nbsp;: <strong>15</strong> ou <strong>112</strong>."
-        ),
-    },
-    'en': {
-        'site_title': 'Fundamental human needs',
-        'skip': 'Skip to content',
-        'theme_label': 'Toggle theme',
-        'lang_nav_label': 'Language',
-        'back': 'Back',
-        'home': 'Home',
-        'print': 'Print',
-        'print_label': 'Print this page',
-        'bc_label': 'Navigation',
-        'refs_link': 'References',
-        'home_link': 'Home',
-        'author': AUTHOR_EN,
-        'safety_html': (
-            "This guide is a compass, not a diagnosis. "
-            "If you are going through a difficult time, "
-            "reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe)."
-        ),
-    },
+# Icônes tracées à la main, sur une grille de 24.
+ICONS = {
+    'apporte': '<path d="M3.5 17.4c5.6-.2 11.4-.1 17 0M7 17.2c.1-3 2.3-5.3 5-5.2 2.800 0 4.900 2.3 5 5.200M12 5.8v3M5.2 9.3l2 2M18.9 9.2l-2.1 2M7.500 20.700h9"/>',
+    'signes': '<path d="M5.8 3.9l1.600 15.200c.1.900.8 1.500 1.700 1.500h5.800c.9 0 1.600-.6 1.700-1.500l1.600-15.200M7.400 15.700c1.600-.9 3-.7 4.600 0 1.600.800 3 .8 4.600-.100"/>',
+    'premier_pas': '<path d="M7.6 3.4c1.800 0 2.8 2 2.700 4.400-.1 2-.7 3.200-.8 4.700H5.800c-.2-1.6-1-2.800-1-4.8 0-2.4 1.100-4.300 2.8-4.300zM5.900 15.200h3.600c.1 1.6-.6 2.7-1.8 2.7s-1.9-1.1-1.8-2.7zM16.400 7.400c1.700 0 2.8 1.900 2.8 4.300 0 2-.8 3.200-1 4.800h-3.700c-.1-1.5-.7-2.7-.8-4.700-.1-2.4.9-4.4 2.7-4.4zM14.500 19.200h3.600c.1 1.6-.6 2.700-1.8 2.700s-1.9-1.100-1.8-2.700z"/>',
+    'nourrit': '<path d="M12.100 20.400c-.2-2.800 0-5.600-.1-8.300M12 12.400c.1-3.700-2.600-6-6.800-5.700-.1 3.800 2.800 6.100 6.800 5.700zM12 10.500c0-3.500 2.700-6.2 6.800-6.100.1 4-2.700 6.300-6.800 6.100zM7.3 20.500c3.1-.2 6.300-.1 9.400 0"/>',
+    'trompe': '<path d="M9.200 6.600c3 0 5.300 2.400 5.3 5.400s-2.400 5.500-5.4 5.400c-3 0-5.300-2.400-5.300-5.400s2.400-5.400 5.4-5.400z"/><path d="M14.800 6.600c3 0 5.400 2.400 5.400 5.400s-2.4 5.400-5.4 5.400-5.300-2.4-5.3-5.400 2.300-5.4 5.3-5.400z" stroke-dasharray="1.8 3"/>',
+    'liens': '<path d="M9.300 14.700l5.400-5.400M11.200 7l1.600-1.600c1.600-1.600 4.200-1.600 5.800 0s1.6 4.200 0 5.800L17 12.800M12.800 17l-1.600 1.600c-1.6 1.6-4.200 1.6-5.8 0s-1.6-4.200 0-5.8L7 11.2"/>',
+    'sources': '<path d="M12 6.7C9.900 5 7 4.600 3.8 5.1v13.3c3.200-.500 6.100-.100 8.2 1.6 2.100-1.700 5-2.100 8.2-1.600V5.1c-3.200-.500-6.100-.100-8.2 1.6zM12 6.800v13"/>',
+    'left': '<path d="M19.500 12.100c-5-.2-10-.1-15 0M10.500 6l-6 6 6 6.100"/>',
+    'right': '<path d="M4.500 12.100c5-.2 10-.1 15 0M13.500 6l6 6-6 6.100"/>',
+    'up': '<path d="M12.100 19.5c-.2-5-.1-10 0-15M6 10.500l6-6 6.100 6"/>',
+    'moon': '<path d="M19.800 14.300A8.200 8.200 0 1 1 9.700 4.200a6.500 6.500 0 0 0 10.1 10.1z"/>',
+    'sun': '<circle cx="12" cy="12" r="4.200"/><path d="M12 2.8v2.4M12 18.8v2.400M2.8 12h2.400M18.8 12h2.400M5.500 5.500l1.700 1.700M16.8 16.8l1.700 1.700M5.500 18.500l1.700-1.700M16.8 7.2l1.700-1.700"/>',
+    'alert': '<path d="M12 3.600l8.8 15.600H3.200zM12 9.800v4.300M12 16.6v.2"/>',
+    'print': '<path d="M7 8.5V3.8h10v4.7M7 17H4.200V9h15.600v8H17M7 14h10v6.2H7z"/>',
 }
 
-LANG_GLYPH_SVG = (
-    '<svg class="lang-glyph" aria-hidden="true" viewBox="0 0 16 16" '
-    'width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3">'
-    '<circle cx="8" cy="8" r="6.5"/>'
-    '<ellipse cx="8" cy="8" rx="3" ry="6.5"/>'
-    '<path d="M1.5 8h13"/></svg>'
-)
 
-THEME_MOON_SVG = (
-    '<svg class="theme-glyph theme-glyph-moon" aria-hidden="true" viewBox="0 0 16 16" '
-    'width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" '
-    'stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7z"/></svg>'
-)
-
-THEME_SUN_SVG = (
-    '<svg class="theme-glyph theme-glyph-sun" aria-hidden="true" viewBox="0 0 16 16" '
-    'width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" '
-    'stroke-linecap="round" stroke-linejoin="round">'
-    '<circle cx="8" cy="8" r="3"/>'
-    '<path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06'
-    'M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>'
-)
-
-ANTI_FLASH_SCRIPT = (
-    "<script>\n"
-    "(function(){try{var t=localStorage.getItem('theme');"
-    "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}"
-    "catch(e){}})();\n"
-    "</script>"
-)
-
-# --- Helpers ---------------------------------------------------------------
+def icon(name, cls='icon'):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
 
 
-def pair_key(slug: str, lang: str) -> str:
-    """Return a language-agnostic key identifying a paired page."""
-    if lang == 'fr':
-        return slug
-    fr_to_en = SLUG_PAIRS_FR_EN
-    en_to_fr = {v: k for k, v in fr_to_en.items()}
-    return en_to_fr.get(slug, slug)
+def brand_mark(keys, groups):
+    """9 socles en losange, 1 rangée de la couleur de chaque groupe."""
+    cells = []
+    for n, key in enumerate(keys):
+        row, col = divmod(n, 3)
+        x, y = 16 + (col - row) * 7.6, 16 + (col + row - 2) * 7.6
+        cells.append(f'<rect class="g-{groups[key]}" x="{x - 3.5:.1f}" y="{y - 3.5:.1f}" width="7" height="7" rx="1.8" '
+                     f'transform="rotate(45 {x:.1f} {y:.1f})"/>')
+    return f'<svg class="mark" viewBox="-4 -4 40 40" aria-hidden="true">{"".join(cells)}</svg>'
 
 
-def rel_from(from_path: str, to_path: str) -> str:
-    """Relative posix path from from_path's directory to to_path."""
-    from_dir = posixpath.dirname(from_path)
-    return posixpath.relpath(to_path, from_dir or '.')
+def plain(s):
+    """Texte sans balise ni appel de note, pour un attribut."""
+    return html.escape(html.unescape(re.sub(r'\[\[\w+\]\]|<[^>]+>', '', s)), quote=True)
 
 
-def prefix_for(out_path: str) -> str:
-    """Returns '', '../', '../../' based on nesting depth of out_path.
-    Used for asset paths (favicon, styles, main.js: all at the repo root)."""
-    depth = len(pathlib.PurePosixPath(out_path).parts) - 1
-    return '../' * depth
+class Page:
+    def __init__(self, lang, key):
+        self.lang, self.key, self.path = lang, key, ROUTES[key][lang]
+        self.d, self.t = DATA[lang], DATA[lang]['textes']
+        self.l = LABELS[lang]
+        self.notes = {}  # id de source -> liste des ancres des appels
+        self.defs = 0
+
+    def url(self, target):
+        """Adresse relative d'un fichier du site depuis cette page."""
+        return posixpath.relpath(target, posixpath.dirname(self.path) or '.')
+
+    def link(self, key):
+        return self.url(ROUTES[key][self.lang])
+
+    def rich(self, s):
+        """Met en forme un texte du JSON : exemples, définitions, appels de note, espaces."""
+        # L'exemple passe à la ligne ; la ponctuation qui le suit reste avec la phrase.
+        s = re.sub(r'\s*<em>\((.*?)\)</em>([.,;:!?]*)((?:\[\[\w+\]\])*)', r'\2\3 <span class="ex">\1</span>', s)
+        s = re.sub(r'<abbr title="([^"]*)">(.*?)</abbr>', self._term, s)
+        if self.lang == 'fr':
+            s = re.sub(r' (?=[:;?!»])|(?<=«) ', '\u00a0', s)
+        s = re.sub(r'(?<![\w-])(\d+) (?=[^\W\d])', '\\1\u00a0', s)
+        return re.sub(r'\[\[(\w+)\]\]', self._note, s)
+
+    def _term(self, m):
+        self.defs += 1
+        i = f'def-{self.defs}'
+        return (f'<button type="button" class="term" popovertarget="{i}">{m[2]}</button>'
+                f'<span class="def" id="{i}" popover>{m[1]}</span>')
+
+    def _note(self, m):
+        anchors = self.notes.setdefault(m[1], [])
+        number = list(self.notes).index(m[1]) + 1
+        anchors.append(f'appel-{number}-{len(anchors) + 1}')
+        return (f'\u2060<a class="note" id="{anchors[-1]}" href="#{m[1]}" '
+                f'aria-label="{self.l["source"]} {number}">{number}</a>')
+
+    def footnotes(self):
+        if not self.notes:
+            return ''
+        items = []
+        for number, (source, anchors) in enumerate(self.notes.items(), 1):
+            items.append(f'<li id="{source}"><p>{self.rich(self.d["sources"][source])}</p>'
+                         f'<a class="back" href="#{anchors[0]}" aria-label="{self.l["back"]} {number}">{icon("up")}</a></li>')
+        return (f'<section class="footnotes" id="sources" aria-labelledby="h-sources">\n'
+                f'{self.heading("sources", self.t["besoin"]["sources"])}\n<ol>\n' + '\n'.join(items) + '\n</ol>\n</section>')
+
+    def heading(self, ident, title, level=2):
+        return f'<h{level} id="h-{ident}">{icon(ident)}<span>{title}</span></h{level}>'
+
+    def toc(self, entries):
+        items = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in entries)
+        return (f'<nav class="toc" aria-labelledby="h-toc"><p id="h-toc">{self.t["besoin"]["dans_page"]}</p>'
+                f'<ul>{items}</ul></nav>')
+
+    def picture(self, name, alt, sizes, first=False):
+        """Fond beige en thème clair, pièce détourée en thème sombre."""
+        base = self.url(f'assets/images/{name}')
+        load = 'fetchpriority="high"' if first else 'loading="lazy"'
+        return (f'<picture><source data-dark media="(prefers-color-scheme: dark)" srcset="{base}-detoure.webp">'
+                f'<img src="{base}-480.webp" srcset="{base}-480.webp 480w, {base}.webp 1200w" sizes="{sizes}" '
+                f'width="1200" height="1200" alt="{alt}" {load} decoding="async"></picture>')
+
+    def cutout(self, name, alt, sizes):
+        """Pièce détourée dans les 2 thèmes : la grande image d'une page de besoin."""
+        src = self.url(f'assets/images/{name}-detoure.webp')
+        return (f'<img src="{src}" sizes="{sizes}" width="1200" height="1200" alt="{alt}" '
+                f'fetchpriority="high" decoding="async">')
 
 
-def lang_index_path(lang: str) -> str:
-    """Path to the language's home page, relative to repo root."""
-    return 'index.html' if lang == 'fr' else 'en/index.html'
+def shell(p, title, description, body, kind):
+    t, nav = p.t, p.t['nav']
+    other = 'en' if p.lang == 'fr' else 'fr'
+
+    def absolute(lang):
+        return f'{BASE_URL}/' + re.sub(r'(^|/)index\.html$', r'\1', ROUTES[p.key][lang])
+
+    def menu(key, label, cls=''):
+        current = ' aria-current="page"' if key == p.key else ''
+        c = f' class="{cls}"' if cls else ''
+        return f'<a{c} href="{p.link(key)}"{current}>{label}</a>'
+
+    groups = {k: b['groupe'] for k, b in p.d['besoins'].items()}
+    home_current = ' aria-current="page"' if p.key == 'home' else ''
+    safety = re.sub(r'<strong>(\d+)</strong>', r'<a class="call" href="tel:\1"><strong>\1</strong></a>', p.rich(t['securite']))
+    return f'''<!DOCTYPE html>
+<html lang="{p.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f5ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10191e" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="{p.url('assets/favicon.svg')}">
+<link rel="stylesheet" href="{p.url('assets/fonts.css')}">
+<link rel="stylesheet" href="{p.url('assets/styles.css')}">
+<link rel="alternate" hreflang="fr" href="{absolute('fr')}">
+<link rel="alternate" hreflang="en" href="{absolute('en')}">
+<link rel="alternate" hreflang="x-default" href="{absolute('fr')}">
+<script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script defer src="{p.url('assets/main.js')}"></script>
+</head>
+<body class="page-{kind}">
+<a class="skip" href="#main">{nav['contenu']}</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="{p.link('home')}"{home_current} aria-label="{t['site']}">{brand_mark(list(groups), groups)}<span>{t['site']}</span></a>
+<nav class="menu" aria-label="{p.l['site_nav']}">{menu('home', nav['accueil'], 'menu-home')}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}</nav>
+<nav class="lang" aria-label="{nav['langue']}"><a href="{p.url(ROUTES[p.key][other])}" lang="{other}" hreflang="{other}" aria-label="{p.l['other']}">{other.upper()}</a></nav>
+<button class="theme" type="button" aria-label="{nav['theme']}">{icon('moon', 'icon moon')}{icon('sun', 'icon sun')}</button>
+</div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="foot">
+<div class="wrap">
+<p class="safety">{icon('alert')}<span>{safety}</span></p>
+<div class="foot-line">
+<p class="author">{t['auteur'].replace('T.J. ', 'T.J.' + chr(160))}</p>
+<nav aria-label="{p.l['site_nav']}">{menu('home', nav['accueil'])}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}<button type="button" class="print">{nav['imprimer']}</button></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>
+'''
 
 
-def lang_refs_path(lang: str) -> str:
-    """Path to the language's references page, relative to repo root."""
-    return 'references.html' if lang == 'fr' else 'en/references.html'
+def titled(p, name):
+    return f'{plain(name)}{chr(160) + ":" if p.lang == "fr" else ":"} {p.t["site"]}'
 
 
-def home_href(page: dict) -> str:
-    return rel_from(page['out'], lang_index_path(page['lang']))
+def rounded(corners, part=0.14):
+    """Le tour du socle, coins arrondis, en tracé SVG."""
+    def between(m, n):
+        return ' '.join(f'{u + (v - u) * part:.2f}' for u, v in zip(m, n))
+    steps = []
+    for i, corner in enumerate(corners):
+        before, after = corners[i - 1], corners[(i + 1) % len(corners)]
+        steps.append(f'{"L" if i else "M"}{between(corner, before)}Q{corner[0]} {corner[1]} {between(corner, after)}')
+    return ''.join(steps) + 'Z'
 
 
-def refs_href(page: dict) -> str:
-    return rel_from(page['out'], lang_refs_path(page['lang']))
+def needs_map(p):
+    """La grande image : chaque objet est un lien. Le nom vient au survol, il est toujours là au doigt.
+    2 images : large, et haute pour le téléphone. Chacune a ses zones, mesurées au moment du rendu."""
+    shapes = json.loads((ROOT / 'src/contenu/zones.json').read_text(encoding='utf-8'))
+    items = []
+    for key, need in p.d['besoins'].items():
+        drawings, places = '', ''
+        for shape, axes in (('wide', 'xy'), ('tall', 'uv')):
+            zone = shapes[shape]['zones'][need['image']]
+            outline = ' '.join(f'{u},{v}' for u, v in zone['contour'])
+            drawings += (f'<svg class="{shape}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+                         f'<path d="{rounded(zone["socle"])}"/><polygon points="{outline}"/></svg>')
+            middle = sum(corner[0] for corner in zone['socle']) / 4
+            bottom = max(corner[1] for corner in zone['socle'])
+            places += f'--{axes[0]}:{middle:.1f}%;--{axes[1]}:{bottom:.1f}%;'
+        items.append(f'''
+<li class="g-{need['groupe']}"><a href="{p.link(key)}">{drawings}
+<span class="tag" style="{places}"><strong>{need['nom']}</strong><span>{p.rich(need['sous_titre'])}</span></span></a></li>''')
+    sizes = {shape: f'width="{v["taille"][0]}" height="{v["taille"][1]}"' for shape, v in shapes.items()}
+    return (f'<div class="map">\n<picture><source media="(max-width: 43.99em)" srcset="{p.url("assets/images/neuf-besoins-vertical.webp")}" {sizes["tall"]}>'
+            f'<img src="{p.url("assets/images/neuf-besoins.webp")}" {sizes["wide"]} '
+            f'alt="{plain(p.t["accueil"]["alt_image"])}" fetchpriority="high"></picture>\n<ul>{"".join(items)}\n</ul>\n</div>')
 
 
-# --- Shell templates -------------------------------------------------------
+def home(p):
+    a, needs = p.t['accueil'], p.d['besoins']
+    lead = p.rich(a['chapo'])
+    ideas = ''.join(f'<li><h3>{p.rich(h)}</h3><p>{p.rich(x)}</p></li>' for h, x in a['idees'])
+    quote = ('«\u00a0', '\u00a0»') if p.lang == 'fr' else ('“', '”')
+    groups = []
+    for g, (name, about) in p.t['groupes'].items():
+        cards = ''.join(f'''
+<li><a class="card" href="{p.link(k)}">
+{p.picture(b['image'], '', '(min-width: 44em) 22rem, (min-width: 30em) 12rem, 92vw')}
+<div><h4>{b['nom']}</h4><p class="sub">{p.rich(b['sous_titre'])}</p><p class="quote">{quote[0]}{p.rich(b['signe_court'])}{quote[1]}</p></div>
+</a></li>''' for k, b in needs.items() if b['groupe'] == g)
+        groups.append(f'<section class="group g-{g}" id="{g}" aria-labelledby="h-{g}">\n'
+                      f'<header><h3 id="h-{g}">{name}</h3><p>{p.rich(about)}</p></header>\n<ul class="cards">{cards}\n</ul>\n</section>')
+    body = f'''<div class="wrap">
+<section class="hero">
+<div>
+<h1>{a['titre']}</h1>
+<p class="lead">{lead}</p>
+<p class="actions"><a class="button" href="#besoins">{a['bouton']}</a><a class="button ghost" href="{p.link('understand')}">{a['bouton2']}</a></p>
+</div>
+{needs_map(p)}
+</section>
+<section class="ideas" aria-labelledby="h-ideas">
+<h2 id="h-ideas">{a['idees_titre']}</h2>
+<ol>{ideas}</ol>
+</section>
+<section class="needs" id="besoins" aria-labelledby="h-needs">
+<h2 id="h-needs">{p.rich(a['liste_titre'])}</h2>
+<p class="intro">{p.rich(a['liste_chapo'])}</p>
+{chr(10).join(groups)}
+<p class="group-note">{p.rich(a['liste_note'])}</p>
+</section>
+{p.footnotes()}
+</div>'''
+    return shell(p, titled(p, a['titre']), plain(a['chapo']), body, 'home')
 
 
-def canonical_url(out_path: str) -> str:
-    """Canonical URL on BASE_URL.
-    Root indexes collapse to pretty '/' and '/en/' forms."""
-    if out_path == 'index.html':
-        return BASE_URL + '/'
-    if out_path == 'en/index.html':
-        return BASE_URL + '/en/'
-    return f'{BASE_URL}/{out_path}'
+def need(p):
+    b, u, nav, needs = p.d['besoins'][p.key], p.t['besoin'], p.t['nav'], p.d['besoins']
+    g = b['groupe']
+    name, about = p.t['groupes'][g]
+    head = f'''<header class="need-head">
+<div>
+<p class="where"><a href="{p.link('home')}#{g}">{name}</a></p>
+<h1>{b['nom']}</h1>
+<p class="sub">{p.rich(b['sous_titre'])}</p>
+<p class="lead">{p.rich(b['texte'])}</p>
+</div>
+{p.cutout(b['image'], plain(b.get('alt_image', '')), '(min-width: 48em) 28rem, 92vw')}
+</header>'''
+
+    def listing(key, note=None):
+        items = ''.join(f'<li>{p.rich(x)}</li>' for x in b[key])
+        extra = f'\n<p class="aside">{p.rich(u[note])}</p>' if note else ''
+        return (f'<section class="part {key}" id="{key}" aria-labelledby="h-{key}">\n{p.heading(key, u[key])}\n'
+                f'<ul>{items}</ul>{extra}\n</section>')
+
+    parts = [listing('apporte'), listing('signes', 'signes_note'),
+             f'<section class="step" id="premier_pas" aria-labelledby="h-premier_pas">\n'
+             f'{p.heading("premier_pas", u["premier_pas"])}\n<p>{p.rich(b["premier_pas"])}</p>\n</section>',
+             listing('nourrit'), listing('trompe', 'trompe_note')]
+    links = ''.join(
+        f'<li class="g-{needs[x["vers"]]["groupe"]}"><a href="{p.link(x["vers"])}">'
+        f'{p.picture(needs[x["vers"]]["image"], "", "7rem")}'
+        f'<span><strong>{needs[x["vers"]]["nom"]}</strong> <span>{p.rich(x["raison"])}</span></span></a></li>'
+        for x in b['liens'])
+    parts.append(f'<section class="part together" id="liens" aria-labelledby="h-liens">\n'
+                 f'{p.heading("liens", u["liens"])}\n<ul>{links}</ul>\n</section>')
+    parts.append(p.footnotes())
+
+    keys = list(needs)
+    i = keys.index(p.key)
+
+    def step(j, cls, label, arrow):
+        if not 0 <= j < len(keys):
+            return ''
+        return (f'<a class="{cls}" href="{p.link(keys[j])}">{icon(arrow)}<span><span>{label}</span> '
+                f'<strong>{needs[keys[j]]["nom"]}</strong></span></a>')
+
+    pager = (f'<nav class="pager" aria-labelledby="h-pager">{step(i - 1, "prev", nav["precedent"], "left")}'
+             f'{step(i + 1, "next", nav["suivant"], "right")}'
+             f'<a class="all" id="h-pager" href="{p.link("home")}#besoins">{nav["tous"]}</a></nav>')
+    body = (f'<article class="wrap g-{g}">\n{head}\n<div class="pairs">\n' + '\n'.join(parts)
+            + f'\n{pager}\n</div>\n</article>')
+    return shell(p, titled(p, b['nom']), plain(b['description']), body, 'need')
 
 
-def fr_peer_out(page: dict, peer: dict) -> str:
-    return page['out'] if page['lang'] == 'fr' else peer['out']
+def understand(p):
+    c, needs, groups = p.t['comprendre'], p.d['besoins'], p.t['groupes']
+    words = c['legende']
+    shapes = {'vise': '<circle cx="12" cy="12" r="8" fill="currentColor"/>',
+              'nourrit': '<path d="M12 4v16M4 12h16"/>',
+              'gene': '<circle cx="12" cy="12" r="8.500"/><path d="M6 18 18 6"/>'}
+
+    def shape(kind):
+        return (f'<svg class="shape" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" '
+                f'stroke-linecap="round" aria-hidden="true">{shapes[kind]}</svg>')
+
+    def part(x):
+        return (f'<section class="text" id="{x["id"]}" aria-labelledby="h-{x["id"]}">\n<h2 id="h-{x["id"]}">{x["titre"]}</h2>\n'
+                + ''.join(f'<p>{p.rich(t)}</p>' for t in x['texte']) + '\n</section>')
+
+    first, second, third = c['parties']
+    legend = ''.join(f'<li class="k-{k}">{shape(k)}{words[k]}</li>' for k in ('vise', 'nourrit', 'gene'))
+    group_head = ''.join(f'<th class="g-{g}" scope="colgroup" colspan="{sum(b["groupe"] == g for b in needs.values())}">'
+                         f'{name}</th>' for g, (name, _) in groups.items())
+    cols = ''.join(f'<th class="g-{b["groupe"]}" scope="col"><a href="{p.link(k)}"><span>{b["nom"]}</span></a></th>'
+                   for k, b in needs.items())
+    rows = []
+    for s in c['sortes']:
+        cells = []
+        for k, b in needs.items():
+            kind = next((w for w in ('vise', 'nourrit', 'gene') if k in s[w]), None)
+            if kind:
+                cells.append(f'<td role="cell" class="k-{kind}">{shape(kind)}<span class="who">{b["nom"]}</span> '
+                             f'<span class="word">{words[kind]}</span></td>')
+            else:
+                cells.append('<td role="cell" class="none"></td>')
+        note = f'<p>{p.rich(s["note"])}</p>' if s.get('note') else ''
+        rows.append(f'<tr role="row"><th role="rowheader" scope="row"><strong>{p.rich(s["nom"])}</strong>'
+                    f'<span class="term-name">{s["terme"]}</span><span class="example">{p.rich(s["exemple"])}</span>{note}</th>'
+                    + ''.join(cells) + '</tr>')
+    table = f'''<div class="kinds">
+<ul class="legend">{legend}</ul>
+<table role="table" aria-labelledby="h-{third['id']}">
+<thead><tr><td rowspan="2"></td>{group_head}</tr><tr>{cols}</tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table>
+</div>'''
+    point = c['point']
+    questions = ''.join(f'<li>{p.rich(q)}</li>' for q in point['questions'])
+    check = f'''<section class="check" id="point" aria-labelledby="h-point">
+<h2 id="h-point">{point['titre']}</h2>
+<p>{p.rich(point['texte'])}</p>
+<ol>{questions}</ol>
+<button type="button" class="button print-grid">{icon('print')}{point['bouton']}</button>
+</section>'''
+    limits = f'''<section class="text" id="limites" aria-labelledby="h-limites">
+<h2 id="h-limites">{c['limites']['titre']}</h2>
+<p>{p.rich(c['limites']['texte'])}</p>
+</section>'''
+    heads = ''.join(f'<th scope="col">{p.rich(q)}</th>' for q in point['questions'])
+    lines = ''.join(f'<tr><th scope="row">{b["nom"]}</th><td></td><td></td><td></td></tr>' for b in needs.values())
+    sheet = f'''<div class="sheet" aria-hidden="true">
+<p class="sheet-title">{point['titre']}</p>
+<p>{p.rich(point['texte'])}</p>
+<table><thead><tr><th scope="col">{point['colonne']}</th>{heads}</tr></thead><tbody>{lines}</tbody></table>
+<p class="sheet-foot">{p.t['site']}, {p.t['auteur']}</p>
+</div>'''
+    body = f'''<div class="wrap">
+<header class="page-head">
+<h1>{p.rich(c['titre'])}</h1>
+<p class="lead">{p.rich(c['chapo'])}</p>
+</header>
+<div class="pairs">
+{part(first)}
+{part(second)}
+</div>
+{part(third)}
+{table}
+<p class="remember">{p.rich(c['retenir'])}</p>
+<div class="pairs">
+{check}
+{limits}
+</div>
+{p.footnotes()}
+</div>
+{sheet}'''
+    return shell(p, titled(p, c['titre']), plain(c['description']), body, 'understand')
 
 
-def en_peer_out(page: dict, peer: dict) -> str:
-    return peer['out'] if page['lang'] == 'fr' else page['out']
+def sources(p):
+    source = (ROOT / f'src/sources_{p.lang}.html').read_text(encoding='utf-8')
+    lede, content = source.split('\n', 1)
+    title = p.t['sources']['titre']
+    toc = p.toc(re.findall(r'<section[^>]* id="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>', content))
+    body = f'''<div class="wrap">
+<header class="page-head">
+<h1>{title}</h1>
+{p.rich(lede)}
+</header>
+<div class="columns">
+{toc}
+<div class="reading">
+{p.rich(content).strip()}
+</div>
+</div>
+</div>'''
+    return shell(p, titled(p, title), plain(p.l['sources_desc']), body, 'sources')
 
 
-def render_head(page: dict, prefix: str, alt_fr: str, alt_en: str) -> str:
-    lang = page['lang']
-    return '\n'.join([
-        f'<html lang="{lang}">',
-        '<head>',
-        '<meta charset="UTF-8">',
-        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
-        '<meta name="color-scheme" content="light dark">',
-        f'<meta name="description" content="{page["description"]}">',
-        '<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">',
-        '<meta name="theme-color" content="#14141a" media="(prefers-color-scheme: dark)">',
-        f'<title>{page["title"]}</title>',
-        f'<link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg">',
-        f'<link rel="stylesheet" href="{prefix}assets/styles.css">',
-        f'<link rel="alternate" hreflang="fr" href="{alt_fr}">',
-        f'<link rel="alternate" hreflang="en" href="{alt_en}">',
-        f'<link rel="alternate" hreflang="x-default" href="{alt_fr}">',
-        ANTI_FLASH_SCRIPT,
-        '</head>',
-    ])
+def sitemap():
+    urls = []
+    for routes in ROUTES.values():
+        pair = {l: f'{BASE_URL}/' + re.sub(r'(^|/)index\.html$', r'\1', routes[l]) for l in LANGS}
+        links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{pair[l]}"/>' for l in LANGS)
+        links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{pair["fr"]}"/>'
+        urls += [f'  <url>\n    <loc>{pair[l]}</loc>{links}\n  </url>' for l in LANGS]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
 
 
-def render_header(page: dict, peer: dict) -> str:
-    lang = page['lang']
-    t = L10N[lang]
-
-    self_href = posixpath.basename(page['out'])
-    peer_href = rel_from(page['out'], peer['out'])
-
-    is_index = page['slug'] == 'index'
-    site_title_href = self_href if is_index else home_href(page)
-    site_title_attrs = ' aria-current="page"' if is_index else ''
-
-    def lang_link(href, code, is_current):
-        cur = ' aria-current="page"' if is_current else ''
-        return (
-            f'<a href="{href}"{cur} lang="{code}" hreflang="{code}">'
-            f'{LANG_GLYPH_SVG}{code.upper()}</a>'
-        )
-
-    if lang == 'fr':
-        fr_link = lang_link(self_href, 'fr', True)
-        en_link = lang_link(peer_href, 'en', False)
-    else:
-        fr_link = lang_link(peer_href, 'fr', False)
-        en_link = lang_link(self_href, 'en', True)
-
-    return (
-        '  <header class="site-header">\n'
-        f'    <a href="{site_title_href}" class="site-title"{site_title_attrs}>{t["site_title"]}</a>\n'
-        '    <div class="header-controls">\n'
-        f'      <nav class="lang-switch" aria-label="{t["lang_nav_label"]}">\n'
-        f'        {fr_link}\n'
-        f'        {en_link}\n'
-        '      </nav>\n'
-        f'      <button class="theme-toggle" type="button" aria-label="{t["theme_label"]}">'
-        f'{THEME_MOON_SVG}{THEME_SUN_SVG}</button>\n'
-        '    </div>\n'
-        '  </header>'
-    )
+def outputs():
+    render = {'home': home, 'understand': understand, 'sources': sources}
+    for key, routes in ROUTES.items():
+        for lang in LANGS:
+            yield routes[lang], render.get(key, need)(Page(lang, key))
+    yield 'sitemap.xml', sitemap()
 
 
-def render_breadcrumb(page: dict) -> str:
-    t = L10N[page['lang']]
-    home = home_href(page)
-    return (
-        f'  <nav class="breadcrumb" aria-label="{t["bc_label"]}">\n'
-        f'    <a href="{home}" data-action="back">'
-        f'<span class="arrow" aria-hidden="true">←</span>{t["back"]}</a>\n'
-        f'    <a href="{home}">'
-        f'<span class="arrow" aria-hidden="true">⌂</span>{t["home"]}</a>\n'
-        f'    <button type="button" class="print-btn" aria-label="{t["print_label"]}">'
-        f'<span class="arrow" aria-hidden="true">⎙</span>{t["print"]}</button>\n'
-        '  </nav>'
-    )
-
-
-def render_footer(page: dict) -> str:
-    t = L10N[page['lang']]
-    slug = page['slug']
-    home = home_href(page)
-    refs = refs_href(page)
-
-    if slug == 'references':
-        links = f'<a href="{home}">{t["home_link"]}</a>'
-    elif slug == 'index':
-        links = f'<a href="{refs}">{t["refs_link"]}</a>'
-    else:
-        links = (
-            f'<a href="{refs}">{t["refs_link"]}</a> '
-            '<span class="sep">·</span> '
-            f'<a href="{home}">{t["home_link"]}</a>'
-        )
-
-    return (
-        '  <footer class="site-footer">\n'
-        f'    <p class="author">{t["author"]}</p>\n'
-        f'    <p class="safety">{t["safety_html"]}</p>\n'
-        f'    <p>{links}</p>\n'
-        '  </footer>'
-    )
-
-
-# --- Page assembly ---------------------------------------------------------
-
-
-def render_page(page: dict, peer: dict) -> str:
-    lang = page['lang']
-    t = L10N[lang]
-    prefix = prefix_for(page['out'])
-    body_attrs = (' ' + page['body_attrs']) if page['body_attrs'] else ''
-
-    body_file = SRC / 'body' / page['body']
-    body = body_file.read_text(encoding='utf-8').rstrip() + '\n'
-
-    alt_fr = canonical_url(fr_peer_out(page, peer))
-    alt_en = canonical_url(en_peer_out(page, peer))
-
-    parts = [
-        '<!DOCTYPE html>',
-        render_head(page, prefix, alt_fr, alt_en),
-        f'<body{body_attrs}>',
-        f'<a class="skip-link" href="#main">{t["skip"]}</a>',
-        '',
-        '<div class="container">',
-        render_header(page, peer),
-        '',
-    ]
-    if page['slug'] != 'index':
-        parts.append(render_breadcrumb(page))
-        parts.append('')
-
-    parts.append('  <main id="main">')
-    parts.append(body.rstrip())
-    parts.append('  </main>')
-    parts.append('')
-    parts.append(render_footer(page))
-    parts.append('</div>')
-    parts.append('')
-    parts.append(f'<script type="module" src="{prefix}assets/main.js"></script>')
-    parts.append('</body>')
-    parts.append('</html>')
-
-    return '\n'.join(parts) + '\n'
-
-
-def build(check_only: bool = False) -> int:
-    pages = json.loads((SRC / 'pages.json').read_text(encoding='utf-8'))
-    by_key = {(pair_key(p['slug'], p['lang']), p['lang']): p for p in pages}
-
-    changed = 0
-    for p in pages:
-        key = pair_key(p['slug'], p['lang'])
-        other_lang = 'en' if p['lang'] == 'fr' else 'fr'
-        peer = by_key.get((key, other_lang))
-        if peer is None:
-            print(f'!! no peer for {p["out"]}', file=sys.stderr)
+def main(check):
+    stale = 0
+    for path, content in outputs():
+        target = ROOT / path
+        if target.exists() and target.read_text(encoding='utf-8') == content:
             continue
-
-        html = render_page(p, peer)
-        out_path = ROOT / p['out']
-        existing = out_path.read_text(encoding='utf-8') if out_path.exists() else ''
-        if existing == html:
-            continue
-        if check_only:
-            print(f'DIFF {p["out"]}')
+        stale += 1
+        if check:
+            print(f'à refaire : {path}')
         else:
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(html, encoding='utf-8')
-            print(f'wrote {p["out"]}')
-        changed += 1
-    return changed
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding='utf-8')
+            print(f'écrit : {path}')
+    return 1 if check and stale else 0
 
 
 if __name__ == '__main__':
-    check = '--check' in sys.argv
-    n = build(check_only=check)
-    if check and n:
-        sys.exit(1)
+    sys.exit(main('--check' in sys.argv[1:]))

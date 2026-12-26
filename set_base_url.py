@@ -17,7 +17,7 @@ def replace_in_file(path, old, new):
 
 def current_base_url():
     with open('sitemap.xml', 'r', encoding='utf-8') as f:
-        match = re.search(r'<loc>(https?://[^/<]+)', f.read())
+        match = re.search(r'<loc>(https?://[^<]+?)/?</loc>', f.read())
     return match.group(1) if match else None
 
 def main():

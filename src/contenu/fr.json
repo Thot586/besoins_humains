@@ -1,0 +1,660 @@
+{
+  "textes": {
+    "site": "Besoins humains fondamentaux",
+    "auteur": "Dr FENOHASINA T.J. Felicien, Psychiatre",
+    "nav": {
+      "accueil": "Les 9 besoins",
+      "comprendre": "Comprendre",
+      "sources": "Sources",
+      "imprimer": "Imprimer",
+      "theme": "Changer de thème",
+      "langue": "Langue",
+      "contenu": "Aller au contenu",
+      "precedent": "Besoin précédent",
+      "suivant": "Besoin suivant",
+      "tous": "Voir les 9 besoins"
+    },
+    "accueil": {
+      "titre": "Les 9 besoins humains",
+      "chapo": "Manger, aimer, comprendre, choisir. L'économiste Manfred Max-Neef a décrit 9 besoins, partagés par tous.[[maxneef1991]] Ce guide aide à voir ce qui vous nourrit et ce qui vous manque.",
+      "bouton": "Voir les 9 besoins",
+      "bouton2": "Comprendre l'idée",
+      "alt_image": "9 objets posés sur 9 socles reliés entre eux : un repas, un parapluie, un transat, une lettre, une table ronde, un miroir, un livre, un chevalet, une cage ouverte.",
+      "idees_titre": "3 idées pour commencer",
+      "idees": [
+        [
+          "Les besoins sont les mêmes pour tous.",
+          "Ce qui change, c'est la façon d'y répondre : selon les personnes, les époques, les cultures.[[maxneef1992]]"
+        ],
+        [
+          "Aucun ne passe avant les autres.",
+          "Une seule exception : rester en vie.[[maxneef1992]]"
+        ],
+        [
+          "Une réponse peut nourrir plusieurs besoins.",
+          "Un jeu éducatif, par exemple : on se détend, on comprend, on invente.[[maxneef1992]]"
+        ]
+      ],
+      "liste_titre": "Quel besoin vous parle ?",
+      "liste_chapo": "Sous chaque besoin, une phrase qu'on se dit parfois quand il manque. Si elle vous parle, ouvrez la page.",
+      "liste_note": "Les 3 groupes sont un choix de ce guide, pour s'y retrouver."
+    },
+    "groupes": {
+      "corps": [
+        "Se poser",
+        "le corps, la sécurité, le repos"
+      ],
+      "autres": [
+        "Se lier",
+        "les proches, le groupe, soi parmi les autres"
+      ],
+      "agir": [
+        "Avancer",
+        "apprendre, inventer, choisir"
+      ]
+    },
+    "besoin": {
+      "apporte": "Ce qu'il apporte",
+      "signes": "Les signes du manque",
+      "signes_note": "Un signe seul ne prouve rien. S'il dure ou vous inquiète, parlez-en à un médecin.",
+      "nourrit": "Ce qui le nourrit",
+      "trompe": "Ce qui fait illusion",
+      "trompe_note": "Ces réponses donnent l'impression de combler le besoin, sans le combler. Max-Neef les appelle des pseudo-satisfacteurs. Les exemples sont choisis par ce guide.",
+      "premier_pas": "Un premier pas",
+      "liens": "Il va souvent avec",
+      "sources": "Les sources de cette page",
+      "dans_page": "Dans cette page"
+    },
+    "comprendre": {
+      "titre": "Un besoin, plusieurs réponses",
+      "description": "Comprendre la différence entre un besoin et une réponse, reconnaître les réponses qui nourrissent, et faire le point.",
+      "chapo": "Le besoin ne change pas. Nos réponses, elles, changent. Certaines nourrissent. D'autres font illusion.",
+      "parties": [
+        {
+          "id": "difference",
+          "titre": "Le besoin et la réponse",
+          "texte": [
+            "La nourriture et le logement ne sont pas des besoins. Ce sont des réponses à un besoin : la subsistance.[[maxneef1992]]",
+            "Max-Neef appelle ces réponses des <strong>satisfacteurs</strong> : un geste, une relation, une institution, un objet. Le même besoin peut avoir des réponses très différentes. Il peut aussi rester sans réponse."
+          ]
+        },
+        {
+          "id": "force",
+          "titre": "Un manque, et aussi une force",
+          "texte": [
+            "Un besoin se fait sentir quand il manque. Il met aussi en mouvement.[[maxneef1992]] Le besoin de comprendre pousse à apprendre. Le besoin d'affection pousse vers les autres."
+          ]
+        },
+        {
+          "id": "cinq",
+          "titre": "5 sortes de réponses",
+          "texte": [
+            "Toutes les réponses ne se valent pas. Max-Neef en décrit 5 sortes. Les exemples viennent de ses tableaux.[[maxneef1992]]"
+          ]
+        }
+      ],
+      "legende": {
+        "vise": "besoin visé",
+        "nourrit": "nourri aussi",
+        "gene": "gêné"
+      },
+      "sortes": [
+        {
+          "nom": "Elle nourrit plusieurs besoins",
+          "terme": "synergique",
+          "exemple": "Une association où chacun décide",
+          "vise": [
+            "participation"
+          ],
+          "nourrit": [
+            "protection",
+            "affection",
+            "loisir",
+            "creation",
+            "identite",
+            "liberte"
+          ],
+          "gene": []
+        },
+        {
+          "nom": "Elle nourrit un seul besoin",
+          "terme": "singulière",
+          "exemple": "Un spectacle sportif",
+          "vise": [
+            "loisir"
+          ],
+          "nourrit": [],
+          "gene": []
+        },
+        {
+          "nom": "Elle en étouffe d'autres",
+          "terme": "inhibitrice",
+          "exemple": "Une famille trop protectrice",
+          "vise": [
+            "protection"
+          ],
+          "nourrit": [],
+          "gene": [
+            "affection",
+            "comprehension",
+            "participation",
+            "loisir",
+            "identite",
+            "liberte"
+          ]
+        },
+        {
+          "nom": "Elle fait illusion",
+          "terme": "pseudo-satisfacteur",
+          "exemple": "Les objets qui montrent la réussite",
+          "vise": [
+            "identite"
+          ],
+          "nourrit": [],
+          "gene": [],
+          "note": "L'impression passe, le besoin reste."
+        },
+        {
+          "nom": "Elle détruit",
+          "terme": "destructrice",
+          "exemple": "La censure, au nom de la sécurité",
+          "vise": [
+            "protection"
+          ],
+          "nourrit": [],
+          "gene": [
+            "comprehension",
+            "participation",
+            "loisir",
+            "creation",
+            "identite",
+            "liberte"
+          ],
+          "note": "Même le besoin visé n'est pas comblé."
+        }
+      ],
+      "retenir": "À retenir : cherchez les réponses qui nourrissent plusieurs besoins à la fois.",
+      "point": {
+        "titre": "Faire le point",
+        "texte": "Prenez un besoin à la fois. Il n'y a ni note ni bon résultat.",
+        "questions": [
+          "Qu'est-ce qui le nourrit déjà ?",
+          "Qu'est-ce qui fait illusion ?",
+          "Quel petit pas cette semaine ?"
+        ],
+        "bouton": "Imprimer la grille",
+        "colonne": "Besoin"
+      },
+      "limites": {
+        "titre": "Les limites",
+        "texte": "Cette liste aide à réfléchir. Ce n'est pas un test ni un outil de mesure validé. Max-Neef l'a pensée pour des groupes et des communautés locales. Ce guide l'applique aussi à la vie de chacun."
+      }
+    },
+    "sources": {
+      "titre": "Sources et méthode"
+    },
+    "securite": "Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24h/24, gratuit). Danger immédiat&nbsp;: <strong>15</strong> ou <strong>112</strong>."
+  },
+  "besoins": {
+    "subsistance": {
+      "page": "besoins/subsistance.html",
+      "nom": "Subsistance",
+      "sous_titre": "Habiter son corps avec soin",
+      "texte": "Le corps porte tout ce qu'on vit. Bien dormir, bien manger, bouger régulièrement, c'est la base sur laquelle tout le reste s'appuie. Ce n'est pas une performance, c'est un soin de chaque jour. Quand on le néglige, tout devient plus difficile.",
+      "description": "Subsistance : habiter son corps avec soin, pour que l'attention reste disponible à ce qui compte.",
+      "apporte": [
+        "Un corps qui va bien, c'est une <strong>attention plus claire, une mémoire plus fiable, des émotions mieux gérées</strong>. Quand il flanche, tout le reste devient plus flou.[[mcewen2007]]",
+        "Un sommeil régulier, des repas suffisants et du mouvement chaque jour donnent l'énergie de faire ce qui compte pour soi.",
+        "La santé n'est pas un but en soi. Elle aide à vivre ce qui compte. Elle dépend aussi du logement, du travail et du revenu.[[marmot2020]]",
+        "Être régulier et calme vaut mieux qu'un effort intense qu'on ne tient pas."
+      ],
+      "signes": [
+        "<strong>Fatigue qui dure</strong>, que le repos ne suffit pas à enlever <em>(par&nbsp;ex. dormir douze heures un samedi et se réveiller aussi vidé qu'avant)</em>.",
+        "Attention qui se disperse, et les moindres décisions deviennent lourdes.",
+        "Irritabilité sans raison claire, humeur instable, douleurs corporelles sans cause apparente.",
+        "Plus d'envie de rien, même pour ce que vous aimez d'habitude. Si cela dure 2 semaines, consultez un médecin. Il peut s'agir d'une dépression.[[simon2024]]"
+      ],
+      "nourrit": [
+        "<strong>Dormir à heures régulières</strong>&nbsp;: se coucher et se lever à peu près aux mêmes heures, chambre fraîche, peu de lumière le soir. La régularité compte. La durée aussi : 7 à 9 heures par nuit pour un adulte, 7 à 8 heures après 65 ans.[[hirshkowitz2015]]",
+        "S'inspirer du régime méditerranéen (légumes, fruits, céréales complètes, huile d'olive, poisson), comme un cadre souple, pas comme une règle stricte.",
+        "<strong>Bouger chaque jour</strong>&nbsp;: une activité régulière, même modérée et fractionnée (marche, escaliers, vélo), est liée à une vie plus longue. C'est la régularité qui compte, pas la performance.[[ekelund2019]]",
+        "Une fatigue qui dure sans raison claire mérite un avis médical. Le corps parle souvent avant les mots."
+      ],
+      "trompe": [
+        "<strong>Multiplier les compléments alimentaires</strong> au lieu de soigner les bases (sommeil, repas, mouvement).",
+        "<strong>Régimes à répétition</strong> qui font perdre puis reprendre du poids, souvent inefficaces à long terme et épuisants moralement.",
+        "Une discipline trop stricte qui fait oublier le plaisir simple d'habiter son corps.",
+        "Surveiller en permanence ses données (pas, sommeil, fréquence cardiaque) comme un tableau de bord <em>(par&nbsp;ex. consulter dix fois par jour ses statistiques de pas ou de sommeil, jusqu'à ce que la mesure remplace le ressenti)</em>. Le corps devient un objet à optimiser, la vie s'éloigne."
+      ],
+      "liens": [
+        {
+          "vers": "protection",
+          "raison": "Les deux besoins du corps"
+        },
+        {
+          "vers": "loisir",
+          "raison": "Équilibre charge &amp; récupération"
+        }
+      ],
+      "groupe": "corps",
+      "image": "repas",
+      "alt_image": "Un bol de soupe avec sa cuillère. Du pain avec une tranche coupée. Une cruche d'eau.",
+      "signe_court": "La fatigue ne part pas, même après du repos.",
+      "premier_pas": "Ce soir, couchez-vous à la même heure qu'hier. Demain, marchez un peu, même 10 minutes."
+    },
+    "protection": {
+      "page": "besoins/protection.html",
+      "nom": "Protection",
+      "sous_titre": "Sécurité intérieure, base de l'exploration",
+      "texte": "Se sentir en sécurité, c'est vivre dans un monde prévisible, sans menace qui dure. Cette sécurité n'est pas un mur qui enferme : c'est une base qui permet d'explorer, d'aimer, de prendre des risques choisis. Elle se construit dans les premiers liens de la vie et s'entretient ensuite.",
+      "description": "Protection : sécurité intérieure, base de l'exploration et du lien.",
+      "apporte": [
+        "Se sentir en sécurité à l'intérieur, cela <strong>ouvre</strong>&nbsp;: on devient curieux, on fait confiance, on se repose vraiment.[[elliot2003]]",
+        "La façon de vivre l'amour à l'âge adulte est liée au style d'attachement.[[hazan1987]]",
+        "Un quotidien prévisible libère l'attention pour ce qui compte vraiment.",
+        "Traverser une épreuve et s'en remettre ne veut pas dire ne pas avoir été blessé&nbsp;: c'est avoir la capacité de repartir.[[southwick2014]]"
+      ],
+      "signes": [
+        "<strong>Se sentir en alerte en permanence</strong>, même quand la situation est objectivement sûre <em>(par&nbsp;ex. tressaillir au moindre bruit chez soi, rester « sur le qui-vive » même un dimanche sans rien de prévu)</em>.",
+        "Besoin de tout contrôler autour de soi (les proches, l'environnement) pour se sentir à l'abri.",
+        "Difficulté à déléguer, à faire confiance, à accepter l'aide qu'on vous propose.",
+        "Sommeil fragile, réveils fréquents, cauchemars, sensation de rester « sur le qui-vive »."
+      ],
+      "nourrit": [
+        "Installer des <strong>routines régulières</strong> (heures, lieux, gestes) qui créent une sécurité de base à l'intérieur <em>(par&nbsp;ex. un même réveil, un même petit-déjeuner, un même trajet le matin)</em>.",
+        "Apprendre à distinguer les vraies menaces présentes des peurs qui viennent du passé. C'est un travail long, souvent avec un professionnel.",
+        "Se prouver peu à peu qu'on est capable, en acceptant de petits défis adaptés à son niveau.[[bandura1997]]",
+        "Accepter de <strong>demander, recevoir, s'appuyer</strong> sur les autres quand on en a besoin, c'est un signe de maturité, pas de faiblesse <em>(par&nbsp;ex. laisser un proche porter un carton au déménagement, ou admettre qu'on a besoin d'aide professionnelle sans le vivre comme une défaite)</em>."
+      ],
+      "trompe": [
+        "<strong>Accumuler toujours plus d'objets</strong> pour calmer une peur. Une épargne ou une assurance protègent vraiment. Entasser sans fin ne calme pas la peur.",
+        "<strong>S'isoler par précaution</strong> pour éviter toute vulnérabilité.",
+        "Vouloir tout contrôler chez ses proches&nbsp;: cela donne une illusion de sécurité, mais abîme les liens.",
+        "Se plonger dans le travail pour ne plus ressentir l'angoisse."
+      ],
+      "liens": [
+        {
+          "vers": "subsistance",
+          "raison": "Les deux besoins du corps"
+        },
+        {
+          "vers": "affection",
+          "raison": "Des liens qui sécurisent"
+        }
+      ],
+      "groupe": "corps",
+      "image": "parapluie",
+      "alt_image": "Un grand parapluie ouvert. Sa poignée courbe est rouge clair. Dessous, une paire de bottes de pluie.",
+      "signe_court": "Je reste sur mes gardes, même quand tout est calme.",
+      "premier_pas": "Choisissez un moment de la journée. Faites-le chaque jour à la même heure, au même endroit."
+    },
+    "loisir": {
+      "page": "besoins/loisir.html",
+      "nom": "Loisir",
+      "sous_titre": "Ne rien faire d'utile, avec soin",
+      "texte": "Jouer, rêver, laisser l'esprit vagabonder. Le vrai loisir n'est pas un moyen de mieux travailler après, ni une prolongation du travail déguisée&nbsp;: c'est un temps sans but où la vie se goûte directement.",
+      "description": "Loisir : ne rien faire d'utile, avec soin. Du temps sans finalité pour que la vie se ressente.",
+      "apporte": [
+        "<strong>Décrocher</strong> du travail pendant le temps libre est lié à un meilleur bien-être.[[sonnentag2007]]",
+        "La qualité du repos compte, pas seulement sa durée. Un dimanche posé peut reposer plus qu'une semaine tendue.",
+        "<abbr title=\"Activité sans but extérieur ni règle imposée, où l'on joue pour jouer (peut nourrir la créativité).\">Le jeu libre</abbr> et parfois l'ennui peuvent nourrir la créativité.",
+        "Savoir ralentir est une compétence, pas de la paresse&nbsp;: elle s'apprend, et elle peut aussi s'oublier."
+      ],
+      "signes": [
+        "<strong>Culpabilité</strong> dès qu'on s'arrête&nbsp;: le repos lui-même devient une performance <em>(par&nbsp;ex. penser à la liste des tâches dès le dimanche matin au lit, ou « jeter un œil » à ses mails professionnels en vacances)</em>.",
+        "Rester épuisé même après les vacances.",
+        "Scroller en permanence comme si c'était du repos&nbsp;: souvent, cela ne repose pas.",
+        "Chercher à rendre chaque loisir utile ou productif&nbsp;: les objectifs et les métriques envahissent jusqu'au temps libre."
+      ],
+      "nourrit": [
+        "Se <strong>détacher mentalement</strong> du travail en dehors des heures, au-delà du simple fait d'en être physiquement absent <em>(par&nbsp;ex. ne pas ouvrir son ordinateur un jour de congé, même « juste cinq minutes »)</em>.[[sonnentag2007]]",
+        "Traiter les temps libres comme une priorité non négociable, pas comme une variable qu'on ajuste selon ce qui reste.",
+        "Identifier ce qui nous repose vraiment. Le contact avec la nature améliore l'humeur, d'après plusieurs études.[[mcmahan2015]]",
+        "Couper les notifications et la disponibilité permanente&nbsp;: l'attention est une ressource limitée."
+      ],
+      "trompe": [
+        "<strong>Vacances sur-planifiées</strong> qui n'offrent aucune vraie décompression <em>(par&nbsp;ex. cocher trois pays en deux semaines avec une to-do des monuments à voir)</em>.",
+        "Utiliser seulement l'alcool et les écrans pour décrocher.",
+        "Jeux très compétitifs qui épuisent au lieu de détendre.",
+        "Remplir chaque minute de contenus pour ne jamais se retrouver seul avec soi-même."
+      ],
+      "liens": [
+        {
+          "vers": "subsistance",
+          "raison": "Récupération corporelle"
+        },
+        {
+          "vers": "creation",
+          "raison": "Temps libre &amp; jeu"
+        }
+      ],
+      "groupe": "corps",
+      "image": "transat",
+      "alt_image": "Un transat en bois à toile rayée. À côté, une petite table avec un verre et un chapeau posé au sol.",
+      "signe_court": "Je me sens coupable dès que je m'arrête.",
+      "premier_pas": "Bloquez une heure cette semaine, sans but et sans écran."
+    },
+    "affection": {
+      "page": "besoins/affection.html",
+      "nom": "Affection",
+      "sous_titre": "Aimer et se laisser aimer",
+      "texte": "Aimer et se sentir aimé n'est pas un luxe. La qualité de vos liens compte pour votre santé et votre goût de vivre. Quelques relations profondes comptent beaucoup. Des liens variés comptent aussi.",
+      "description": "Affection : aimer et se laisser aimer, dans quelques relations profondes.",
+      "apporte": [
+        "Un lien profond <strong>donne du sens</strong>&nbsp;: il nous rattache à quelqu'un qui sait qui on est, à qui on parle, à qui on manque quand on n'est pas là.[[baumeister1995]]",
+        "La qualité de nos relations change la manière dont on traverse le stress.[[uchino2006]]",
+        "Recevoir l'amour se pratique, autant que le donner. Parfois c'est même le plus difficile <em>(par&nbsp;ex. accueillir un compliment sans le minimiser, ou laisser un proche nous aider sans aussitôt chercher à rembourser)</em>.",
+        "Des liens solides sont liés à une vie plus longue. L'écart est proche de celui entre fumer et arrêter. Cela vient d'études sur plus de 300&nbsp;000 personnes.[[holtlunstad2010]]"
+      ],
+      "signes": [
+        "<strong>Se sentir seul</strong> alors même qu'on voit beaucoup de monde <em>(par&nbsp;ex. rentrer d'une soirée animée avec une sensation d'absence intérieure)</em>.[[cacioppo2010]]",
+        "Difficulté à accueillir l'affection quand on la reçoit, comme si ce n'était pas pour soi.",
+        "Chercher sans cesse à être reconnu ou validé, sans vraiment s'engager en retour.",
+        "Être toujours fatigué par les relations, ou éviter à l'avance par peur."
+      ],
+      "nourrit": [
+        "Comprendre son propre <abbr title=\"Concept issu des travaux de Bowlby et Ainsworth : la manière d'être en relation se forge en partie tôt dans la vie. Elle tend à se rejouer, et peut changer.\"><strong>style d'attachement</strong></abbr> (plutôt serein, anxieux ou fuyant) pour mieux reconnaître ses réactions en relation.[[hazan1987]]",
+        "Donner du temps à <strong>quelques relations profondes</strong>. Garder aussi des liens plus légers : voisins, groupes, activités.",
+        "Oser montrer une fragilité, mais seulement avec quelqu'un qui peut la recevoir sans juger.",
+        "Réduire les barrières invisibles : agenda trop plein, écrans partout, attention sans cesse coupée <em>(par&nbsp;ex. poser le téléphone dans une autre pièce pendant une visite)</em>."
+      ],
+      "trompe": [
+        "Multiplier les <strong>contacts en ligne</strong> sans jamais construire de lien profond.",
+        "Ne compter que sur une seule personne et laisser tomber amis et famille.",
+        "Enchaîner les relations sans jamais s'engager&nbsp;: l'intimité reste toujours pour plus tard.",
+        "Remplacer les liens concrets par l'attachement à une cause, un groupe abstrait ou une figure admirée de loin."
+      ],
+      "liens": [
+        {
+          "vers": "protection",
+          "raison": "Des liens qui sécurisent"
+        },
+        {
+          "vers": "participation",
+          "raison": "Liens et appartenance"
+        }
+      ],
+      "groupe": "autres",
+      "image": "lettre",
+      "alt_image": "Une enveloppe ouverte avec une lettre écrite. Un cachet rouge clair en forme de cœur. Une fleur.",
+      "signe_court": "La solitude est là, même avec du monde autour.",
+      "premier_pas": "Donnez des nouvelles à une personne qui compte. Pendant l'échange, laissez le téléphone de côté."
+    },
+    "participation": {
+      "page": "besoins/participation.html",
+      "nom": "Participation",
+      "sous_titre": "Contribuer, tenir un rôle",
+      "texte": "Appartenir à un collectif et y tenir un rôle reconnu par les autres, même modeste. Quand un grand objectif personnel s'éloigne ou s'achève, contribuer à quelque chose qui nous dépasse peut donner une direction nouvelle, pas pour briller, mais pour être utile ensemble.",
+      "description": "Participation : contribuer, tenir un rôle reconnu, appartenir au collectif.",
+      "apporte": [
+        "Appartenir activement à un groupe <strong>vous ancre</strong> dans un lieu. Là où plus de gens rejoignent des associations, il y a moins de décès.[[kawachi1997]] Ce lien ne prouve pas une cause.",
+        "Le bénévolat est lié à un meilleur moral.[[jenkinson2013]] La preuve reste limitée.",
+        "Tenir un rôle reconnu par d'autres donne une matière concrète à notre identité.",
+        "<abbr title=\"Équilibre dans la durée entre donner, recevoir et rendre, pas une comptabilité de l'instant, mais une confiance entretenue.\">La réciprocité</abbr> (donner, recevoir, revenir vers les autres) est le ciment qui fait tenir les liens dans le temps."
+      ],
+      "signes": [
+        "Se sentir <strong>inutile</strong> et à la marge, même quand on est entouré <em>(par&nbsp;ex. avoir l'impression, au bureau ou en famille, que tout continuerait à tourner pareil sans nous)</em>. Le chômage, par exemple, pèse sur la santé mentale.[[paul2009]]",
+        "Cynisme et désengagement de la vie commune, à force de déceptions répétées.",
+        "Difficulté à s'investir longtemps dans un projet collectif.",
+        "Chercher à appartenir à des groupes extrêmes qui veulent tout englober."
+      ],
+      "nourrit": [
+        "Choisir un engagement qui correspond à ses <strong>valeurs profondes</strong>, pas n'importe lequel <em>(par&nbsp;ex. donner du temps à une cause qui nous touche vraiment, plutôt qu'à celle qui est médiatique du moment)</em>.",
+        "Accepter des responsabilités progressives et concrètes, à la mesure de sa propre vie.",
+        "Cultiver la fiabilité et la réciprocité&nbsp;: être présent dans la durée plutôt que briller un court instant.",
+        "Relier son action à un but plus grand que soi, sans exiger qu'elle sauve le monde."
+      ],
+      "trompe": [
+        "<strong>Appartenance passive</strong> en ligne : consommer sans jamais rien donner en retour <em>(par&nbsp;ex. être membre de dizaines de groupes en ligne sans y avoir jamais écrit un seul message)</em>.",
+        "S'affilier à une idéologie rigide pour y trouver du sens&nbsp;: appartenir devient alors plus important que penser.",
+        "Suivre passivement des influenceurs ou des communautés fermées, sans jamais y tenir un rôle actif.",
+        "Critiquer en permanence comme seule forme d'engagement, sans jamais se mettre soi-même à l'œuvre."
+      ],
+      "liens": [
+        {
+          "vers": "affection",
+          "raison": "Liens &amp; appartenance"
+        },
+        {
+          "vers": "identite",
+          "raison": "Rôle &amp; reconnaissance"
+        }
+      ],
+      "groupe": "autres",
+      "image": "tablee",
+      "alt_image": "Une table ronde avec 6 chaises autour. Une chaise rouge clair est tirée. Des tasses et une grande feuille.",
+      "signe_court": "Je me sens inutile, à l'écart.",
+      "premier_pas": "Proposez une aide précise à un groupe proche de vous. Une petite tâche suffit."
+    },
+    "identite": {
+      "page": "besoins/identite.html",
+      "nom": "Identité",
+      "sous_titre": "Continuité et cohérence de soi",
+      "texte": "Une continuité avec soi-même, une valeur stable, une cohérence entre ce qu'on pense et ce qu'on fait. Après un grand objectif, une identité construite sur la seule performance peut vaciller : il faut alors retrouver ce qui reste quand le rôle s'efface. C'est parfois là que la vie recommence.",
+      "description": "Identité : continuité et cohérence de soi, ce qui reste quand le rôle s'efface.",
+      "apporte": [
+        "La <strong>cohérence</strong> entre ses valeurs et ses actes nourrit le sens jour après jour.[[ryandeci2017]]",
+        "Se raconter sa propre histoire (passé, présent, futur) construit l'identité&nbsp;: elle se raconte, se reprend, s'affine avec le temps.[[mcadams2001]]",
+        "Être bienveillant envers soi-même <abbr title=\"Se traiter soi-même avec la bienveillance qu'on offrirait à un ami en difficulté (Kristin Neff).\">(auto-compassion)</abbr> s'apprend. Des thérapies qui l'enseignent réduisent anxiété et dépression, sans faire mieux que d'autres soins.[[wilson2019]]",
+        "Apprendre à se reconnaître soi-même <strong>sans dépendre du regard des autres</strong>, c'est un travail de toute la vie."
+      ],
+      "signes": [
+        "<strong>Sensation de vide identitaire</strong>, instabilité de soi, parfois après une perte ou après un grand accomplissement <em>(par&nbsp;ex. avoir obtenu le poste rêvé et ne plus savoir qui l'on est sans ce projet, ou perdre un proche et sentir disparaître une partie de soi avec)</em>.",
+        "S'adapter comme un caméléon à chaque personne, au point de ne plus savoir qui on est.",
+        "Être très sensible à la moindre critique et y repenser longtemps après.[[crocker2003]]",
+        "Instabilité dans les grands choix de vie, décisions sans cesse remises en question."
+      ],
+      "nourrit": [
+        "Distinguer <strong>ses vraies valeurs</strong> (celles qui sont vraiment à soi) de celles qu'on a adoptées sans choisir (venues des parents, de la société) <em>(par&nbsp;ex. se demander si « réussir » reste important une fois coupée la voix familiale qui l'a répété)</em>. Clarifier ses valeurs peut aider, d'après des études de laboratoire.[[ryandeci2017]][[levin2012]]",
+        "Agir en accord avec ses valeurs sans attendre d'être validé par les autres, même quand personne ne regarde.",
+        "Pratiquer régulièrement l'auto-compassion&nbsp;: se parler à soi-même comme on parlerait à un ami cher.",
+        "Construire un <strong>récit de sa vie</strong> où chaque chapitre a sa place, y compris les échecs."
+      ],
+      "trompe": [
+        "Identité qui dépend entièrement de la <strong>reconnaissance des autres</strong>&nbsp;: succès, applaudissements, regards.",
+        "Achats démonstratifs comme signal de ce qu'on est&nbsp;: on finit par se définir par ce qu'on possède <em>(par&nbsp;ex. accumuler des marques visibles pour que les autres « devinent » qui l'on est)</em>.",
+        "Se comparer aux autres vers le bas pour se sentir meilleur à leurs dépens.",
+        "S'accrocher à une idéologie rigide pour éviter le doute&nbsp;: la certitude remplace la réflexion."
+      ],
+      "liens": [
+        {
+          "vers": "liberte",
+          "raison": "Cohérence valeurs &amp; actions"
+        },
+        {
+          "vers": "participation",
+          "raison": "Reconnaissance sociale"
+        }
+      ],
+      "groupe": "autres",
+      "image": "miroir",
+      "alt_image": "Un miroir ovale sur un petit meuble à tiroir. Devant, une brosse se reflète dans la glace.",
+      "signe_court": "Je ne sais plus très bien qui je suis.",
+      "premier_pas": "Notez 3 choses qui comptent pour vous. Demandez-vous si elles viennent bien de vous."
+    },
+    "comprehension": {
+      "page": "besoins/comprehension.html",
+      "nom": "Compréhension",
+      "sous_titre": "Apprendre, maîtriser, comprendre",
+      "texte": "Apprendre, comprendre, devenir bon dans un domaine. Le sens des choses passe aussi par l'effort de les comprendre&nbsp;: pas seulement le monde, mais aussi ce qu'on y fait. La compétence construite avec patience nourrit l'engagement.",
+      "description": "Compréhension : apprendre, maîtriser, comprendre pour habiter le monde avec prise.",
+      "apporte": [
+        "Apprendre donne une <strong>prise</strong> sur le monde&nbsp;: il devient moins menaçant, plus habitable.[[bandura1997]]",
+        "Se sentir compétent nourrit la confiance et l'engagement, sans dépendre en permanence des encouragements des autres.[[vansteenkiste2020]]",
+        "Cet état où l'on est <strong>totalement absorbé</strong> dans une tâche, à la fois concentré et heureux (le <abbr title=\"Concept du psychologue Csikszentmihalyi : expérience optimale où un défi juste à la hauteur de ses compétences fait disparaître l'effort et le temps.\">« flow »</abbr>), peut signaler qu'une activité vous convient.[[csikszentmihalyi1990]]",
+        "Prendre le temps d'approfondir un domaine aide à s'y sentir compétent."
+      ],
+      "signes": [
+        "<strong>Tout remettre à plus tard</strong>, ne plus arriver à décider <em>(par&nbsp;ex. faire défiler les formations en ligne pendant des semaines sans jamais en choisir une)</em>. Remettre à plus tard sert souvent à fuir un malaise sur le moment.[[sirois2013]]",
+        "Perfectionnisme qui empêche même d'essayer.",
+        "Sentiment d'être un imposteur ; abandon dès la première difficulté.",
+        "Plus de curiosité&nbsp;: tout devient gris."
+      ],
+      "nourrit": [
+        "<strong>Pratiquer régulièrement avec un retour immédiat</strong> sur ce qu'on fait (corrections, feedback). Ericsson a montré l'importance de cette pratique ; d'autres études l'ont nuancée : son effet varie selon les domaines.[[ericsson1993]][[macnamara2014]]",
+        "Choisir une tâche un peu au-dessus de son niveau, avec de l'aide au besoin. Ni trop facile, ni trop dure. Ce bon niveau change avec le temps <em>(par&nbsp;ex. apprendre un morceau légèrement au-dessus de son niveau, pas le morceau virtuose qui fait abandonner dès la première mesure)</em>.[[vygotsky1978]]",
+        "Accepter d'être <strong>mauvais au début</strong>&nbsp;: c'est une étape normale, pas une preuve qu'on ne peut pas y arriver.",
+        "Célébrer les progrès plutôt que viser seulement le résultat final."
+      ],
+      "trompe": [
+        "<strong>Collectionner les diplômes et certifications</strong> sans vraiment pratiquer ce qu'ils attestent.",
+        "Regarder passivement des vidéos ou des contenus courts sans jamais s'y engager activement.",
+        "Se comparer à des niveaux impossibles à atteindre&nbsp;: cela paralyse toute tentative.",
+        "Croire qu'il faut attendre la motivation pour commencer <em>(par&nbsp;ex. se dire « je m'y mets quand je serai prêt », alors que cinq minutes maladroites suffisent à lancer le mouvement)</em>. La motivation vient souvent en agissant."
+      ],
+      "liens": [
+        {
+          "vers": "creation",
+          "raison": "Maîtrise &amp; expression"
+        },
+        {
+          "vers": "liberte",
+          "raison": "Prise sur sa propre pensée"
+        }
+      ],
+      "groupe": "agir",
+      "image": "connaissances",
+      "alt_image": "Un livre ouvert d'où montent des fiches et des boules reliées par des tiges.",
+      "signe_court": "Je remets tout à plus tard.",
+      "premier_pas": "Choisissez une seule chose à apprendre. Commencez aujourd'hui, pendant 5 minutes."
+    },
+    "creation": {
+      "page": "besoins/creation.html",
+      "nom": "Création",
+      "sous_titre": "Inventer, exprimer, produire",
+      "texte": "Créer, inventer, produire. Créer vaut pour l'acte lui-même, pas pour son résultat. Cela ouvre une voie quand la performance ne suffit plus&nbsp;: une manière d'habiter le monde sans avoir à vaincre quoi que ce soit.",
+      "description": "Création : inventer, exprimer, produire. Une voie qui ouvre quand la performance ne suffit plus.",
+      "apporte": [
+        "Créer est une manière <strong>personnelle d'habiter</strong> le monde&nbsp;: c'est laisser une trace, sans prétendre parler pour tous.",
+        "La concentration heureuse pendant la création peut suffire, quel que soit le résultat.[[csikszentmihalyi1990]]",
+        "Écrire sur ce que vous avez vécu peut aider un peu. L'effet mesuré est faible.[[pennebaker1997]][[frattaroli2006]]",
+        "Créer vaut la peine même sans talent reconnu&nbsp;: la valeur est dans l'acte, pas dans la manière dont ce sera reçu <em>(par&nbsp;ex. tenir un carnet qu'on ne montrera à personne, ou improviser au piano sans public)</em>."
+      ],
+      "signes": [
+        "Sentiment de <strong>vide intérieur</strong>, ennui profond même dans une vie objectivement bien remplie <em>(par&nbsp;ex. une vie lisse et réussie en apparence, avec l'impression diffuse que « ce n'est pas vraiment soi qui vit ça »)</em>.",
+        "Difficulté à mettre en mots ou à exprimer ce qu'on ressent à l'intérieur.",
+        "Consommer de la culture de manière passive, sans jamais rien produire soi-même.",
+        "Perfectionnisme qui bloque tout avant même qu'on ait commencé."
+      ],
+      "nourrit": [
+        "<strong>Pratiquer régulièrement sans se juger</strong> : tenir un journal, dessiner, improviser, cuisiner, photographier.",
+        "Séparer la création du regard extérieur&nbsp;: créer d'abord pour soi, seulement ensuite pour un public.",
+        "Réserver chaque semaine un temps protégé, non négociable, pour créer.",
+        "Accepter de faire du « mauvais travail » : c'est une étape nécessaire, et c'est là que commence le bon."
+      ],
+      "trompe": [
+        "Créer en courant après des <strong>métriques extérieures</strong>&nbsp;: likes, ventes, algorithmes <em>(par&nbsp;ex. ne poster une photo que si elle va « bien marcher », au point d'oublier pourquoi on l'avait prise)</em>.",
+        "Attendre que l'inspiration vienne&nbsp;: elle arrive souvent en faisant.",
+        "Se comparer à des professionnels alors qu'on ne cherche pas la même chose qu'eux.",
+        "Se contraindre par des objectifs de performance qui tuent le plaisir de faire."
+      ],
+      "liens": [
+        {
+          "vers": "comprehension",
+          "raison": "Maîtrise &amp; expression"
+        },
+        {
+          "vers": "loisir",
+          "raison": "Jeu libre &amp; flow"
+        }
+      ],
+      "groupe": "agir",
+      "image": "chevalet",
+      "alt_image": "Un chevalet en bois porte une toile commencée. Devant, une palette de peinture et un pot de pinceaux.",
+      "signe_court": "Je m'ennuie, même quand mes journées sont pleines.",
+      "premier_pas": "Faites une petite chose de vos mains, juste pour vous. Ne la montrez à personne."
+    },
+    "liberte": {
+      "page": "besoins/liberte.html",
+      "nom": "Liberté",
+      "sous_titre": "Agir selon ses valeurs propres",
+      "texte": "Être le vrai moteur de sa propre vie. Choisir en accord avec ses valeurs, non par simple réaction. La liberté, ce n'est pas fuir tout engagement, c'est choisir ses jours avec discernement, pouvoir dire oui et non à partir de soi.",
+      "description": "Liberté : être l'agent causal de sa propre vie, choisir selon ses valeurs.",
+      "apporte": [
+        "L'autonomie comme <abbr title=\"Autonomie au sens de Ryan &amp; Deci : agir en accord avec ses valeurs propres, pas en indépendance totale des autres.\"><strong>cohérence intérieure</strong></abbr>, pas comme une indépendance absolue envers tout le monde.[[ryandeci2017]][[vansteenkiste2020]]",
+        "Agir selon ses propres valeurs est une liberté plus riche que la simple absence de contraintes. L'économiste Amartya Sen parle de <abbr title=\"Chez Amartya Sen : les possibilités concrètes de mener la vie qu'on a des raisons de choisir (approche par les capabilités).\">« libertés réelles »</abbr> : pouvoir vraiment mener la vie que l'on juge bonne.[[sen1999]]",
+        "La liberté intérieure peut se construire par de petites décisions répétées <em>(par&nbsp;ex. commencer par dire non à un verre qu'on ne veut pas, puis à une réunion qui ne nous concerne pas, puis à un projet qu'on ne choisit pas vraiment)</em>.",
+        "Pouvoir dire non <strong>ouvre</strong> la capacité à dire vraiment oui. Sans cela, chaque oui reste ambigu."
+      ],
+      "signes": [
+        "Difficulté à <strong>décider seul</strong>, même pour des choix mineurs, sans chercher l'approbation d'un autre <em>(par&nbsp;ex. hésiter entre deux plats au restaurant au point de faire le tour de la table pour un avis)</em>.",
+        "Rancune contre les figures d'autorité&nbsp;: elles décident, on subit.",
+        "Révolte par réaction, sans projet personnel : on sait contre quoi on est, pas pour quoi.",
+        "Passivité après des épreuves impossibles à contrôler&nbsp;: c'est <abbr title=\"Idée de Seligman et Maier (1967), corrigée par eux en 2016, à partir de travaux surtout chez l'animal.\">l'impuissance acquise</abbr>. La passivité viendrait d'abord toute seule. Ce qui s'apprend, c'est que l'on peut agir sur la situation.[[maier2016]]"
+      ],
+      "nourrit": [
+        "S'exercer à <strong>décider de plus en plus par soi-même</strong>&nbsp;: commencer par de petites choses <em>(par&nbsp;ex. choisir son week-end sans consulter personne, puis ses prochaines vacances, puis un changement de vie sans attendre la permission)</em>.",
+        "Repérer les contextes qui nous enlèvent de l'autonomie (relations, contrats, habitudes) et ceux qui la soutiennent.",
+        "Développer sa capacité à se positionner dans les relations importantes&nbsp;: poser ses limites sans les justifier sans fin.",
+        "Revenir régulièrement sur ses valeurs, car elles évoluent avec l'expérience."
+      ],
+      "trompe": [
+        "<strong>Dire systématiquement non</strong> à tout&nbsp;: ce n'est pas la liberté, c'est encore une forme de dépendance.",
+        "Le consumérisme comme fausse liberté de choix : choisir entre vingt marques n'est pas choisir sa vie.",
+        "Refuser systématiquement tout engagement au nom de la liberté&nbsp;: la liberté sans engagement se dissout.",
+        "Indépendance affective par défense, qui évite la vulnérabilité sous prétexte d'autonomie."
+      ],
+      "liens": [
+        {
+          "vers": "identite",
+          "raison": "Cohérence valeurs &amp; actions"
+        },
+        {
+          "vers": "comprehension",
+          "raison": "Prise sur sa propre pensée"
+        }
+      ],
+      "groupe": "agir",
+      "image": "cage",
+      "alt_image": "Une cage ancienne en laiton, vide, la porte grande ouverte. Une plume est posée dehors.",
+      "signe_court": "J'ai du mal à décider sans l'avis des autres.",
+      "premier_pas": "Prenez aujourd'hui une petite décision par vous-même. Par exemple, votre repas."
+    }
+  },
+  "sources": {
+    "maxneef1991": "<span class=\"ref-tag th\">TH</span>Max-Neef, M. A. (1991). <em>Human scale development: Conception, application and further reflections</em>. The Apex Press.",
+    "maxneef1992": "<span class=\"ref-tag th\">TH</span>Max-Neef, M. (1992). Development and human needs. In P. Ekins &amp; M. Max-Neef (Eds.), <em>Real-life economics: Understanding wealth creation</em>. Routledge. <a href=\"https://doi.org/10.4324/9780203012796\">doi:10.4324/9780203012796</a>",
+    "ryandeci2017": "<span class=\"ref-tag th\">TH</span>Ryan, R. M., &amp; Deci, E. L. (2017). <em>Self-determination theory: Basic psychological needs in motivation, development, and wellness</em>. Guilford Press.",
+    "vansteenkiste2020": "<span class=\"ref-tag th\">TH</span>Vansteenkiste, M., Ryan, R. M., &amp; Soenens, B. (2020). Basic psychological need theory: Advancements, critical themes, and future directions. <em>Motivation and Emotion</em>, <em>44</em>(1), 1-31. <a href=\"https://doi.org/10.1007/s11031-019-09818-1\">doi:10.1007/s11031-019-09818-1</a>",
+    "steger2012": "<span class=\"ref-tag th\">TH</span>Steger, M. F. (2012). Making meaning in life. <em>Psychological Inquiry</em>, <em>23</em>(4), 381-385. <a href=\"https://doi.org/10.1080/1047840X.2012.720832\">doi:10.1080/1047840X.2012.720832</a>",
+    "ryff2014": "<span class=\"ref-tag th\">TH</span>Ryff, C. D. (2014). Psychological well-being revisited: Advances in the science and practice of eudaimonia. <em>Psychotherapy and Psychosomatics</em>, <em>83</em>(1), 10-28. <a href=\"https://doi.org/10.1159/000353263\">doi:10.1159/000353263</a>",
+    "wong2011": "<span class=\"ref-tag th\">TH</span>Wong, P. T. P. (2011). Positive psychology 2.0: Towards a balanced interactive model of the good life. <em>Canadian Psychology</em>, <em>52</em>(2), 69-81. <a href=\"https://doi.org/10.1037/a0022511\">doi:10.1037/a0022511</a>",
+    "baumeister1995": "<span class=\"ref-tag th\">TH</span>Baumeister, R. F., &amp; Leary, M. R. (1995). The need to belong: Desire for interpersonal attachments as a fundamental human motivation. <em>Psychological Bulletin</em>, <em>117</em>(3), 497-529. <a href=\"https://doi.org/10.1037/0033-2909.117.3.497\">doi:10.1037/0033-2909.117.3.497</a>",
+    "southwick2014": "<span class=\"ref-tag th\">TH</span>Southwick, S. M., Bonanno, G. A., Masten, A. S., Panter-Brick, C., &amp; Yehuda, R. (2014). Resilience definitions, theory, and challenges: Interdisciplinary perspectives. <em>European Journal of Psychotraumatology</em>, <em>5</em>, 25338. <a href=\"https://doi.org/10.3402/ejpt.v5.25338\">doi:10.3402/ejpt.v5.25338</a>",
+    "sen1999": "<span class=\"ref-tag th\">TH</span>Sen, A. (1999). <em>Development as freedom</em>. Oxford University Press.",
+    "seligman2011": "<span class=\"ref-tag th\">TH</span>Seligman, M. E. P. (2011). <em>Flourish: A visionary new understanding of happiness and well-being</em>. Free Press.",
+    "huta2014": "<span class=\"ref-tag th\">TH</span>Huta, V., &amp; Waterman, A. S. (2014). Eudaimonia and its distinction from hedonia: Developing a classification and terminology for understanding conceptual and operational definitions. <em>Journal of Happiness Studies</em>, <em>15</em>(6), 1425-1456. <a href=\"https://doi.org/10.1007/s10902-013-9485-0\">doi:10.1007/s10902-013-9485-0</a>",
+    "bowlby1982": "<span class=\"ref-tag th\">TH</span>Bowlby, J. (1982). <em>Attachment and loss, Vol. 1: Attachment</em> (2nd ed.). Basic Books.",
+    "marmot2020": "<span class=\"ref-tag obs\">OBS</span>Marmot, M., Allen, J., Boyce, T., Goldblatt, P., &amp; Morrison, J. (2020). <em>Health equity in England: The Marmot Review 10 years on</em>. Institute of Health Equity. <a href=\"https://www.instituteofhealthequity.org/resources-reports/marmot-review-10-years-on\">instituteofhealthequity.org</a>",
+    "ekelund2019": "<span class=\"ref-tag ma\">MA</span>Ekelund, U., Tarp, J., Steene-Johannessen, J., et al. (2019). Dose-response associations between accelerometry measured physical activity and sedentary time and all cause mortality: Systematic review and harmonised meta-analysis. <em>BMJ</em>, <em>366</em>, l4570. <a href=\"https://doi.org/10.1136/bmj.l4570\">doi:10.1136/bmj.l4570</a>",
+    "mcewen2007": "<span class=\"ref-tag th\">TH</span>McEwen, B. S. (2007). Physiology and neurobiology of stress and adaptation: Central role of the brain. <em>Physiological Reviews</em>, <em>87</em>(3), 873-904. <a href=\"https://doi.org/10.1152/physrev.00041.2006\">doi:10.1152/physrev.00041.2006</a>",
+    "elliot2003": "<span class=\"ref-tag obs\">OBS</span>Elliot, A. J., &amp; Reis, H. T. (2003). Attachment and exploration in adulthood. <em>Journal of Personality and Social Psychology</em>, <em>85</em>(2), 317-331. <a href=\"https://doi.org/10.1037/0022-3514.85.2.317\">doi:10.1037/0022-3514.85.2.317</a>",
+    "hirshkowitz2015": "<span class=\"ref-tag th\">TH</span>Hirshkowitz, M., Whiton, K., Albert, S. M., et al. (2015). National Sleep Foundation's sleep time duration recommendations: Methodology and results summary. <em>Sleep Health</em>, <em>1</em>(1), 40-43. <a href=\"https://doi.org/10.1016/j.sleh.2014.12.010\">doi:10.1016/j.sleh.2014.12.010</a>",
+    "simon2024": "<span class=\"ref-tag th\">TH</span>Simon, G. E., Moise, N., &amp; Mohr, D. C. (2024). Management of depression in adults: A review. <em>JAMA</em>, <em>332</em>(2), 141-152. <a href=\"https://doi.org/10.1001/jama.2024.5756\">doi:10.1001/jama.2024.5756</a>",
+    "bandura1997": "<span class=\"ref-tag th\">TH</span>Bandura, A. (1997). <em>Self-efficacy: The exercise of control</em>. W. H. Freeman.",
+    "holtlunstad2010": "<span class=\"ref-tag ma\">MA</span>Holt-Lunstad, J., Smith, T. B., &amp; Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. <em>PLoS Medicine</em>, <em>7</em>(7), e1000316. <a href=\"https://doi.org/10.1371/journal.pmed.1000316\">doi:10.1371/journal.pmed.1000316</a>",
+    "holtlunstad2015": "<span class=\"ref-tag ma\">MA</span>Holt-Lunstad, J., Smith, T. B., Baker, M., Harris, T., &amp; Stephenson, D. (2015). Loneliness and social isolation as risk factors for mortality: A meta-analytic review. <em>Perspectives on Psychological Science</em>, <em>10</em>(2), 227-237. <a href=\"https://doi.org/10.1177/1745691614568352\">doi:10.1177/1745691614568352</a>",
+    "hazan1987": "<span class=\"ref-tag th\">TH</span>Hazan, C., &amp; Shaver, P. (1987). Romantic love conceptualized as an attachment process. <em>Journal of Personality and Social Psychology</em>, <em>52</em>(3), 511-524. <a href=\"https://doi.org/10.1037/0022-3514.52.3.511\">doi:10.1037/0022-3514.52.3.511</a>",
+    "uchino2006": "<span class=\"ref-tag th\">TH</span>Uchino, B. N. (2006). Social support and health: A review of physiological processes potentially underlying links to disease outcomes. <em>Journal of Behavioral Medicine</em>, <em>29</em>(4), 377-387. <a href=\"https://doi.org/10.1007/s10865-006-9056-5\">doi:10.1007/s10865-006-9056-5</a>",
+    "cacioppo2010": "<span class=\"ref-tag th\">TH</span>Hawkley, L. C., &amp; Cacioppo, J. T. (2010). Loneliness matters: A theoretical and empirical review of consequences and mechanisms. <em>Annals of Behavioral Medicine</em>, <em>40</em>(2), 218-227. <a href=\"https://doi.org/10.1007/s12160-010-9210-8\">doi:10.1007/s12160-010-9210-8</a>",
+    "kawachi1997": "<span class=\"ref-tag obs\">OBS</span>Kawachi, I., Kennedy, B. P., Lochner, K., &amp; Prothrow-Stith, D. (1997). Social capital, income inequality, and mortality. <em>American Journal of Public Health</em>, <em>87</em>(9), 1491-1498. <a href=\"https://doi.org/10.2105/AJPH.87.9.1491\">doi:10.2105/AJPH.87.9.1491</a>",
+    "jenkinson2013": "<span class=\"ref-tag ma\">MA</span>Jenkinson, C. E., Dickens, A. P., Jones, K., et al. (2013). Is volunteering a public health intervention? A systematic review and meta-analysis of the health and survival of volunteers. <em>BMC Public Health</em>, <em>13</em>, 773. <a href=\"https://doi.org/10.1186/1471-2458-13-773\">doi:10.1186/1471-2458-13-773</a>",
+    "paul2009": "<span class=\"ref-tag ma\">MA</span>Paul, K. I., &amp; Moser, K. (2009). Unemployment impairs mental health: Meta-analyses. <em>Journal of Vocational Behavior</em>, <em>74</em>(3), 264-282. <a href=\"https://doi.org/10.1016/j.jvb.2009.01.001\">doi:10.1016/j.jvb.2009.01.001</a>",
+    "csikszentmihalyi1990": "<span class=\"ref-tag th\">TH</span>Csikszentmihalyi, M. (1990). <em>Flow: The psychology of optimal experience</em>. Harper &amp; Row.",
+    "ericsson1993": "<span class=\"ref-tag th\">TH</span>Ericsson, K. A., Krampe, R. T., &amp; Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. <em>Psychological Review</em>, <em>100</em>(3), 363-406. <a href=\"https://doi.org/10.1037/0033-295X.100.3.363\">doi:10.1037/0033-295X.100.3.363</a>",
+    "macnamara2014": "<span class=\"ref-tag ma\">MA</span>Macnamara, B. N., Hambrick, D. Z., &amp; Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. <em>Psychological Science</em>, <em>25</em>(8), 1608-1618. <a href=\"https://doi.org/10.1177/0956797614535810\">doi:10.1177/0956797614535810</a> (correction, 2018: <a href=\"https://doi.org/10.1177/0956797618769891\">doi:10.1177/0956797618769891</a>)",
+    "vygotsky1978": "<span class=\"ref-tag th\">TH</span>Vygotsky, L. S. (1978). <em>Mind in society: The development of higher psychological processes</em>. Harvard University Press.",
+    "sirois2013": "<span class=\"ref-tag th\">TH</span>Sirois, F., &amp; Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: Consequences for future self. <em>Social and Personality Psychology Compass</em>, <em>7</em>(2), 115-127. <a href=\"https://doi.org/10.1111/spc3.12011\">doi:10.1111/spc3.12011</a>",
+    "pennebaker1997": "<span class=\"ref-tag th\">TH</span>Pennebaker, J. W. (1997). Writing about emotional experiences as a therapeutic process. <em>Psychological Science</em>, <em>8</em>(3), 162-166. <a href=\"https://doi.org/10.1111/j.1467-9280.1997.tb00403.x\">doi:10.1111/j.1467-9280.1997.tb00403.x</a>",
+    "frattaroli2006": "<span class=\"ref-tag ma\">MA</span>Frattaroli, J. (2006). Experimental disclosure and its moderators: A meta-analysis. <em>Psychological Bulletin</em>, <em>132</em>(6), 823-865. <a href=\"https://doi.org/10.1037/0033-2909.132.6.823\">doi:10.1037/0033-2909.132.6.823</a>",
+    "sonnentag2007": "<span class=\"ref-tag obs\">OBS</span>Sonnentag, S., &amp; Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. <em>Journal of Occupational Health Psychology</em>, <em>12</em>(3), 204-221. <a href=\"https://doi.org/10.1037/1076-8998.12.3.204\">doi:10.1037/1076-8998.12.3.204</a>",
+    "mcmahan2015": "<span class=\"ref-tag ma\">MA</span>McMahan, E. A., &amp; Estes, D. (2015). The effect of contact with natural environments on positive and negative affect: A meta-analysis. <em>The Journal of Positive Psychology</em>, <em>10</em>(6), 507-519. <a href=\"https://doi.org/10.1080/17439760.2014.994224\">doi:10.1080/17439760.2014.994224</a>",
+    "mcadams2001": "<span class=\"ref-tag th\">TH</span>McAdams, D. P. (2001). The psychology of life stories. <em>Review of General Psychology</em>, <em>5</em>(2), 100-122. <a href=\"https://doi.org/10.1037/1089-2680.5.2.100\">doi:10.1037/1089-2680.5.2.100</a>",
+    "crocker2003": "<span class=\"ref-tag th\">TH</span>Crocker, J., &amp; Wolfe, C. T. (2001). Contingencies of self-worth. <em>Psychological Review</em>, <em>108</em>(3), 593-623. <a href=\"https://doi.org/10.1037/0033-295X.108.3.593\">doi:10.1037/0033-295X.108.3.593</a>",
+    "wilson2019": "<span class=\"ref-tag ma\">MA</span>Wilson, A. C., Mackintosh, K., Power, K., &amp; Chan, S. W. Y. (2019). Effectiveness of self-compassion related therapies: A systematic review and meta-analysis. <em>Mindfulness</em>, <em>10</em>(6), 979-995. <a href=\"https://doi.org/10.1007/s12671-018-1037-6\">doi:10.1007/s12671-018-1037-6</a>",
+    "levin2012": "<span class=\"ref-tag ma\">MA</span>Levin, M. E., Hildebrandt, M. J., Lillis, J., &amp; Hayes, S. C. (2012). The impact of treatment components suggested by the psychological flexibility model: A meta-analysis of laboratory-based component studies. <em>Behavior Therapy</em>, <em>43</em>(4), 741-756. <a href=\"https://doi.org/10.1016/j.beth.2012.05.003\">doi:10.1016/j.beth.2012.05.003</a>",
+    "maier2016": "<span class=\"ref-tag th\">TH</span>Maier, S. F., &amp; Seligman, M. E. P. (2016). Learned helplessness at fifty: Insights from neuroscience. <em>Psychological Review</em>, <em>123</em>(4), 349-367. <a href=\"https://doi.org/10.1037/rev0000033\">doi:10.1037/rev0000033</a>",
+    "neff2003": "<span class=\"ref-tag th\">TH</span>Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. <em>Self and Identity</em>, <em>2</em>(2), 85-101. <a href=\"https://doi.org/10.1080/15298860309032\">doi:10.1080/15298860309032</a>",
+    "kasser2002": "<span class=\"ref-tag th\">TH</span>Kasser, T. (2002). <em>The high price of materialism</em>. MIT Press."
+  }
+}

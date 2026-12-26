@@ -1,57 +1,67 @@
 # Besoins humains fondamentaux
 
-Guide interactif bilingue (FR/EN) sur les neuf besoins humains fondamentaux selon la taxonomie de Manfred Max-Neef (1991).
+Cours public en français et en anglais sur les 9 besoins humains décrits par Manfred Max-Neef (1991).
 
-Auteur : **Dr FENOHASINA T.J. Felicien** — Psychiatre.
+Auteur : **Dr FENOHASINA T.J. Felicien**, psychiatre.
 
-## Structure
+## Les pages
 
-```
-├── index.html                  Page d'accueil (FR)
-├── references.html             Sources et méthodologie (FR)
-├── besoins/                    9 pages besoin (FR)
-├── en/
-│   ├── index.html              Home (EN)
-│   ├── references.html         Sources and methodology (EN)
-│   └── needs/                  9 need pages (EN)
-├── assets/
-│   ├── styles.css              Design system
-│   ├── fonts.css               @font-face locaux
-│   ├── fonts/                  WOFF2 auto-hébergés
-│   ├── main.js                 Module ES — thème, recherche, navigation
-│   └── favicon.svg
-├── sitemap.xml
-├── robots.txt
-└── set_base_url.py             Reconfigure le domaine de déploiement
-```
+| Page | Français | Anglais |
+| --- | --- | --- |
+| Accueil | `index.html` | `en/index.html` |
+| Les 9 besoins | `besoins/*.html` | `en/needs/*.html` |
+| Comprendre | `comprendre.html` | `en/understand.html` |
+| Sources | `references.html` | `en/references.html` |
 
-## Utilisation locale
+## Où modifier
 
-Servir localement (aucun build requis) :
+| Quoi | Fichier |
+| --- | --- |
+| Les textes | `src/contenu/fr.json`, `src/contenu/en.json` |
+| La liste des sources | `src/sources_fr.html`, `src/sources_en.html` |
+| La mise en page | `scripts/build.py` |
+| Le style | `assets/styles.css`, `assets/fonts.css` |
+| Le thème, les définitions, l'impression | `assets/main.js` |
+| Les images | `assets/images/` |
+
+Les pages HTML et `sitemap.xml` sont fabriqués : ne les modifiez pas à la main.
+
 ```bash
-python -m http.server 8000
+python3 scripts/build.py          # écrit les pages
+python3 scripts/build.py --check  # sort 1 si une page n'est pas à jour
 ```
+
+Dans un texte, `[[id]]` pose un appel de note vers la source `id`. `<em>(par ex. ...)</em>` met l'exemple à la ligne.
+`<abbr title="définition">mot</abbr>` ajoute une définition qui s'ouvre au clic, au doigt ou au clavier.
+
+## Les images
+
+Chaque besoin a une pièce, nommée dans le champ `image` du JSON, en 3 fichiers :
+
+- `<image>-480.webp` et `<image>.webp` (1200 px, fond beige) pour le thème clair ;
+- `<image>-detoure.webp` (fond transparent) pour le thème sombre et la page du besoin.
+
+`neuf-besoins.webp` est l'image de l'accueil, `neuf-besoins-vertical.webp` la même en hauteur pour le téléphone. `src/contenu/zones.json` dit où
+est chaque objet : son nom vient au survol, un clic ouvre sa page. `python3 scripts/images.py ../fenohasina-pieces` refait tout.
+Le texte de remplacement de chaque pièce est dans le champ `alt_image`.
+
+## Voir le site
+
+```bash
+python3 -m http.server 8000
+```
+
 Puis ouvrir http://localhost:8000
 
-## Déploiement
+## Mettre en ligne
 
-Déposer le dossier tel quel sur un hébergeur statique (GitHub Pages, Netlify, Cloudflare Pages, OVH, etc.). Avant le premier déploiement, configurer le domaine final :
+Le cours est en ligne sur https://thot586.github.io/besoins_humains/ : `main` y est publié. Pour une autre adresse :
 
 ```bash
-python set_base_url.py https://votre-domaine.fr
+python3 set_base_url.py https://votre-domaine.fr
 ```
 
-Cette commande met à jour `sitemap.xml`, `robots.txt`, et les balises `<link rel="alternate" hreflang>` dans les 22 pages HTML.
-
-## Caractéristiques techniques
-
-- HTML sémantique + ARIA pour l'accessibilité (WCAG AA)
-- Lighthouse 100/100/100 (Accessibility, Best Practices, SEO)
-- Zéro dépendance externe, zéro build, zéro tracker
-- Polices auto-hébergées (Fraunces, Inter, JetBrains Mono) en WOFF2
-- Bascule FR ↔ EN + clair/sombre (persistée en localStorage)
-- `@media print` soigné pour export PDF lecteur
-- Module JavaScript ES6+ (`<script type="module">`)
+La commande change `scripts/build.py`, les pages, `sitemap.xml` et `robots.txt`.
 
 ## Licence
 

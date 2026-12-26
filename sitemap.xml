@@ -2,59 +2,147 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://example.com/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/"/>
+    <loc>https://thot586.github.io/besoins_humains/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/"/>
   </url>
   <url>
-    <loc>https://example.com/references.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/references.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/references.html"/>
+    <loc>https://thot586.github.io/besoins_humains/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/subsistance.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/subsistance.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/subsistence.html"/>
+    <loc>https://thot586.github.io/besoins_humains/comprendre.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/comprendre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/understand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/comprendre.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/protection.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/protection.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/protection.html"/>
+    <loc>https://thot586.github.io/besoins_humains/en/understand.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/comprendre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/understand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/comprendre.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/affection.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/affection.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/affection.html"/>
+    <loc>https://thot586.github.io/besoins_humains/references.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/references.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/references.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/references.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/comprehension.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/comprehension.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/understanding.html"/>
+    <loc>https://thot586.github.io/besoins_humains/en/references.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/references.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/references.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/references.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/participation.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/participation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/participation.html"/>
+    <loc>https://thot586.github.io/besoins_humains/besoins/subsistance.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/subsistance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/subsistence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/subsistance.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/loisir.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/loisir.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/leisure.html"/>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/subsistence.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/subsistance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/subsistence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/subsistance.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/creation.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/creation.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/creation.html"/>
+    <loc>https://thot586.github.io/besoins_humains/besoins/protection.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/protection.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/protection.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/protection.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/identite.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/identite.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/identity.html"/>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/protection.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/protection.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/protection.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/protection.html"/>
   </url>
   <url>
-    <loc>https://example.com/besoins/liberte.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/besoins/liberte.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/needs/freedom.html"/>
+    <loc>https://thot586.github.io/besoins_humains/besoins/loisir.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/loisir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/leisure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/loisir.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/leisure.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/loisir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/leisure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/loisir.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/besoins/affection.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/affection.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/affection.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/affection.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/affection.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/affection.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/affection.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/affection.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/besoins/participation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/participation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/participation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/participation.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/participation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/participation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/participation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/participation.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/besoins/identite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/identite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/identity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/identite.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/identity.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/identite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/identity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/identite.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/besoins/comprehension.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/comprehension.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/understanding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/comprehension.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/understanding.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/comprehension.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/understanding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/comprehension.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/besoins/creation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/creation.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/creation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/creation.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/besoins/liberte.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/liberte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/freedom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/liberte.html"/>
+  </url>
+  <url>
+    <loc>https://thot586.github.io/besoins_humains/en/needs/freedom.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/besoins/liberte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/needs/freedom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thot586.github.io/besoins_humains/besoins/liberte.html"/>
   </url>
 </urlset>
