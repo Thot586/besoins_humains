@@ -2,17 +2,9 @@ const root = document.documentElement;
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => (root.dataset.theme ?? (darkQuery.matches ? 'dark' : 'light')) === 'dark';
 
-// Les images du thème sombre suivent le choix fait à la main, pas seulement le système.
-function syncImages() {
-  const media = root.dataset.theme ? (isDark() ? 'all' : 'not all') : '(prefers-color-scheme: dark)';
-  for (const source of document.querySelectorAll('source[data-dark]')) source.media = media;
-}
-syncImages();
-
 document.querySelector('.theme').addEventListener('click', () => {
   root.dataset.theme = isDark() ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  syncImages();
 });
 
 for (const button of document.querySelectorAll('.print')) button.addEventListener('click', () => print());

@@ -6,10 +6,14 @@
 <title>Un besoin, plusieurs réponses : Besoins humains fondamentaux</title>
 <meta name="description" content="Comprendre la différence entre un besoin et une réponse, reconnaître les réponses qui nourrissent, et faire le point.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f5ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10191e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1f23" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="vendor/socle/polices/polices.css">
+<link rel="stylesheet" href="vendor/socle/jetons.css">
+<link rel="stylesheet" href="vendor/socle/base.css">
+<link rel="stylesheet" href="vendor/socle/luxe.css">
+<link rel="stylesheet" href="vendor/socle/luxe-nuit.css">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="alternate" hreflang="fr" href="https://thot586.github.io/besoins_humains/comprendre.html">
 <link rel="alternate" hreflang="en" href="https://thot586.github.io/besoins_humains/en/understand.html">
@@ -17,14 +21,14 @@
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script defer src="assets/main.js"></script>
 </head>
-<body class="page-understand">
-<a class="skip" href="#main">Aller au contenu</a>
+<body class="luxe page-understand">
+<a class="skip lx-touche lx-touche--petite" href="#main">Aller au contenu</a>
 <header class="top">
 <div class="wrap">
 <a class="brand" href="index.html" aria-label="Besoins humains fondamentaux"><svg class="mark" viewBox="-4 -4 40 40" aria-hidden="true"><rect class="g-corps" x="12.5" y="-2.7" width="7" height="7" rx="1.8" transform="rotate(45 16.0 0.8)"/><rect class="g-corps" x="20.1" y="4.9" width="7" height="7" rx="1.8" transform="rotate(45 23.6 8.4)"/><rect class="g-corps" x="27.7" y="12.5" width="7" height="7" rx="1.8" transform="rotate(45 31.2 16.0)"/><rect class="g-autres" x="4.9" y="4.9" width="7" height="7" rx="1.8" transform="rotate(45 8.4 8.4)"/><rect class="g-autres" x="12.5" y="12.5" width="7" height="7" rx="1.8" transform="rotate(45 16.0 16.0)"/><rect class="g-autres" x="20.1" y="20.1" width="7" height="7" rx="1.8" transform="rotate(45 23.6 23.6)"/><rect class="g-agir" x="-2.7" y="12.5" width="7" height="7" rx="1.8" transform="rotate(45 0.8 16.0)"/><rect class="g-agir" x="4.9" y="20.1" width="7" height="7" rx="1.8" transform="rotate(45 8.4 23.6)"/><rect class="g-agir" x="12.5" y="27.7" width="7" height="7" rx="1.8" transform="rotate(45 16.0 31.2)"/></svg><span>Besoins humains fondamentaux</span></a>
 <nav class="menu" aria-label="Menu du guide"><a class="menu-home" href="index.html">Les 9 besoins</a><a href="comprendre.html" aria-current="page">Comprendre</a><a href="references.html">Sources</a></nav>
-<nav class="lang" aria-label="Langue"><a href="en/understand.html" lang="en" hreflang="en" aria-label="EN, English">EN</a></nav>
-<button class="theme" type="button" aria-label="Changer de thème"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.800 14.300A8.200 8.200 0 1 1 9.700 4.200a6.500 6.500 0 0 0 10.1 10.1z"/></svg><svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.8v2.4M12 18.8v2.400M2.8 12h2.400M18.8 12h2.400M5.500 5.500l1.700 1.700M16.8 16.8l1.700 1.700M5.500 18.500l1.700-1.700M16.8 7.2l1.700-1.700"/></svg></button>
+<nav class="lang" aria-label="Langue"><a class="lx-touche lx-touche--petite" href="en/understand.html" lang="en" hreflang="en" aria-label="EN, English">EN</a></nav>
+<button class="theme lx-touche lx-touche--petite" type="button" aria-label="Changer de thème"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.800 14.300A8.200 8.200 0 1 1 9.700 4.200a6.500 6.500 0 0 0 10.1 10.1z"/></svg><svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.8v2.4M12 18.8v2.400M2.8 12h2.400M18.8 12h2.400M5.500 5.500l1.700 1.700M16.8 16.8l1.700 1.700M5.500 18.500l1.700-1.700M16.8 7.2l1.700-1.700"/></svg></button>
 </div>
 </header>
 <main id="main">
@@ -62,11 +66,11 @@
 </div>
 <p class="remember">À retenir : cherchez les réponses qui nourrissent plusieurs besoins à la fois.</p>
 <div class="pairs">
-<section class="check" id="point" aria-labelledby="h-point">
+<section class="check lx-carte lx-carte--grande" id="point" aria-labelledby="h-point">
 <h2 id="h-point">Faire le point</h2>
 <p>Prenez un besoin à la fois. Il n'y a ni note ni bon résultat.</p>
-<ol><li>Qu'est-ce qui le nourrit déjà ?</li><li>Qu'est-ce qui fait illusion ?</li><li>Quel petit pas cette semaine ?</li></ol>
-<button type="button" class="button print-grid"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5V3.8h10v4.7M7 17H4.200V9h15.600v8H17M7 14h10v6.2H7z"/></svg>Imprimer la grille</button>
+<ol><li><span class="lx-medaillon" aria-hidden="true">1</span><span>Qu'est-ce qui le nourrit déjà ?</span></li><li><span class="lx-medaillon" aria-hidden="true">2</span><span>Qu'est-ce qui fait illusion ?</span></li><li><span class="lx-medaillon" aria-hidden="true">3</span><span>Quel petit pas cette semaine ?</span></li></ol>
+<button type="button" class="lx-touche lx-touche--pleine print-grid"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5V3.8h10v4.7M7 17H4.200V9h15.600v8H17M7 14h10v6.2H7z"/></svg>Imprimer la grille</button>
 </section>
 <section class="text" id="limites" aria-labelledby="h-limites">
 <h2 id="h-limites">Les limites</h2>
@@ -86,15 +90,11 @@
 <table><thead><tr><th scope="col">Besoin</th><th scope="col">Qu'est-ce qui le nourrit déjà ?</th><th scope="col">Qu'est-ce qui fait illusion ?</th><th scope="col">Quel petit pas cette semaine ?</th></tr></thead><tbody><tr><th scope="row">Subsistance</th><td></td><td></td><td></td></tr><tr><th scope="row">Protection</th><td></td><td></td><td></td></tr><tr><th scope="row">Loisir</th><td></td><td></td><td></td></tr><tr><th scope="row">Affection</th><td></td><td></td><td></td></tr><tr><th scope="row">Participation</th><td></td><td></td><td></td></tr><tr><th scope="row">Identité</th><td></td><td></td><td></td></tr><tr><th scope="row">Compréhension</th><td></td><td></td><td></td></tr><tr><th scope="row">Création</th><td></td><td></td><td></td></tr><tr><th scope="row">Liberté</th><td></td><td></td><td></td></tr></tbody></table>
 <p class="sheet-foot">Besoins humains fondamentaux, Dr FENOHASINA T.J. Felicien, Psychiatre</p>
 </div>
+<div class="wrap alert"><p class="safety lx-creux lx-creux--garde"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.600l8.8 15.600H3.200zM12 9.800v4.300M12 16.6v.2"/></svg><span>Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <a class="call" href="tel:3114"><strong>3114</strong></a> (prévention du suicide, 24h/24, gratuit). Danger immédiat&nbsp;: <a class="call" href="tel:15"><strong>15</strong></a> ou <a class="call" href="tel:112"><strong>112</strong></a>.</span></p></div>
 </main>
-<footer class="foot">
-<div class="wrap">
-<p class="safety"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.600l8.8 15.600H3.200zM12 9.800v4.300M12 16.6v.2"/></svg><span>Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <a class="call" href="tel:3114"><strong>3114</strong></a> (prévention du suicide, 24h/24, gratuit). Danger immédiat&nbsp;: <a class="call" href="tel:15"><strong>15</strong></a> ou <a class="call" href="tel:112"><strong>112</strong></a>.</span></p>
-<div class="foot-line">
-<p class="author">Dr FENOHASINA T.J. Felicien, Psychiatre</p>
-<nav aria-label="Menu du guide"><a href="index.html">Les 9 besoins</a><a href="comprendre.html" aria-current="page">Comprendre</a><a href="references.html">Sources</a><button type="button" class="print">Imprimer</button></nav>
-</div>
-</div>
+<footer class="lx-bande lx-bande--bas lx-pied">
+<p><strong>Dr FENOHASINA T.J. Felicien</strong><span>Psychiatre</span></p>
+<nav aria-label="Menu du guide"><ul><li><a href="index.html">Les 9 besoins</a></li><li><a href="comprendre.html" aria-current="page">Comprendre</a></li><li><a href="references.html">Sources</a></li><li><button type="button" class="print">Imprimer</button></li></ul></nav>
 </footer>
 </body>
 </html>
