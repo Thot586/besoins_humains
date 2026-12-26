@@ -6,7 +6,6 @@ L'ombre des pièces détourées est coupée net au bord du carré : ici elle s'e
 L'objet lui-même, opaque, n'est pas touché.
 """
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -36,10 +35,10 @@ def fond_doux(image, part=0.14, socle=8):
 def main(pieces):
     besoins = json.loads((ICI / 'src/contenu/fr.json').read_text(encoding='utf-8'))['besoins']
     for nom in (b['image'] for b in besoins.values()):
-        for suite in ('', '-480'):
-            shutil.copy(pieces / 'images' / f'{nom}{suite}.webp', SORTIE)
         image = fond_doux(Image.open(pieces / 'images' / f'{nom}-detoure.webp'))
         image.save(SORTIE / f'{nom}-detoure.webp', quality=86, alpha_quality=90, method=6)
+        image.resize((480, 480), Image.LANCZOS).save(
+            SORTIE / f'{nom}-detoure-480.webp', quality=86, alpha_quality=90, method=6)
     formes = {}
     for forme, nom in (('wide', 'neuf-besoins'), ('tall', 'neuf-besoins-vertical')):
         image = fond_doux(Image.open(pieces / 'images' / f'{nom}-detoure.webp'), part=0.05)

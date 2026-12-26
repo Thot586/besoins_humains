@@ -28,6 +28,10 @@ LABELS = {
            'sources_desc': 'References and methodology of the guide on fundamental human needs.'},
 }
 
+# Le socle d'abord (copie vérifiée dans vendor/socle), la feuille du site ensuite.
+STYLES = [f'vendor/socle/{name}.css' for name in ('polices/polices', 'jetons', 'base', 'luxe', 'luxe-nuit')]
+STYLES.append('assets/styles.css')
+
 # Icônes tracées à la main, sur une grille de 24.
 ICONS = {
     'apporte': '<path d="M3.5 17.4c5.6-.2 11.4-.1 17 0M7 17.2c.1-3 2.3-5.3 5-5.2 2.800 0 4.900 2.3 5 5.200M12 5.8v3M5.2 9.3l2 2M18.9 9.2l-2.1 2M7.500 20.700h9"/>',
@@ -97,7 +101,7 @@ class Page:
         self.defs += 1
         i = f'def-{self.defs}'
         return (f'<button type="button" class="term" popovertarget="{i}">{m[2]}</button>'
-                f'<span class="def" id="{i}" popover>{m[1]}</span>')
+                f'<span class="def lx-carte" id="{i}" popover>{m[1]}</span>')
 
     def _note(self, m):
         anchors = self.notes.setdefault(m[1], [])
@@ -116,27 +120,21 @@ class Page:
         return (f'<section class="footnotes" id="sources" aria-labelledby="h-sources">\n'
                 f'{self.heading("sources", self.t["besoin"]["sources"])}\n<ol>\n' + '\n'.join(items) + '\n</ol>\n</section>')
 
-    def heading(self, ident, title, level=2):
-        return f'<h{level} id="h-{ident}">{icon(ident)}<span>{title}</span></h{level}>'
+    def heading(self, ident, title, level=2, medal=False):
+        picto = f'<span class="lx-medaillon">{icon(ident)}</span>' if medal else icon(ident)
+        return f'<h{level} id="h-{ident}">{picto}<span>{title}</span></h{level}>'
 
     def toc(self, entries):
         items = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in entries)
-        return (f'<nav class="toc" aria-labelledby="h-toc"><p id="h-toc">{self.t["besoin"]["dans_page"]}</p>'
+        return (f'<nav class="toc lx-carte" aria-labelledby="h-toc"><p id="h-toc">{self.t["besoin"]["dans_page"]}</p>'
                 f'<ul>{items}</ul></nav>')
 
     def picture(self, name, alt, sizes, first=False):
-        """Fond beige en thème clair, pièce détourée en thème sombre."""
-        base = self.url(f'assets/images/{name}')
+        """La pièce détourée, en 2 tailles : la niche du socle fait son fond dans les 2 thèmes."""
+        base = self.url(f'assets/images/{name}-detoure')
         load = 'fetchpriority="high"' if first else 'loading="lazy"'
-        return (f'<picture><source data-dark media="(prefers-color-scheme: dark)" srcset="{base}-detoure.webp">'
-                f'<img src="{base}-480.webp" srcset="{base}-480.webp 480w, {base}.webp 1200w" sizes="{sizes}" '
-                f'width="1200" height="1200" alt="{alt}" {load} decoding="async"></picture>')
-
-    def cutout(self, name, alt, sizes):
-        """Pièce détourée dans les 2 thèmes : la grande image d'une page de besoin."""
-        src = self.url(f'assets/images/{name}-detoure.webp')
-        return (f'<img src="{src}" sizes="{sizes}" width="1200" height="1200" alt="{alt}" '
-                f'fetchpriority="high" decoding="async">')
+        return (f'<img src="{base}-480.webp" srcset="{base}-480.webp 480w, {base}.webp 1200w" sizes="{sizes}" '
+                f'width="1200" height="1200" alt="{alt}" {load} decoding="async">')
 
 
 def shell(p, title, description, body, kind):
@@ -151,6 +149,10 @@ def shell(p, title, description, body, kind):
         c = f' class="{cls}"' if cls else ''
         return f'<a{c} href="{p.link(key)}"{current}>{label}</a>'
 
+    styles = '\n'.join(f'<link rel="stylesheet" href="{p.url(path)}">' for path in STYLES)
+    author, role = t['auteur'].replace('T.J. ', 'T.J.' + chr(160)).rsplit(', ', 1)
+    footer_links = ''.join(f'<li>{menu(k, nav[n])}</li>' for k, n in
+                           (('home', 'accueil'), ('understand', 'comprendre'), ('sources', 'sources')))
     groups = {k: b['groupe'] for k, b in p.d['besoins'].items()}
     home_current = ' aria-current="page"' if p.key == 'home' else ''
     safety = re.sub(r'<strong>(\d+)</strong>', r'<a class="call" href="tel:\1"><strong>\1</strong></a>', p.rich(t['securite']))
@@ -162,38 +164,33 @@ def shell(p, title, description, body, kind):
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f5ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10191e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1f23" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="{p.url('assets/favicon.svg')}">
-<link rel="stylesheet" href="{p.url('assets/fonts.css')}">
-<link rel="stylesheet" href="{p.url('assets/styles.css')}">
+{styles}
 <link rel="alternate" hreflang="fr" href="{absolute('fr')}">
 <link rel="alternate" hreflang="en" href="{absolute('en')}">
 <link rel="alternate" hreflang="x-default" href="{absolute('fr')}">
 <script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <script defer src="{p.url('assets/main.js')}"></script>
 </head>
-<body class="page-{kind}">
-<a class="skip" href="#main">{nav['contenu']}</a>
+<body class="luxe page-{kind}">
+<a class="skip lx-touche lx-touche--petite" href="#main">{nav['contenu']}</a>
 <header class="top">
 <div class="wrap">
 <a class="brand" href="{p.link('home')}"{home_current} aria-label="{t['site']}">{brand_mark(list(groups), groups)}<span>{t['site']}</span></a>
 <nav class="menu" aria-label="{p.l['site_nav']}">{menu('home', nav['accueil'], 'menu-home')}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}</nav>
-<nav class="lang" aria-label="{nav['langue']}"><a href="{p.url(ROUTES[p.key][other])}" lang="{other}" hreflang="{other}" aria-label="{p.l['other']}">{other.upper()}</a></nav>
-<button class="theme" type="button" aria-label="{nav['theme']}">{icon('moon', 'icon moon')}{icon('sun', 'icon sun')}</button>
+<nav class="lang" aria-label="{nav['langue']}"><a class="lx-touche lx-touche--petite" href="{p.url(ROUTES[p.key][other])}" lang="{other}" hreflang="{other}" aria-label="{p.l['other']}">{other.upper()}</a></nav>
+<button class="theme lx-touche lx-touche--petite" type="button" aria-label="{nav['theme']}">{icon('moon', 'icon moon')}{icon('sun', 'icon sun')}</button>
 </div>
 </header>
 <main id="main">
 {body}
+<div class="wrap alert"><p class="safety lx-creux lx-creux--garde">{icon('alert')}<span>{safety}</span></p></div>
 </main>
-<footer class="foot">
-<div class="wrap">
-<p class="safety">{icon('alert')}<span>{safety}</span></p>
-<div class="foot-line">
-<p class="author">{t['auteur'].replace('T.J. ', 'T.J.' + chr(160))}</p>
-<nav aria-label="{p.l['site_nav']}">{menu('home', nav['accueil'])}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}<button type="button" class="print">{nav['imprimer']}</button></nav>
-</div>
-</div>
+<footer class="lx-bande lx-bande--bas lx-pied">
+<p><strong>{author}</strong><span>{role}</span></p>
+<nav aria-label="{p.l['site_nav']}"><ul>{footer_links}<li><button type="button" class="print">{nav['imprimer']}</button></li></ul></nav>
 </footer>
 </body>
 </html>
@@ -232,7 +229,7 @@ def needs_map(p):
             places += f'--{axes[0]}:{middle:.1f}%;--{axes[1]}:{bottom:.1f}%;'
         items.append(f'''
 <li class="g-{need['groupe']}"><a href="{p.link(key)}">{drawings}
-<span class="tag" style="{places}"><strong>{need['nom']}</strong><span>{p.rich(need['sous_titre'])}</span></span></a></li>''')
+<span class="tag lx-carte" style="{places}"><strong>{need['nom']}</strong><span>{p.rich(need['sous_titre'])}</span></span></a></li>''')
     sizes = {shape: f'width="{v["taille"][0]}" height="{v["taille"][1]}"' for shape, v in shapes.items()}
     return (f'<div class="map">\n<picture><source media="(max-width: 43.99em)" srcset="{p.url("assets/images/neuf-besoins-vertical.webp")}" {sizes["tall"]}>'
             f'<img src="{p.url("assets/images/neuf-besoins.webp")}" {sizes["wide"]} '
@@ -242,13 +239,14 @@ def needs_map(p):
 def home(p):
     a, needs = p.t['accueil'], p.d['besoins']
     lead = p.rich(a['chapo'])
-    ideas = ''.join(f'<li><h3>{p.rich(h)}</h3><p>{p.rich(x)}</p></li>' for h, x in a['idees'])
+    ideas = ''.join(f'<li class="lx-carte"><span class="lx-medaillon" aria-hidden="true">{n}</span>'
+                    f'<h3>{p.rich(h)}</h3><p>{p.rich(x)}</p></li>' for n, (h, x) in enumerate(a['idees'], 1))
     quote = ('«\u00a0', '\u00a0»') if p.lang == 'fr' else ('“', '”')
     groups = []
     for g, (name, about) in p.t['groupes'].items():
         cards = ''.join(f'''
-<li><a class="card" href="{p.link(k)}">
-{p.picture(b['image'], '', '(min-width: 44em) 22rem, (min-width: 30em) 12rem, 92vw')}
+<li><a class="card lx-carte lx-carte--touche" href="{p.link(k)}">
+<span class="lx-niche">{p.picture(b['image'], '', '(min-width: 44em) 22rem, (min-width: 30em) 12rem, 42vw')}</span>
 <div><h4>{b['nom']}</h4><p class="sub">{p.rich(b['sous_titre'])}</p><p class="quote">{quote[0]}{p.rich(b['signe_court'])}{quote[1]}</p></div>
 </a></li>''' for k, b in needs.items() if b['groupe'] == g)
         groups.append(f'<section class="group g-{g}" id="{g}" aria-labelledby="h-{g}">\n'
@@ -258,7 +256,7 @@ def home(p):
 <div>
 <h1>{a['titre']}</h1>
 <p class="lead">{lead}</p>
-<p class="actions"><a class="button" href="#besoins">{a['bouton']}</a><a class="button ghost" href="{p.link('understand')}">{a['bouton2']}</a></p>
+<p class="hero-actions"><a class="lx-touche lx-touche--pleine" href="#besoins">{a['bouton']}</a><a class="lx-touche" href="{p.link('understand')}">{a['bouton2']}</a></p>
 </div>
 {needs_map(p)}
 </section>
@@ -288,22 +286,22 @@ def need(p):
 <p class="sub">{p.rich(b['sous_titre'])}</p>
 <p class="lead">{p.rich(b['texte'])}</p>
 </div>
-{p.cutout(b['image'], plain(b.get('alt_image', '')), '(min-width: 48em) 28rem, 92vw')}
+<span class="lx-niche">{p.picture(b['image'], plain(b.get('alt_image', '')), '(min-width: 48em) 28rem, 92vw', first=True)}</span>
 </header>'''
 
     def listing(key, note=None):
         items = ''.join(f'<li>{p.rich(x)}</li>' for x in b[key])
-        extra = f'\n<p class="aside">{p.rich(u[note])}</p>' if note else ''
-        return (f'<section class="part {key}" id="{key}" aria-labelledby="h-{key}">\n{p.heading(key, u[key])}\n'
+        extra = f'\n<p class="aside lx-creux">{p.rich(u[note])}</p>' if note else ''
+        return (f'<section class="part lx-carte {key}" id="{key}" aria-labelledby="h-{key}">\n{p.heading(key, u[key])}\n'
                 f'<ul>{items}</ul>{extra}\n</section>')
 
     parts = [listing('apporte'), listing('signes', 'signes_note'),
-             f'<section class="step" id="premier_pas" aria-labelledby="h-premier_pas">\n'
-             f'{p.heading("premier_pas", u["premier_pas"])}\n<p>{p.rich(b["premier_pas"])}</p>\n</section>',
+             f'<section class="step lx-carte lx-carte--grande" id="premier_pas" aria-labelledby="h-premier_pas">\n'
+             f'{p.heading("premier_pas", u["premier_pas"], medal=True)}\n<p>{p.rich(b["premier_pas"])}</p>\n</section>',
              listing('nourrit'), listing('trompe', 'trompe_note')]
     links = ''.join(
-        f'<li class="g-{needs[x["vers"]]["groupe"]}"><a href="{p.link(x["vers"])}">'
-        f'{p.picture(needs[x["vers"]]["image"], "", "7rem")}'
+        f'<li class="g-{needs[x["vers"]]["groupe"]}"><a class="lx-carte lx-carte--touche" href="{p.link(x["vers"])}">'
+        f'<span class="lx-niche lx-niche--petite">{p.picture(needs[x["vers"]]["image"], "", "7rem")}</span>'
         f'<span><strong>{needs[x["vers"]]["nom"]}</strong> <span>{p.rich(x["raison"])}</span></span></a></li>'
         for x in b['liens'])
     parts.append(f'<section class="part together" id="liens" aria-labelledby="h-liens">\n'
@@ -316,12 +314,12 @@ def need(p):
     def step(j, cls, label, arrow):
         if not 0 <= j < len(keys):
             return ''
-        return (f'<a class="{cls}" href="{p.link(keys[j])}">{icon(arrow)}<span><span>{label}</span> '
+        return (f'<a class="{cls} lx-carte lx-carte--touche" href="{p.link(keys[j])}">{icon(arrow)}<span><span>{label}</span> '
                 f'<strong>{needs[keys[j]]["nom"]}</strong></span></a>')
 
     pager = (f'<nav class="pager" aria-labelledby="h-pager">{step(i - 1, "prev", nav["precedent"], "left")}'
              f'{step(i + 1, "next", nav["suivant"], "right")}'
-             f'<a class="all" id="h-pager" href="{p.link("home")}#besoins">{nav["tous"]}</a></nav>')
+             f'<a class="all lx-touche" id="h-pager" href="{p.link("home")}#besoins">{nav["tous"]}</a></nav>')
     body = (f'<article class="wrap g-{g}">\n{head}\n<div class="pairs">\n' + '\n'.join(parts)
             + f'\n{pager}\n</div>\n</article>')
     return shell(p, titled(p, b['nom']), plain(b['description']), body, 'need')
@@ -372,12 +370,13 @@ def understand(p):
 </table>
 </div>'''
     point = c['point']
-    questions = ''.join(f'<li>{p.rich(q)}</li>' for q in point['questions'])
-    check = f'''<section class="check" id="point" aria-labelledby="h-point">
+    questions = ''.join(f'<li><span class="lx-medaillon" aria-hidden="true">{n}</span><span>{p.rich(q)}</span></li>'
+                        for n, q in enumerate(point['questions'], 1))
+    check = f'''<section class="check lx-carte lx-carte--grande" id="point" aria-labelledby="h-point">
 <h2 id="h-point">{point['titre']}</h2>
 <p>{p.rich(point['texte'])}</p>
 <ol>{questions}</ol>
-<button type="button" class="button print-grid">{icon('print')}{point['bouton']}</button>
+<button type="button" class="lx-touche lx-touche--pleine print-grid">{icon('print')}{point['bouton']}</button>
 </section>'''
     limits = f'''<section class="text" id="limites" aria-labelledby="h-limites">
 <h2 id="h-limites">{c['limites']['titre']}</h2>

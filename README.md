@@ -20,7 +20,7 @@ Auteur : **Dr FENOHASINA T.J. Felicien**, psychiatre.
 | Les textes | `src/contenu/fr.json`, `src/contenu/en.json` |
 | La liste des sources | `src/sources_fr.html`, `src/sources_en.html` |
 | La mise en page | `scripts/build.py` |
-| Le style | `assets/styles.css`, `assets/fonts.css` |
+| Le style | `assets/styles.css`, après le socle commun `vendor/socle/` (copie vérifiée : ne pas la modifier ici) |
 | Le thème, les définitions, l'impression | `assets/main.js` |
 | Les images | `assets/images/` |
 
@@ -36,10 +36,10 @@ Dans un texte, `[[id]]` pose un appel de note vers la source `id`. `<em>(par ex.
 
 ## Les images
 
-Chaque besoin a une pièce, nommée dans le champ `image` du JSON, en 3 fichiers :
+Chaque besoin a une pièce, nommée dans le champ `image` du JSON, en 2 fichiers à fond transparent, pour les 2 thèmes :
 
-- `<image>-480.webp` et `<image>.webp` (1200 px, fond beige) pour le thème clair ;
-- `<image>-detoure.webp` (fond transparent) pour le thème sombre et la page du besoin.
+- `<image>-detoure.webp` (1200 px) ;
+- `<image>-detoure-480.webp` (480 px).
 
 `neuf-besoins.webp` est l'image de l'accueil, `neuf-besoins-vertical.webp` la même en hauteur pour le téléphone. `src/contenu/zones.json` dit où
 est chaque objet : son nom vient au survol, un clic ouvre sa page. `python3 scripts/images.py ../fenohasina-pieces` refait tout.
