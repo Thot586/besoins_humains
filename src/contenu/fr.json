@@ -16,22 +16,22 @@
     },
     "accueil": {
       "titre": "Les 9 besoins humains",
-      "chapo": "Manger, aimer, comprendre, choisir. L'économiste Manfred Max-Neef a décrit 9 besoins, partagés par tous.[[maxneef1991]] Ce guide aide à voir ce qui vous nourrit et ce qui vous manque.",
+      "chapo": "Qu’est-ce qui vous manque en ce moment ? Parcourez les 9 besoins décrits par l’économiste Manfred Max-Neef et choisissez une piste à essayer.[[maxneef1991]]",
       "question": "Choisissez un objet ou son nom.",
       "alt_image": "9 objets posés sur 9 socles reliés entre eux : un repas, un parapluie, un transat, une lettre, une table ronde, un miroir, un livre, un chevalet, une cage ouverte.",
       "idees_titre": "3 idées pour commencer",
       "idees": [
         [
-          "Les besoins sont les mêmes pour tous.",
-          "Ce qui change, c'est la façon d'y répondre : selon les personnes, les époques, les cultures.[[maxneef1992]]"
+          "Qu’est-ce qui change d’une personne à l’autre ?",
+          "Pour Max-Neef, nous partageons les mêmes besoins. Les façons d’y répondre varient selon les personnes, les époques et les cultures.[[maxneef1992]]"
         ],
         [
-          "Aucun ne passe avant les autres.",
-          "Une seule exception : rester en vie.[[maxneef1992]]"
+          "Par où commencer ?",
+          "Dans ce modèle, la survie passe en premier. Pour le reste, il n’y a pas d’ordre imposé.[[maxneef1992]]"
         ],
         [
-          "Une réponse peut nourrir plusieurs besoins.",
-          "Un jeu éducatif, par exemple : on se détend, on comprend, on invente.[[maxneef1992]]"
+          "Une activité, plusieurs besoins",
+          "En inventant un jeu avec un enfant, on peut à la fois se détendre, créer et se rapprocher de lui.[[maxneef1992]]"
         ]
       ],
       "liste_titre": "Quelle phrase vous ressemble ?",
@@ -53,35 +53,34 @@
       ]
     },
     "besoin": {
-      "apporte": "Ce qu'il apporte",
-      "signes": "Les signes du manque",
-      "signes_note": "Un signe seul ne prouve rien. S'il dure ou vous inquiète, parlez-en à un médecin.",
-      "nourrit": "Ce qui le nourrit",
-      "trompe": "Ce qui fait illusion",
-      "trompe_note": "Ces réponses donnent l'impression de combler le besoin, sans le combler. Max-Neef les appelle des pseudo-satisfacteurs. Les exemples sont choisis par ce guide.",
+      "apporte": "Pourquoi ce besoin compte",
+      "signes": "Les signes possibles",
+      "signes_note": "Ces signes peuvent avoir plusieurs causes. S’ils persistent ou vous inquiètent, parlez-en à un médecin.",
+      "trompe": "Ce qui peut faire illusion",
+      "trompe_note": "On peut se sentir mieux sur le moment et retrouver le même manque peu après. Max-Neef appelle ces réponses des « pseudo-satisfacteurs ». Les exemples proposés ici dépendent de la situation de chacun.",
       "premier_pas": "Un premier pas",
-      "liens": "Il va souvent avec",
+      "liens": "Besoins liés",
       "sources": "Les sources de cette page",
       "dans_page": "Dans cette page"
     },
     "comprendre": {
       "titre": "Un besoin, plusieurs réponses",
       "description": "Comprendre la différence entre un besoin et une réponse, reconnaître les réponses qui nourrissent, et faire le point.",
-      "chapo": "Le besoin ne change pas. Nos réponses, elles, changent. Certaines nourrissent. D'autres font illusion.",
+      "chapo": "Pour se sentir proche de quelqu’un, on peut partager un repas, écrire une lettre ou s’appeler en fin de journée.",
       "parties": [
         {
           "id": "difference",
           "titre": "Le besoin et la réponse",
           "texte": [
-            "La nourriture et le logement ne sont pas des besoins. Ce sont des réponses à un besoin : la subsistance.[[maxneef1992]]",
-            "Max-Neef appelle ces réponses des <strong>satisfacteurs</strong> : un geste, une relation, une institution, un objet. Le même besoin peut avoir des réponses très différentes. Il peut aussi rester sans réponse."
+            "Dans le modèle de Max-Neef, la subsistance est un besoin. Le logement et la nourriture sont deux moyens d’y répondre.[[maxneef1992]]",
+            "Il appelle ces moyens des <strong>satisfacteurs</strong>. Un repas partagé peut aussi répondre à un besoin d’affection, selon les personnes qui sont à table et la façon dont elles se sentent ensemble."
           ]
         },
         {
           "id": "force",
-          "titre": "Un manque, et aussi une force",
+          "titre": "Ce qui nous donne envie d’agir",
           "texte": [
-            "Un besoin se fait sentir quand il manque. Il met aussi en mouvement.[[maxneef1992]] Le besoin de comprendre pousse à apprendre. Le besoin d'affection pousse vers les autres."
+            "Pour Max-Neef, nos besoins peuvent nous donner envie d’agir.[[maxneef1992]] Quand un sujet nous intrigue, l’envie de comprendre peut nous pousser à ouvrir un livre ou à poser une question."
           ]
         },
         {
@@ -172,7 +171,7 @@
           "note": "Même le besoin visé n'est pas comblé."
         }
       ],
-      "retenir": "À retenir : cherchez les réponses qui nourrissent plusieurs besoins à la fois.",
+      "retenir": "Pensez à une activité que vous aimez. À quels besoins répond-elle pour vous ?",
       "point": {
         "titre": "Faire le point",
         "texte": "Prenez un besoin à la fois. Il n'y a ni note ni bon résultat.",
@@ -233,14 +232,19 @@
       },
       "limites": {
         "titre": "Les limites",
-        "texte": "Cette liste aide à réfléchir. Ce n'est pas un test ni un outil de mesure validé. Max-Neef l'a pensée pour des groupes et des communautés locales. Ce guide l'applique aussi à la vie de chacun."
+        "texte": "Max-Neef a conçu cette grille pour travailler avec des groupes et des communautés. Ce guide l’adapte à la réflexion personnelle. Elle n’a pas été validée comme test individuel."
       }
     },
     "sources": {
       "titre": "Sources et méthode",
-      "types": { "ma": "Synthèse", "rct": "Essai", "obs": "Observation", "th": "Théorie" }
+      "types": {
+        "ma": "Synthèse",
+        "rct": "Essai",
+        "obs": "Observation",
+        "th": "Théorie"
+      }
     },
-    "securite": "Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24h/24, gratuit). Danger immédiat&nbsp;: <strong>15</strong> ou <strong>112</strong>.",
+    "securite": "Ce guide ne permet pas de poser un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24h/24, gratuit). Danger immédiat&nbsp;: <strong>15</strong> ou <strong>112</strong>.",
     "lecture": {
       "phrases": "Ressenti",
       "principal": "Navigation principale",
@@ -295,416 +299,434 @@
     "subsistance": {
       "page": "besoins/subsistance.html",
       "nom": "Subsistance",
-      "sous_titre": "Habiter son corps avec soin",
-      "texte": "Le corps porte tout ce qu'on vit. Bien dormir, bien manger, bouger régulièrement, c'est la base sur laquelle tout le reste s'appuie. Ce n'est pas une performance, c'est un soin de chaque jour. Quand on le néglige, tout devient plus difficile.",
-      "description": "Subsistance : habiter son corps avec soin, pour que l'attention reste disponible à ce qui compte.",
+      "sous_titre": "Manger, dormir, se loger",
+      "texte": "Quand on rentre tard, on a parfois très faim et trop peu d’énergie pour cuisiner. Nos horaires, nos revenus et notre logement influencent chaque jour notre façon de manger et de nous reposer.",
+      "description": "Des pistes pour manger, dormir et bouger en tenant compte de vos horaires et de vos moyens.",
       "apporte": [
-        "Un corps qui va bien, c'est une <strong>attention plus claire, une mémoire plus fiable, des émotions mieux gérées</strong>. Quand il flanche, tout le reste devient plus flou.[[mcewen2007]]",
-        "Un sommeil régulier, des repas suffisants et du mouvement chaque jour donnent l'énergie de faire ce qui compte pour soi.",
-        "La santé n'est pas un but en soi. Elle aide à vivre ce qui compte. Elle dépend aussi du logement, du travail et du revenu.[[marmot2020]]",
-        "Être régulier et calme vaut mieux qu'un effort intense qu'on ne tient pas."
+        "Après une période de stress prolongé, on peut avoir du mal à se concentrer ou à retenir ce qu’on lit.[[mcewen2007]]",
+        "Manger à sa faim et dormir suffisamment laissent davantage d’énergie pour les activités de la journée.",
+        "Le logement, le travail et les revenus influencent aussi la santé.[[marmot2020]]",
+        "Cuisiner à plusieurs permet parfois de partager les frais et le travail."
       ],
       "signes": [
-        "<strong>Fatigue qui dure</strong>, que le repos ne suffit pas à enlever <em>(par&nbsp;ex. dormir douze heures un samedi et se réveiller aussi vidé qu'avant)</em>.",
-        "Attention qui se disperse, et les moindres décisions deviennent lourdes.",
-        "Irritabilité sans raison claire, humeur instable, douleurs corporelles sans cause apparente.",
-        "Plus d'envie de rien, même pour ce que vous aimez d'habitude. Si cela dure 2 semaines, consultez un médecin. Il peut s'agir d'une dépression.[[simon2024]]"
+        "Vous vous réveillez <strong>encore fatigué</strong>, même après une longue nuit.",
+        "Vous avez du mal à vous concentrer et les petites décisions vous demandent un effort.",
+        "Vous vous sentez plus irritable que d’habitude ou vous avez des douleurs que vous n’arrivez pas à expliquer.",
+        "Vous ne prenez plus plaisir aux activités que vous aimez d’habitude. Parlez-en à un médecin, surtout si cela dure depuis 2 semaines. Ce peut être un signe de dépression.[[simon2024]]"
       ],
       "nourrit": [
-        "<strong>Dormir à heures régulières</strong>&nbsp;: se coucher et se lever à peu près aux mêmes heures, chambre fraîche, peu de lumière le soir. La régularité compte. La durée aussi : 7 à 9 heures par nuit pour un adulte, 7 à 8 heures après 65 ans.[[hirshkowitz2015]]",
-        "S'inspirer du régime méditerranéen (légumes, fruits, céréales complètes, huile d'olive, poisson), comme un cadre souple, pas comme une règle stricte.",
-        "<strong>Bouger chaque jour</strong>&nbsp;: une activité régulière, même modérée et fractionnée (marche, escaliers, vélo), est liée à une vie plus longue. C'est la régularité qui compte, pas la performance.[[ekelund2019]]",
-        "Une fatigue qui dure sans raison claire mérite un avis médical. Le corps parle souvent avant les mots."
+        "<strong>Prévoir assez de temps pour dormir.</strong> La National Sleep Foundation propose un repère de 7 à 9 heures par nuit pour les adultes de 18 à 64 ans et de 7 à 8 heures à partir de 65 ans.[[hirshkowitz2015]]",
+        "Composer des repas qui vous plaisent et que vous pouvez vous permettre. Un plat de riz, de lentilles et de légumes de saison en est un exemple.",
+        "<strong>Bouger à son rythme.</strong> Marcher pour faire une course ou prendre les escaliers compte aussi. Dans les études de suivi, les personnes plus actives vivent en moyenne plus longtemps.[[ekelund2019]]",
+        "Si la fatigue persiste sans raison évidente, parlez-en à votre médecin."
       ],
       "trompe": [
-        "<strong>Multiplier les compléments alimentaires</strong> au lieu de soigner les bases (sommeil, repas, mouvement).",
-        "<strong>Régimes à répétition</strong> qui font perdre puis reprendre du poids, souvent inefficaces à long terme et épuisants moralement.",
-        "Une discipline trop stricte qui fait oublier le plaisir simple d'habiter son corps.",
-        "Surveiller en permanence ses données (pas, sommeil, fréquence cardiaque) comme un tableau de bord <em>(par&nbsp;ex. consulter dix fois par jour ses statistiques de pas ou de sommeil, jusqu'à ce que la mesure remplace le ressenti)</em>. Le corps devient un objet à optimiser, la vie s'éloigne."
+        "Compter sur des compléments alimentaires pour compenser des repas régulièrement sautés.",
+        "Enchaîner des régimes difficiles à tenir et se décourager à chaque reprise de poids.",
+        "Suivre des règles alimentaires si strictes qu’on finit par éviter les repas entre amis.",
+        "Se fier au score de sa montre au point de douter d’avoir bien dormi, même quand on se réveille en forme."
       ],
       "liens": [
         {
           "vers": "protection",
-          "raison": "Les deux besoins du corps"
+          "raison": "Un endroit où dormir tranquille"
         },
         {
           "vers": "loisir",
-          "raison": "Équilibre charge &amp; récupération"
+          "raison": "Du temps pour récupérer"
         }
       ],
       "groupe": "corps",
       "image": "repas",
       "alt_image": "Un bol de soupe avec sa cuillère. Du pain avec une tranche coupée. Une cruche d'eau.",
-      "signe_court": "La fatigue ne part pas, même après du repos.",
-      "premier_pas": "Ce soir, couchez-vous à la même heure qu'hier. Demain, marchez un peu, même 10 minutes."
+      "signe_court": "Je me réveille fatigué, même après une longue nuit.",
+      "premier_pas": "Si vous rentrez tard demain, gardez une part du dîner de ce soir au frais.",
+      "pourquoi": "Vous aurez un repas prêt en rentrant, même si vous êtes trop fatigué pour cuisiner.",
+      "pistes_titre": "Autres idées pour prendre soin de soi"
     },
     "protection": {
       "page": "besoins/protection.html",
       "nom": "Protection",
-      "sous_titre": "Sécurité intérieure, base de l'exploration",
-      "texte": "Se sentir en sécurité, c'est vivre dans un monde prévisible, sans menace qui dure. Cette sécurité n'est pas un mur qui enferme : c'est une base qui permet d'explorer, d'aimer, de prendre des risques choisis. Elle se construit dans les premiers liens de la vie et s'entretient ensuite.",
-      "description": "Protection : sécurité intérieure, base de l'exploration et du lien.",
+      "sous_titre": "Se sentir en sécurité",
+      "texte": "Le premier jour dans un nouveau travail, on se pose beaucoup de questions. Où aller en arrivant ? À qui demander de l’aide ? Savoir qu’une personne nous attend peut déjà nous rassurer.",
+      "description": "Comment rendre une journée plus prévisible et trouver du soutien quand on en a besoin.",
       "apporte": [
-        "Se sentir en sécurité à l'intérieur, cela <strong>ouvre</strong>&nbsp;: on devient curieux, on fait confiance, on se repose vraiment.[[elliot2003]]",
-        "La façon de vivre l'amour à l'âge adulte est liée au style d'attachement.[[hazan1987]]",
-        "Un quotidien prévisible libère l'attention pour ce qui compte vraiment.",
-        "Traverser une épreuve et s'en remettre ne veut pas dire ne pas avoir été blessé&nbsp;: c'est avoir la capacité de repartir.[[southwick2014]]"
+        "Quand on se sent <strong>en sécurité avec quelqu’un</strong>, on ose plus facilement essayer une activité inconnue.[[elliot2003]]",
+        "Dans un couple, certaines personnes cherchent du réconfort auprès de leur partenaire. D’autres ont besoin de prendre un peu de distance.[[hazan1987]]",
+        "Quand on sait qui va chercher les enfants à l’école, on peut se concentrer sur ce qu’on est en train de faire.",
+        "Après une épreuve, on peut retrouver peu à peu ses habitudes tout en ayant encore des moments difficiles.[[southwick2014]]"
       ],
       "signes": [
-        "<strong>Se sentir en alerte en permanence</strong>, même quand la situation est objectivement sûre <em>(par&nbsp;ex. tressaillir au moindre bruit chez soi, rester « sur le qui-vive » même un dimanche sans rien de prévu)</em>.",
-        "Besoin de tout contrôler autour de soi (les proches, l'environnement) pour se sentir à l'abri.",
-        "Difficulté à déléguer, à faire confiance, à accepter l'aide qu'on vous propose.",
-        "Sommeil fragile, réveils fréquents, cauchemars, sensation de rester « sur le qui-vive »."
+        "Vous restez <strong>sur vos gardes</strong> même chez vous <em>(par exemple, le bruit d’une porte qui se ferme vous fait sursauter)</em>.",
+        "Un changement de programme, même mineur, vous inquiète longtemps.",
+        "Vous avez du mal à confier une tâche à quelqu’un, même quand vous auriez besoin d’aide.",
+        "Vous vous réveillez souvent la nuit, parfois après un cauchemar."
       ],
       "nourrit": [
-        "Installer des <strong>routines régulières</strong> (heures, lieux, gestes) qui créent une sécurité de base à l'intérieur <em>(par&nbsp;ex. un même réveil, un même petit-déjeuner, un même trajet le matin)</em>.",
-        "Apprendre à distinguer les vraies menaces présentes des peurs qui viennent du passé. C'est un travail long, souvent avec un professionnel.",
-        "Se prouver peu à peu qu'on est capable, en acceptant de petits défis adaptés à son niveau.[[bandura1997]]",
-        "Accepter de <strong>demander, recevoir, s'appuyer</strong> sur les autres quand on en a besoin, c'est un signe de maturité, pas de faiblesse <em>(par&nbsp;ex. laisser un proche porter un carton au déménagement, ou admettre qu'on a besoin d'aide professionnelle sans le vivre comme une défaite)</em>."
+        "<strong>Préparer les départs du matin.</strong> Si vous cherchez souvent vos clés au moment de sortir, choisissez un endroit où les poser tous les soirs.",
+        "<strong>Savoir qui appeler.</strong> Si un rendez-vous vous inquiète, demandez à un proche s’il peut vous accompagner.",
+        "Essayer une tâche qui vous semble à votre portée. Une première réussite peut vous donner confiance pour la suite.[[bandura1997]]",
+        "Quand une situation vous rappelle un mauvais souvenir, prendre le temps de voir ce qui est différent aujourd’hui. En parler avec quelqu’un peut aider."
       ],
       "trompe": [
-        "<strong>Accumuler toujours plus d'objets</strong> pour calmer une peur. Une épargne ou une assurance protègent vraiment. Entasser sans fin ne calme pas la peur.",
-        "<strong>S'isoler par précaution</strong> pour éviter toute vulnérabilité.",
-        "Vouloir tout contrôler chez ses proches&nbsp;: cela donne une illusion de sécurité, mais abîme les liens.",
-        "Se plonger dans le travail pour ne plus ressentir l'angoisse."
+        "Acheter de nouvelles réserves pour apaiser une inquiétude qui revient dès le lendemain.",
+        "Renoncer à toutes les sorties de peur qu’un imprévu survienne.",
+        "Exiger de savoir à tout moment où sont ses proches. Cela peut les mettre mal à l’aise sans apaiser durablement la peur.",
+        "Travailler tard pour repousser le moment où les inquiétudes reviennent."
       ],
       "liens": [
         {
           "vers": "subsistance",
-          "raison": "Les deux besoins du corps"
+          "raison": "Un logement où l’on se sent en sécurité"
         },
         {
           "vers": "affection",
-          "raison": "Des liens qui sécurisent"
+          "raison": "Quelqu’un sur qui compter"
         }
       ],
       "groupe": "corps",
       "image": "parapluie",
       "alt_image": "Un grand parapluie ouvert. Sa poignée courbe est rouge clair. Dessous, une paire de bottes de pluie.",
       "signe_court": "Je reste sur mes gardes, même quand tout est calme.",
-      "premier_pas": "Choisissez un moment de la journée. Faites-le chaque jour à la même heure, au même endroit."
+      "premier_pas": "Vous rentrez tard ? Repérez un autre trajet au cas où vous manqueriez le dernier bus.",
+      "pourquoi": "Vous saurez comment rentrer, même si la soirée se prolonge.",
+      "pistes_titre": "Autres pistes pour se sentir en sécurité"
     },
     "loisir": {
       "page": "besoins/loisir.html",
       "nom": "Loisir",
-      "sous_titre": "Ne rien faire d'utile, avec soin",
-      "texte": "Jouer, rêver, laisser l'esprit vagabonder. Le vrai loisir n'est pas un moyen de mieux travailler après, ni une prolongation du travail déguisée&nbsp;: c'est un temps sans but où la vie se goûte directement.",
-      "description": "Loisir : ne rien faire d'utile, avec soin. Du temps sans finalité pour que la vie se ressente.",
+      "sous_titre": "Avoir du temps pour soi",
+      "texte": "Vous vous asseyez enfin, et vous pensez déjà au linge à étendre. À quel moment de la journée pouvez-vous lire, jouer ou rêvasser sans avoir l’impression de prendre du retard ?",
+      "description": "Comment trouver du temps pour souffler et reconnaître les activités qui vous reposent.",
       "apporte": [
-        "<strong>Décrocher</strong> du travail pendant le temps libre est lié à un meilleur bien-être.[[sonnentag2007]]",
-        "La qualité du repos compte, pas seulement sa durée. Un dimanche posé peut reposer plus qu'une semaine tendue.",
-        "<abbr title=\"Activité sans but extérieur ni règle imposée, où l'on joue pour jouer (peut nourrir la créativité).\">Le jeu libre</abbr> et parfois l'ennui peuvent nourrir la créativité.",
-        "Savoir ralentir est une compétence, pas de la paresse&nbsp;: elle s'apprend, et elle peut aussi s'oublier."
+        "Les personnes qui parviennent à laisser le travail de côté pendant leur temps libre disent généralement se sentir mieux.[[sonnentag2007]]",
+        "Un dimanche où vous pouvez choisir votre rythme peut vous reposer davantage qu’une semaine de vacances très chargée.",
+        "<abbr title=\"Les joueurs inventent eux-mêmes les règles et peuvent les changer en cours de route.\">Le jeu libre</abbr> permet d’essayer des idées, d’inventer des personnages ou de changer les règles.",
+        "Un loisir peut aussi être l’occasion de retrouver des amis."
       ],
       "signes": [
-        "<strong>Culpabilité</strong> dès qu'on s'arrête&nbsp;: le repos lui-même devient une performance <em>(par&nbsp;ex. penser à la liste des tâches dès le dimanche matin au lit, ou « jeter un œil » à ses mails professionnels en vacances)</em>.",
-        "Rester épuisé même après les vacances.",
-        "Scroller en permanence comme si c'était du repos&nbsp;: souvent, cela ne repose pas.",
-        "Chercher à rendre chaque loisir utile ou productif&nbsp;: les objectifs et les métriques envahissent jusqu'au temps libre."
+        "Vous vous sentez <strong>coupable dès que vous vous arrêtez</strong> <em>(par exemple, vous pensez aux tâches ménagères pendant tout un film)</em>.",
+        "Vous rentrez de vacances aussi fatigué qu’au départ.",
+        "Vous passez vos pauses à faire défiler des vidéos et vous en ressortez rarement reposé.",
+        "Vous finissez par vous imposer des objectifs même pour les activités qui vous détendaient."
       ],
       "nourrit": [
-        "Se <strong>détacher mentalement</strong> du travail en dehors des heures, au-delà du simple fait d'en être physiquement absent <em>(par&nbsp;ex. ne pas ouvrir son ordinateur un jour de congé, même « juste cinq minutes »)</em>.[[sonnentag2007]]",
-        "Traiter les temps libres comme une priorité non négociable, pas comme une variable qu'on ajuste selon ce qui reste.",
-        "Identifier ce qui nous repose vraiment. Le contact avec la nature améliore l'humeur, d'après plusieurs études.[[mcmahan2015]]",
-        "Couper les notifications et la disponibilité permanente&nbsp;: l'attention est une ressource limitée."
+        "<strong>Laisser le travail de côté</strong> quand c’est possible <em>(par exemple, fermer la messagerie professionnelle pendant un jour de congé)</em>.[[sonnentag2007]]",
+        "Garder du temps pour une activité que vous aimez. Y a-t-il une tâche qui pourrait attendre ?",
+        "Essayer une promenade dans un parc si vous en avez la possibilité. Plusieurs études rapportent une amélioration de l’humeur après un moment dans la nature.[[mcmahan2015]]",
+        "Prévenir vos proches du moment où vous serez de nouveau disponible, puis couper les notifications pendant la pause."
       ],
       "trompe": [
-        "<strong>Vacances sur-planifiées</strong> qui n'offrent aucune vraie décompression <em>(par&nbsp;ex. cocher trois pays en deux semaines avec une to-do des monuments à voir)</em>.",
-        "Utiliser seulement l'alcool et les écrans pour décrocher.",
-        "Jeux très compétitifs qui épuisent au lieu de détendre.",
-        "Remplir chaque minute de contenus pour ne jamais se retrouver seul avec soi-même."
+        "Prévoir tant de visites en vacances qu’il ne reste plus un seul moment pour souffler.",
+        "Avoir le sentiment que seul l’alcool permet de décrocher.",
+        "Finir chaque partie d’un jeu plus tendu qu’au départ.",
+        "Remplir toutes les pauses de vidéos alors qu’on aurait surtout besoin de calme."
       ],
       "liens": [
         {
           "vers": "subsistance",
-          "raison": "Récupération corporelle"
+          "raison": "Le temps de se reposer"
         },
         {
           "vers": "creation",
-          "raison": "Temps libre &amp; jeu"
+          "raison": "L’envie d’inventer un jeu"
         }
       ],
       "groupe": "corps",
       "image": "transat",
       "alt_image": "Un transat en bois à toile rayée. À côté, une petite table avec un verre et un chapeau posé au sol.",
       "signe_court": "Je me sens coupable dès que je m'arrête.",
-      "premier_pas": "Bloquez une heure cette semaine, sans but et sans écran."
+      "premier_pas": "À la prochaine pause, écoutez un morceau que vous aimez en gardant votre téléphone dans votre poche.",
+      "pourquoi": "À la fin du morceau, demandez-vous si cette pause vous a fait du bien.",
+      "pistes_titre": "Autres idées pour souffler"
     },
     "affection": {
       "page": "besoins/affection.html",
       "nom": "Affection",
-      "sous_titre": "Aimer et se laisser aimer",
-      "texte": "Aimer et se sentir aimé n'est pas un luxe. La qualité de vos liens compte pour votre santé et votre goût de vivre. Quelques relations profondes comptent beaucoup. Des liens variés comptent aussi.",
-      "description": "Affection : aimer et se laisser aimer, dans quelques relations profondes.",
+      "sous_titre": "Se sentir proche de quelqu’un",
+      "texte": "Après une bonne nouvelle, qui avez-vous envie d’appeler ? Parfois, ce qui nous manque le plus, c’est de pouvoir raconter les petits événements de la journée à quelqu’un qui s’y intéresse.",
+      "description": "Quelques idées pour renouer avec un proche ou entretenir une amitié.",
       "apporte": [
-        "Un lien profond <strong>donne du sens</strong>&nbsp;: il nous rattache à quelqu'un qui sait qui on est, à qui on parle, à qui on manque quand on n'est pas là.[[baumeister1995]]",
-        "La qualité de nos relations change la manière dont on traverse le stress.[[uchino2006]]",
-        "Recevoir l'amour se pratique, autant que le donner. Parfois c'est même le plus difficile <em>(par&nbsp;ex. accueillir un compliment sans le minimiser, ou laisser un proche nous aider sans aussitôt chercher à rembourser)</em>.",
-        "Des liens solides sont liés à une vie plus longue. L'écart est proche de celui entre fumer et arrêter. Cela vient d'études sur plus de 300&nbsp;000 personnes.[[holtlunstad2010]]"
+        "Un ami qui se souvient d’un rendez-vous important et qui prend de vos nouvelles vous rappelle que vous comptez pour lui.[[baumeister1995]]",
+        "Le soutien d’un proche peut aider à traverser une période de stress.[[uchino2006]]",
+        "Il est parfois plus facile de proposer de l’aide que d’en accepter <em>(par exemple, laisser un ami vous apporter un repas quand vous êtes malade)</em>.",
+        "Les personnes bien entourées ont tendance à vivre plus longtemps, d’après des études menées auprès de plus de 300 000 participants. D’autres facteurs peuvent aussi expliquer cet écart.[[holtlunstad2010]]"
       ],
       "signes": [
-        "<strong>Se sentir seul</strong> alors même qu'on voit beaucoup de monde <em>(par&nbsp;ex. rentrer d'une soirée animée avec une sensation d'absence intérieure)</em>.[[cacioppo2010]]",
-        "Difficulté à accueillir l'affection quand on la reçoit, comme si ce n'était pas pour soi.",
-        "Chercher sans cesse à être reconnu ou validé, sans vraiment s'engager en retour.",
-        "Être toujours fatigué par les relations, ou éviter à l'avance par peur."
+        "Vous vous sentez <strong>seul</strong> même entouré <em>(par exemple, après une soirée entre amis, vous avez l’impression de n’avoir pu parler à personne de ce qui vous préoccupe)</em>.[[cacioppo2010]]",
+        "Quand quelqu’un vous témoigne de l’affection, vous avez du mal à croire qu’il le pense vraiment.",
+        "Vous avez souvent besoin qu’un proche vous rassure sur ce qu’il ressent pour vous.",
+        "Vous aimeriez revoir des amis mais vous hésitez à les contacter par peur de les déranger."
       ],
       "nourrit": [
-        "Comprendre son propre <abbr title=\"Concept issu des travaux de Bowlby et Ainsworth : la manière d'être en relation se forge en partie tôt dans la vie. Elle tend à se rejouer, et peut changer.\"><strong>style d'attachement</strong></abbr> (plutôt serein, anxieux ou fuyant) pour mieux reconnaître ses réactions en relation.[[hazan1987]]",
-        "Donner du temps à <strong>quelques relations profondes</strong>. Garder aussi des liens plus légers : voisins, groupes, activités.",
-        "Oser montrer une fragilité, mais seulement avec quelqu'un qui peut la recevoir sans juger.",
-        "Réduire les barrières invisibles : agenda trop plein, écrans partout, attention sans cesse coupée <em>(par&nbsp;ex. poser le téléphone dans une autre pièce pendant une visite)</em>."
+        "Quand un proche tarde à répondre, remarquez ce que vous ressentez. Votre <abbr title=\"Façon habituelle de chercher du réconfort ou de prendre de la distance dans une relation. Elle peut évoluer.\">style d’attachement</abbr> peut vous aider à comprendre votre réaction.[[hazan1987]]",
+        "Proposer un rendez-vous régulier à un ami, même pour une courte promenade.",
+        "Choisir une personne de confiance pour parler d’une difficulté que vous gardez pour vous.",
+        "Quand vous discutez avec quelqu’un, mettre le téléphone de côté le temps de l’écouter."
       ],
       "trompe": [
-        "Multiplier les <strong>contacts en ligne</strong> sans jamais construire de lien profond.",
-        "Ne compter que sur une seule personne et laisser tomber amis et famille.",
-        "Enchaîner les relations sans jamais s'engager&nbsp;: l'intimité reste toujours pour plus tard.",
-        "Remplacer les liens concrets par l'attachement à une cause, un groupe abstrait ou une figure admirée de loin."
+        "Avoir beaucoup de contacts en ligne et personne à qui parler d’un souci.",
+        "Attendre d’une seule personne qu’elle réponde à tous vos besoins et perdre peu à peu de vue vos autres proches.",
+        "Multiplier les rencontres alors que vous aimeriez surtout apprendre à mieux connaître quelqu’un.",
+        "Suivre chaque jour la vie d’une personne connue et regretter de n’avoir personne à qui raconter la vôtre."
       ],
       "liens": [
         {
           "vers": "protection",
-          "raison": "Des liens qui sécurisent"
+          "raison": "Pouvoir se confier"
         },
         {
           "vers": "participation",
-          "raison": "Liens et appartenance"
+          "raison": "Des amis rencontrés dans un groupe"
         }
       ],
       "groupe": "autres",
       "image": "lettre",
       "alt_image": "Une enveloppe ouverte avec une lettre écrite. Un cachet rouge clair en forme de cœur. Une fleur.",
-      "signe_court": "La solitude est là, même avec du monde autour.",
-      "premier_pas": "Donnez des nouvelles à une personne qui compte. Pendant l'échange, laissez le téléphone de côté."
+      "signe_court": "Je me sens seul, même quand je vois du monde.",
+      "premier_pas": "Écrivez à quelqu’un qui vous manque. « J’ai pensé à toi en passant devant notre café. On s’appelle cette semaine ? »",
+      "pourquoi": "Après un long silence, évoquer un souvenir partagé peut faciliter la reprise de contact.",
+      "pistes_titre": "Autres façons de garder le contact"
     },
     "participation": {
       "page": "besoins/participation.html",
       "nom": "Participation",
-      "sous_titre": "Contribuer, tenir un rôle",
-      "texte": "Appartenir à un collectif et y tenir un rôle reconnu par les autres, même modeste. Quand un grand objectif personnel s'éloigne ou s'achève, contribuer à quelque chose qui nous dépasse peut donner une direction nouvelle, pas pour briller, mais pour être utile ensemble.",
-      "description": "Participation : contribuer, tenir un rôle reconnu, appartenir au collectif.",
+      "sous_titre": "Avoir sa place dans un groupe",
+      "texte": "On peut assister à toutes les réunions d’une association et avoir l’impression que tout se décide sans nous. Pouvoir proposer une idée, en discuter et prendre part aux décisions change la place qu’on y occupe.",
+      "description": "Comment faire entendre votre avis et trouver un rôle qui vous convient dans un groupe.",
       "apporte": [
-        "Appartenir activement à un groupe <strong>vous ancre</strong> dans un lieu. Là où plus de gens rejoignent des associations, il y a moins de décès.[[kawachi1997]] Ce lien ne prouve pas une cause.",
-        "Le bénévolat est lié à un meilleur moral.[[jenkinson2013]] La preuve reste limitée.",
-        "Tenir un rôle reconnu par d'autres donne une matière concrète à notre identité.",
-        "<abbr title=\"Équilibre dans la durée entre donner, recevoir et rendre, pas une comptabilité de l'instant, mais une confiance entretenue.\">La réciprocité</abbr> (donner, recevoir, revenir vers les autres) est le ciment qui fait tenir les liens dans le temps."
+        "Dans une étude américaine, les États où les habitants adhéraient davantage à des associations avaient aussi une mortalité plus faible. Cette comparaison ne permet pas de savoir si l’adhésion protège une personne.[[kawachi1997]]",
+        "Les bénévoles déclarent souvent un meilleur moral. Il reste difficile de savoir quelle part de cette différence vient du bénévolat.[[jenkinson2013]]",
+        "Quand les autres comptent sur vous pour accueillir les nouveaux, vous savez quelle place vous occupez dans le groupe.",
+        "<abbr title=\"Chacun peut apporter quelque chose et recevoir de l’aide à son tour, à des moments différents.\">La réciprocité</abbr> se voit dans les gestes ordinaires. Vous remplacez un collègue un soir. Un autre jour, il vous dépanne."
       ],
       "signes": [
-        "Se sentir <strong>inutile</strong> et à la marge, même quand on est entouré <em>(par&nbsp;ex. avoir l'impression, au bureau ou en famille, que tout continuerait à tourner pareil sans nous)</em>. Le chômage, par exemple, pèse sur la santé mentale.[[paul2009]]",
-        "Cynisme et désengagement de la vie commune, à force de déceptions répétées.",
-        "Difficulté à s'investir longtemps dans un projet collectif.",
-        "Chercher à appartenir à des groupes extrêmes qui veulent tout englober."
+        "Vous avez l’impression de ne plus avoir de rôle à jouer. Perdre son emploi peut être un moment particulièrement difficile pour le moral.[[paul2009]]",
+        "À force de proposer des idées qui restent sans réponse, vous avez cessé de donner votre avis.",
+        "Vous avez envie de rejoindre un projet mais vous ne voyez pas ce que vous pourriez apporter.",
+        "Vous apprenez souvent après coup les décisions qui vous concernent."
       ],
       "nourrit": [
-        "Choisir un engagement qui correspond à ses <strong>valeurs profondes</strong>, pas n'importe lequel <em>(par&nbsp;ex. donner du temps à une cause qui nous touche vraiment, plutôt qu'à celle qui est médiatique du moment)</em>.",
-        "Accepter des responsabilités progressives et concrètes, à la mesure de sa propre vie.",
-        "Cultiver la fiabilité et la réciprocité&nbsp;: être présent dans la durée plutôt que briller un court instant.",
-        "Relier son action à un but plus grand que soi, sans exiger qu'elle sauve le monde."
+        "Rejoindre un projet qui vous intéresse <em>(par exemple, un jardin partagé si vous aimez jardiner)</em>.",
+        "Proposer une tâche précise en indiquant le temps dont vous disposez.",
+        "Demander aux autres ce dont ils ont besoin avant de proposer votre aide.",
+        "Faire le point en groupe après une activité. Qu’est-ce qui a servi ? Que voudriez-vous changer ensemble ?"
       ],
       "trompe": [
-        "<strong>Appartenance passive</strong> en ligne : consommer sans jamais rien donner en retour <em>(par&nbsp;ex. être membre de dizaines de groupes en ligne sans y avoir jamais écrit un seul message)</em>.",
-        "S'affilier à une idéologie rigide pour y trouver du sens&nbsp;: appartenir devient alors plus important que penser.",
-        "Suivre passivement des influenceurs ou des communautés fermées, sans jamais y tenir un rôle actif.",
-        "Critiquer en permanence comme seule forme d'engagement, sans jamais se mettre soi-même à l'œuvre."
+        "Lire chaque compte rendu sans jamais pouvoir donner son avis.",
+        "Se taire quand on est en désaccord, de peur de perdre sa place dans le groupe.",
+        "Accepter toutes les tâches que les autres laissent de côté, puis s’épuiser.",
+        "Assister à des réunions où toutes les décisions ont déjà été prises."
       ],
       "liens": [
         {
           "vers": "affection",
-          "raison": "Liens &amp; appartenance"
+          "raison": "Des liens qui se nouent au fil du temps"
         },
         {
           "vers": "identite",
-          "raison": "Rôle &amp; reconnaissance"
+          "raison": "Le rôle qu’on choisit dans le groupe"
         }
       ],
       "groupe": "autres",
       "image": "tablee",
       "alt_image": "Une table ronde avec 6 chaises autour. Une chaise rouge clair est tirée. Des tasses et une grande feuille.",
       "signe_court": "Je me sens inutile, à l'écart.",
-      "premier_pas": "Proposez une aide précise à un groupe proche de vous. Une petite tâche suffit."
+      "premier_pas": "Avant la prochaine réunion, proposez un sujet dont vous aimeriez discuter.",
+      "pourquoi": "Le groupe saura ce que vous souhaitez aborder, même si vous hésitez à prendre la parole sur le moment.",
+      "pistes_titre": "Autres façons de participer"
     },
     "identite": {
       "page": "besoins/identite.html",
       "nom": "Identité",
-      "sous_titre": "Continuité et cohérence de soi",
-      "texte": "Une continuité avec soi-même, une valeur stable, une cohérence entre ce qu'on pense et ce qu'on fait. Après un grand objectif, une identité construite sur la seule performance peut vaciller : il faut alors retrouver ce qui reste quand le rôle s'efface. C'est parfois là que la vie recommence.",
-      "description": "Identité : continuité et cohérence de soi, ce qui reste quand le rôle s'efface.",
+      "sous_titre": "Ce qui compte pour moi",
+      "texte": "Après des années à se présenter par son métier, que raconte-t-on de soi quand on change de travail ou qu’on part à la retraite ? Les liens, les goûts et les convictions qui nous accompagnent au fil du temps font aussi partie de notre histoire.",
+      "description": "Retrouver ce qui vous ressemble quand votre métier, vos rôles ou vos habitudes changent.",
       "apporte": [
-        "La <strong>cohérence</strong> entre ses valeurs et ses actes nourrit le sens jour après jour.[[ryandeci2017]]",
-        "Se raconter sa propre histoire (passé, présent, futur) construit l'identité&nbsp;: elle se raconte, se reprend, s'affine avec le temps.[[mcadams2001]]",
-        "Être bienveillant envers soi-même <abbr title=\"Se traiter soi-même avec la bienveillance qu'on offrirait à un ami en difficulté (Kristin Neff).\">(auto-compassion)</abbr> s'apprend. Des thérapies qui l'enseignent réduisent anxiété et dépression, sans faire mieux que d'autres soins.[[wilson2019]]",
-        "Apprendre à se reconnaître soi-même <strong>sans dépendre du regard des autres</strong>, c'est un travail de toute la vie."
+        "Quand une décision correspond à ce qui vous tient à cœur, il est souvent plus facile de l’assumer.[[ryandeci2017]]",
+        "Raconter son parcours permet parfois de voir ce qui relie des périodes de vie très différentes.[[mcadams2001]]",
+        "Certaines thérapies enseignent <abbr title=\"Se parler avec la même bienveillance qu’à un ami qui traverse une difficulté.\">l’auto-compassion</abbr>. Dans les études, leur avantage sur d’autres soins reste incertain.[[wilson2019]]",
+        "Même si personne ne vous félicite pour une décision, vous pouvez savoir pourquoi elle était importante pour vous."
       ],
       "signes": [
-        "<strong>Sensation de vide identitaire</strong>, instabilité de soi, parfois après une perte ou après un grand accomplissement <em>(par&nbsp;ex. avoir obtenu le poste rêvé et ne plus savoir qui l'on est sans ce projet, ou perdre un proche et sentir disparaître une partie de soi avec)</em>.",
-        "S'adapter comme un caméléon à chaque personne, au point de ne plus savoir qui on est.",
-        "Être très sensible à la moindre critique et y repenser longtemps après.[[crocker2003]]",
-        "Instabilité dans les grands choix de vie, décisions sans cesse remises en question."
+        "Après un changement important, vous avez du mal à dire qui vous êtes <em>(par exemple, une fois votre diplôme obtenu, vous vous sentez perdu après des années consacrées aux études)</em>.",
+        "Vous changez tellement votre façon de parler ou d’agir selon les personnes que vous ne savez plus ce qui vous ressemble.",
+        "Une critique vous fait douter longtemps de votre valeur.[[crocker2003]]",
+        "Vous remettez souvent en question des choix importants, même après avoir pris une décision."
       ],
       "nourrit": [
-        "Distinguer <strong>ses vraies valeurs</strong> (celles qui sont vraiment à soi) de celles qu'on a adoptées sans choisir (venues des parents, de la société) <em>(par&nbsp;ex. se demander si « réussir » reste important une fois coupée la voix familiale qui l'a répété)</em>. Clarifier ses valeurs peut aider, d'après des études de laboratoire.[[ryandeci2017]][[levin2012]]",
-        "Agir en accord avec ses valeurs sans attendre d'être validé par les autres, même quand personne ne regarde.",
-        "Pratiquer régulièrement l'auto-compassion&nbsp;: se parler à soi-même comme on parlerait à un ami cher.",
-        "Construire un <strong>récit de sa vie</strong> où chaque chapitre a sa place, y compris les échecs."
+        "Reprendre une habitude familiale et se demander si on souhaite la garder. Des études en laboratoire ont exploré l’intérêt de clarifier ses valeurs.[[ryandeci2017]][[levin2012]]",
+        "Choisir une activité qui vous plaît, même si personne autour de vous ne s’y intéresse.",
+        "Après une erreur, se demander ce qu’on dirait à un ami dans la même situation.",
+        "Raconter un tournant de sa vie en précisant ce qui a changé et ce qui est resté important."
       ],
       "trompe": [
-        "Identité qui dépend entièrement de la <strong>reconnaissance des autres</strong>&nbsp;: succès, applaudissements, regards.",
-        "Achats démonstratifs comme signal de ce qu'on est&nbsp;: on finit par se définir par ce qu'on possède <em>(par&nbsp;ex. accumuler des marques visibles pour que les autres « devinent » qui l'on est)</em>.",
-        "Se comparer aux autres vers le bas pour se sentir meilleur à leurs dépens.",
-        "S'accrocher à une idéologie rigide pour éviter le doute&nbsp;: la certitude remplace la réflexion."
+        "Juger sa valeur uniquement à partir des compliments reçus.",
+        "Acheter un objet pour donner une certaine image de soi, quitte à se priver de quelque chose qui compte davantage.",
+        "Avoir besoin de rabaisser quelqu’un pour se sentir à la hauteur.",
+        "Reprendre toutes les opinions de son entourage sans savoir lesquelles on partage."
       ],
       "liens": [
         {
           "vers": "liberte",
-          "raison": "Cohérence valeurs &amp; actions"
+          "raison": "Des choix qui nous ressemblent"
         },
         {
           "vers": "participation",
-          "raison": "Reconnaissance sociale"
+          "raison": "Notre place parmi les autres"
         }
       ],
       "groupe": "autres",
       "image": "miroir",
       "alt_image": "Un miroir ovale sur un petit meuble à tiroir. Devant, une brosse se reflète dans la glace.",
       "signe_court": "Je ne sais plus très bien qui je suis.",
-      "premier_pas": "Notez 3 choses qui comptent pour vous. Demandez-vous si elles viennent bien de vous."
+      "premier_pas": "Repensez à une décision récente dont vous êtes fier. Notez ce qui comptait pour vous à ce moment-là.",
+      "pourquoi": "Vous avez peut-être refusé des heures supplémentaires pour tenir une promesse faite à un proche. Qu’est-ce que ce choix dit de vous ?",
+      "pistes_titre": "Autres pistes pour mieux se connaître"
     },
     "comprehension": {
       "page": "besoins/comprehension.html",
       "nom": "Compréhension",
-      "sous_titre": "Apprendre, maîtriser, comprendre",
-      "texte": "Apprendre, comprendre, devenir bon dans un domaine. Le sens des choses passe aussi par l'effort de les comprendre&nbsp;: pas seulement le monde, mais aussi ce qu'on y fait. La compétence construite avec patience nourrit l'engagement.",
-      "description": "Compréhension : apprendre, maîtriser, comprendre pour habiter le monde avec prise.",
+      "sous_titre": "Trouver comment ça marche",
+      "texte": "Vous avez compris l’explication en la lisant. Puis quelqu’un vous pose une question et vous ne trouvez plus les mots. C’est souvent là qu’on repère le détail qui nous échappe.",
+      "description": "Des idées pour repérer ce qui vous échappe et progresser sur un sujet qui vous intéresse.",
       "apporte": [
-        "Apprendre donne une <strong>prise</strong> sur le monde&nbsp;: il devient moins menaçant, plus habitable.[[bandura1997]]",
-        "Se sentir compétent nourrit la confiance et l'engagement, sans dépendre en permanence des encouragements des autres.[[vansteenkiste2020]]",
-        "Cet état où l'on est <strong>totalement absorbé</strong> dans une tâche, à la fois concentré et heureux (le <abbr title=\"Concept du psychologue Csikszentmihalyi : expérience optimale où un défi juste à la hauteur de ses compétences fait disparaître l'effort et le temps.\">« flow »</abbr>), peut signaler qu'une activité vous convient.[[csikszentmihalyi1990]]",
-        "Prendre le temps d'approfondir un domaine aide à s'y sentir compétent."
+        "Réussir à résoudre un problème par soi-même peut donner confiance pour aborder le suivant.[[bandura1997]]",
+        "Voir qu’on progresse peut donner envie de continuer à apprendre.[[vansteenkiste2020]]",
+        "Vous avez peut-être déjà travaillé sur un problème sans voir le temps passer. Les psychologues appellent <abbr title=\"État de concentration intense qui peut survenir quand la difficulté d’une activité correspond à ce qu’on sait faire.\">« flow »</abbr> cet état où l’activité absorbe toute votre attention.[[csikszentmihalyi1990]]",
+        "Une fois qu’on a compris le principe, on peut s’en servir dans une autre situation."
       ],
       "signes": [
-        "<strong>Tout remettre à plus tard</strong>, ne plus arriver à décider <em>(par&nbsp;ex. faire défiler les formations en ligne pendant des semaines sans jamais en choisir une)</em>. Remettre à plus tard sert souvent à fuir un malaise sur le moment.[[sirois2013]]",
-        "Perfectionnisme qui empêche même d'essayer.",
-        "Sentiment d'être un imposteur ; abandon dès la première difficulté.",
-        "Plus de curiosité&nbsp;: tout devient gris."
+        "Vous remettez une tâche à plus tard parce que vous ne savez pas par où commencer. La repousser peut soulager le malaise sur le moment.[[sirois2013]]",
+        "Vous avez tellement peur de vous tromper que vous n’osez pas essayer.",
+        "Dès la première difficulté, vous vous dites que vous n’êtes pas fait pour ça.",
+        "Vous avez de moins en moins envie de poser des questions."
       ],
       "nourrit": [
-        "<strong>Pratiquer régulièrement avec un retour immédiat</strong> sur ce qu'on fait (corrections, feedback). Ericsson a montré l'importance de cette pratique ; d'autres études l'ont nuancée : son effet varie selon les domaines.[[ericsson1993]][[macnamara2014]]",
-        "Choisir une tâche un peu au-dessus de son niveau, avec de l'aide au besoin. Ni trop facile, ni trop dure. Ce bon niveau change avec le temps <em>(par&nbsp;ex. apprendre un morceau légèrement au-dessus de son niveau, pas le morceau virtuose qui fait abandonner dès la première mesure)</em>.[[vygotsky1978]]",
-        "Accepter d'être <strong>mauvais au début</strong>&nbsp;: c'est une étape normale, pas une preuve qu'on ne peut pas y arriver.",
-        "Célébrer les progrès plutôt que viser seulement le résultat final."
+        "<strong>Demander un retour précis</strong> après un essai, puis recommencer en tenant compte de la correction. Les progrès liés à cette pratique varient selon le domaine.[[ericsson1993]][[macnamara2014]]",
+        "Choisir une tâche qu’on arrive à faire avec un peu d’aide <em>(par exemple, jouer quelques mesures d’un morceau avec son professeur)</em>.[[vygotsky1978]]",
+        "Repérer l’endroit exact où vous perdez le fil pour pouvoir poser une question précise.",
+        "Reprendre un exercice d’il y a un mois et voir ce que vous faites maintenant sans aide."
       ],
       "trompe": [
-        "<strong>Collectionner les diplômes et certifications</strong> sans vraiment pratiquer ce qu'ils attestent.",
-        "Regarder passivement des vidéos ou des contenus courts sans jamais s'y engager activement.",
-        "Se comparer à des niveaux impossibles à atteindre&nbsp;: cela paralyse toute tentative.",
-        "Croire qu'il faut attendre la motivation pour commencer <em>(par&nbsp;ex. se dire « je m'y mets quand je serai prêt », alors que cinq minutes maladroites suffisent à lancer le mouvement)</em>. La motivation vient souvent en agissant."
+        "S’inscrire à de nouvelles formations sans avoir le temps d’utiliser ce qu’on a appris.",
+        "Enchaîner les tutoriels et découvrir, une fois seul, qu’on ne sait pas refaire le geste.",
+        "Comparer ses débuts au travail de quelqu’un qui pratique depuis dix ans.",
+        "Attendre d’avoir tout compris avant d’essayer le moindre exercice."
       ],
       "liens": [
         {
           "vers": "creation",
-          "raison": "Maîtrise &amp; expression"
+          "raison": "Essayer une idée à sa façon"
         },
         {
           "vers": "liberte",
-          "raison": "Prise sur sa propre pensée"
+          "raison": "Pouvoir se faire sa propre opinion"
         }
       ],
       "groupe": "agir",
       "image": "connaissances",
       "alt_image": "Un livre ouvert d'où montent des fiches et des boules reliées par des tiges.",
-      "signe_court": "Je remets tout à plus tard.",
-      "premier_pas": "Choisissez une seule chose à apprendre. Commencez aujourd'hui, pendant 5 minutes."
+      "signe_court": "Je relis le même passage sans le comprendre.",
+      "premier_pas": "Après votre prochaine lecture, fermez le livre et expliquez l’idée principale avec vos mots.",
+      "pourquoi": "Si vous butez sur un passage, vous saurez quelle partie relire ou quelle question poser.",
+      "pistes_titre": "Autres façons d’apprendre"
     },
     "creation": {
       "page": "besoins/creation.html",
       "nom": "Création",
-      "sous_titre": "Inventer, exprimer, produire",
-      "texte": "Créer, inventer, produire. Créer vaut pour l'acte lui-même, pas pour son résultat. Cela ouvre une voie quand la performance ne suffit plus&nbsp;: une manière d'habiter le monde sans avoir à vaincre quoi que ce soit.",
-      "description": "Création : inventer, exprimer, produire. Une voie qui ouvre quand la performance ne suffit plus.",
+      "sous_titre": "Donner forme à une idée",
+      "texte": "Modifier une recette, improviser une histoire pour un enfant ou inventer un refrain sont autant de façons de créer. Y a-t-il une idée que vous aimeriez essayer, juste pour voir ce que ça donne ?",
+      "description": "Des occasions de créer au quotidien, avec ce que vous avez sous la main.",
       "apporte": [
-        "Créer est une manière <strong>personnelle d'habiter</strong> le monde&nbsp;: c'est laisser une trace, sans prétendre parler pour tous.",
-        "La concentration heureuse pendant la création peut suffire, quel que soit le résultat.[[csikszentmihalyi1990]]",
-        "Écrire sur ce que vous avez vécu peut aider un peu. L'effet mesuré est faible.[[pennebaker1997]][[frattaroli2006]]",
-        "Créer vaut la peine même sans talent reconnu&nbsp;: la valeur est dans l'acte, pas dans la manière dont ce sera reçu <em>(par&nbsp;ex. tenir un carnet qu'on ne montrera à personne, ou improviser au piano sans public)</em>."
+        "Un dessin ou quelques lignes peuvent vous aider à exprimer ce que vous avez du mal à dire à voix haute.",
+        "On peut prendre plaisir à chercher la bonne couleur ou le bon accord au point d’en oublier l’heure.[[csikszentmihalyi1990]]",
+        "Écrire sur son vécu aide certaines personnes. Le bénéfice moyen observé dans les études reste faible.[[pennebaker1997]][[frattaroli2006]]",
+        "Créer quelque chose pour quelqu’un permet parfois de lui montrer qu’on le connaît bien <em>(par exemple, inventer une histoire où son enfant retrouve ses animaux préférés)</em>."
       ],
       "signes": [
-        "Sentiment de <strong>vide intérieur</strong>, ennui profond même dans une vie objectivement bien remplie <em>(par&nbsp;ex. une vie lisse et réussie en apparence, avec l'impression diffuse que « ce n'est pas vraiment soi qui vit ça »)</em>.",
-        "Difficulté à mettre en mots ou à exprimer ce qu'on ressent à l'intérieur.",
-        "Consommer de la culture de manière passive, sans jamais rien produire soi-même.",
-        "Perfectionnisme qui bloque tout avant même qu'on ait commencé."
+        "Vos journées sont bien remplies, mais vous vous ennuyez. Vous aimeriez avoir le temps d’inventer quelque chose.",
+        "Vous cherchez un moyen d’exprimer ce que vous ressentez et les mots vous manquent.",
+        "Vous rassemblez des idées de projets sans trouver le temps de vous y mettre.",
+        "Vous effacez les premières lignes dès que le résultat vous déplaît."
       ],
       "nourrit": [
-        "<strong>Pratiquer régulièrement sans se juger</strong> : tenir un journal, dessiner, improviser, cuisiner, photographier.",
-        "Séparer la création du regard extérieur&nbsp;: créer d'abord pour soi, seulement ensuite pour un public.",
-        "Réserver chaque semaine un temps protégé, non négociable, pour créer.",
-        "Accepter de faire du « mauvais travail » : c'est une étape nécessaire, et c'est là que commence le bon."
+        "<strong>Partir de ce qui vous entoure.</strong> Dessinez un objet posé sur la table ou photographiez la même rue à deux heures différentes.",
+        "Garder un brouillon pour soi jusqu’au moment où on a envie de le partager.",
+        "Laisser un carnet ou un instrument à portée de main pour pouvoir reprendre une idée en passant.",
+        "Faire plusieurs versions d’un même dessin pour voir laquelle vous plaît."
       ],
       "trompe": [
-        "Créer en courant après des <strong>métriques extérieures</strong>&nbsp;: likes, ventes, algorithmes <em>(par&nbsp;ex. ne poster une photo que si elle va « bien marcher », au point d'oublier pourquoi on l'avait prise)</em>.",
-        "Attendre que l'inspiration vienne&nbsp;: elle arrive souvent en faisant.",
-        "Se comparer à des professionnels alors qu'on ne cherche pas la même chose qu'eux.",
-        "Se contraindre par des objectifs de performance qui tuent le plaisir de faire."
+        "Laisser le nombre de réactions sur les réseaux décider seul de ce qu’on fera ensuite.",
+        "Rassembler tellement de matériel qu’on passe ses loisirs à le ranger.",
+        "Abandonner une première esquisse parce qu’elle ne ressemble pas à l’œuvre terminée d’un artiste.",
+        "S’imposer un rythme de publication qui finit par enlever tout plaisir à créer."
       ],
       "liens": [
         {
           "vers": "comprehension",
-          "raison": "Maîtrise &amp; expression"
+          "raison": "Apprendre en essayant"
         },
         {
           "vers": "loisir",
-          "raison": "Jeu libre &amp; flow"
+          "raison": "Créer pour le plaisir"
         }
       ],
       "groupe": "agir",
       "image": "chevalet",
       "alt_image": "Un chevalet en bois porte une toile commencée. Devant, une palette de peinture et un pot de pinceaux.",
       "signe_court": "Je m'ennuie, même quand mes journées sont pleines.",
-      "premier_pas": "Faites une petite chose de vos mains, juste pour vous. Ne la montrez à personne."
+      "premier_pas": "La prochaine fois que vous cuisinez, changez un seul ingrédient d’une recette que vous connaissez bien.",
+      "pourquoi": "Goûtez le résultat. Qu’aimeriez-vous garder ou changer la prochaine fois ?",
+      "pistes_titre": "Autres idées pour créer"
     },
     "liberte": {
       "page": "besoins/liberte.html",
       "nom": "Liberté",
-      "sous_titre": "Agir selon ses valeurs propres",
-      "texte": "Être le vrai moteur de sa propre vie. Choisir en accord avec ses valeurs, non par simple réaction. La liberté, ce n'est pas fuir tout engagement, c'est choisir ses jours avec discernement, pouvoir dire oui et non à partir de soi.",
-      "description": "Liberté : être l'agent causal de sa propre vie, choisir selon ses valeurs.",
+      "sous_titre": "Pouvoir choisir",
+      "texte": "Quand on vous invite à sortir, vous arrive-t-il de dire oui avant même de savoir si vous en avez envie ? Pouvoir demander un délai, proposer une autre date ou décliner l’invitation vous laisse le temps de choisir.",
+      "description": "Prendre le temps de choisir et dire ce qui vous convient dans les décisions du quotidien.",
       "apporte": [
-        "L'autonomie comme <abbr title=\"Autonomie au sens de Ryan &amp; Deci : agir en accord avec ses valeurs propres, pas en indépendance totale des autres.\"><strong>cohérence intérieure</strong></abbr>, pas comme une indépendance absolue envers tout le monde.[[ryandeci2017]][[vansteenkiste2020]]",
-        "Agir selon ses propres valeurs est une liberté plus riche que la simple absence de contraintes. L'économiste Amartya Sen parle de <abbr title=\"Chez Amartya Sen : les possibilités concrètes de mener la vie qu'on a des raisons de choisir (approche par les capabilités).\">« libertés réelles »</abbr> : pouvoir vraiment mener la vie que l'on juge bonne.[[sen1999]]",
-        "La liberté intérieure peut se construire par de petites décisions répétées <em>(par&nbsp;ex. commencer par dire non à un verre qu'on ne veut pas, puis à une réunion qui ne nous concerne pas, puis à un projet qu'on ne choisit pas vraiment)</em>.",
-        "Pouvoir dire non <strong>ouvre</strong> la capacité à dire vraiment oui. Sans cela, chaque oui reste ambigu."
+        "On peut demander conseil et garder la décision finale. Cette <abbr title=\"Pour Ryan et Deci, une action est autonome lorsque la personne peut la faire sienne, même si d’autres l’ont aidée à choisir.\"><strong>autonomie</strong></abbr> est possible même quand on a besoin des autres.[[ryandeci2017]][[vansteenkiste2020]]",
+        "Que vaut une offre de formation si aucun bus ne permet de s’y rendre ? Pour Amartya Sen, les <abbr title=\"Possibilités dont une personne dispose concrètement pour mener la vie qu’elle souhaite.\">« libertés réelles »</abbr> dépendent aussi des moyens dont on dispose.[[sen1999]]",
+        "Choisir comment organiser une partie de sa journée laisse de la place à ses propres priorités.",
+        "Quand on peut refuser une demande, on peut aussi prendre le temps de voir ce qu’on a envie d’accepter."
       ],
       "signes": [
-        "Difficulté à <strong>décider seul</strong>, même pour des choix mineurs, sans chercher l'approbation d'un autre <em>(par&nbsp;ex. hésiter entre deux plats au restaurant au point de faire le tour de la table pour un avis)</em>.",
-        "Rancune contre les figures d'autorité&nbsp;: elles décident, on subit.",
-        "Révolte par réaction, sans projet personnel : on sait contre quoi on est, pas pour quoi.",
-        "Passivité après des épreuves impossibles à contrôler&nbsp;: c'est <abbr title=\"Idée de Seligman et Maier (1967), corrigée par eux en 2016, à partir de travaux surtout chez l'animal.\">l'impuissance acquise</abbr>. La passivité viendrait d'abord toute seule. Ce qui s'apprend, c'est que l'on peut agir sur la situation.[[maier2016]]"
+        "Vous cherchez l’accord de quelqu’un même pour des décisions qui ne concernent que vous.",
+        "Vous en voulez aux personnes qui prennent régulièrement les décisions à votre place.",
+        "Vous savez ce que vous refusez, mais vous avez du mal à dire ce que vous souhaitez.",
+        "Après plusieurs expériences où rien ne dépendait de vous, vous hésitez à agir même quand la situation a changé. C’est une des questions étudiées dans les travaux sur <abbr title=\"Ces recherches, menées surtout chez l’animal, portent sur la façon dont on apprend qu’une action peut changer le cours des choses.\">l’impuissance acquise</abbr>.[[maier2016]]"
       ],
       "nourrit": [
-        "S'exercer à <strong>décider de plus en plus par soi-même</strong>&nbsp;: commencer par de petites choses <em>(par&nbsp;ex. choisir son week-end sans consulter personne, puis ses prochaines vacances, puis un changement de vie sans attendre la permission)</em>.",
-        "Repérer les contextes qui nous enlèvent de l'autonomie (relations, contrats, habitudes) et ceux qui la soutiennent.",
-        "Développer sa capacité à se positionner dans les relations importantes&nbsp;: poser ses limites sans les justifier sans fin.",
-        "Revenir régulièrement sur ses valeurs, car elles évoluent avec l'expérience."
+        "Choisir une petite chose qui dépend de vous <em>(par exemple, le trajet pour rentrer ou le menu du soir)</em>.",
+        "Repérer les situations où vous pouvez donner votre avis et celles où vous avez le sentiment de devoir vous taire.",
+        "Préciser ce que vous pouvez faire. « Je peux venir samedi matin. L’après-midi, je suis déjà pris. »",
+        "Revenir sur un engagement quand votre situation change, pour voir s’il vous convient toujours."
       ],
       "trompe": [
-        "<strong>Dire systématiquement non</strong> à tout&nbsp;: ce n'est pas la liberté, c'est encore une forme de dépendance.",
-        "Le consumérisme comme fausse liberté de choix : choisir entre vingt marques n'est pas choisir sa vie.",
-        "Refuser systématiquement tout engagement au nom de la liberté&nbsp;: la liberté sans engagement se dissout.",
-        "Indépendance affective par défense, qui évite la vulnérabilité sous prétexte d'autonomie."
+        "Refuser par réflexe une invitation qui vous faisait pourtant plaisir.",
+        "Passer du temps à comparer vingt offres alors qu’aucune ne convient à votre budget.",
+        "Garder toutes les possibilités ouvertes jusqu’à laisser passer une occasion qui vous tenait à cœur.",
+        "Refuser une aide qui vous serait utile par crainte de devoir quelque chose en retour."
       ],
       "liens": [
         {
           "vers": "identite",
-          "raison": "Cohérence valeurs &amp; actions"
+          "raison": "Savoir ce qui compte pour soi"
         },
         {
           "vers": "comprehension",
-          "raison": "Prise sur sa propre pensée"
+          "raison": "Comprendre ses options avant de choisir"
         }
       ],
       "groupe": "agir",
       "image": "cage",
       "alt_image": "Une cage ancienne en laiton, vide, la porte grande ouverte. Une plume est posée dehors.",
       "signe_court": "J'ai du mal à décider sans l'avis des autres.",
-      "premier_pas": "Prenez aujourd'hui une petite décision par vous-même. Par exemple, votre repas."
+      "premier_pas": "Vous hésitez à accepter une invitation ? Essayez de dire « Je te réponds demain. »",
+      "pourquoi": "Vous aurez le temps de voir ce qui vous ferait plaisir et ce que votre emploi du temps permet.",
+      "pistes_titre": "Autres façons de faire ses propres choix"
     }
   },
   "sources": {

@@ -20,6 +20,26 @@ Nous l'avons mesuré : au moins 1 arrêt sur 2 était déplacé, de 258 px au pl
 Le calage reste un réglage du menu, éteint au départ : « Quand je défile, s'arrêter sur les titres ». Le choix est gardé
 dans ce navigateur, comme le thème. Il est suspendu si les mouvements sont réduits ou si l'écran est trop bas.
 
+## Relier le premier pas aux autres pistes
+
+En arrivant directement sur `#premier_pas`, la personne doit pouvoir nommer le besoin, le geste proposé
+et son intérêt. Par exemple, prévoir un autre trajet si le dernier bus est passé donne une solution pour
+rentrer. Les conseils sous le titre « Autres pistes pour se sentir en sécurité » sont des alternatives.
+La personne peut en choisir une qui lui convient. Elle n’a pas à suivre toute une série d’étapes.
+
+Sur téléphone, la carte de couleur et les pistes partagent un même cadre. Seul leur titre respectif
+reste sous la barre pendant la lecture de chaque partie. La limite du parent le fait remonter.
+Le défilement reste natif. Aucun script ne suit le doigt. La présentation sur deux colonnes de
+l’ordinateur reste inchangée.
+
+Les titres suivent le texte quand le cadre est étroit, la fenêtre basse, la barre libérée ou le mouvement
+réduit. Ils restent aussi dans le texte sur papier et quand une commande de leur section a le focus au clavier.
+
+Pour vérifier sur appareil, ouvrir directement Protection au premier pas, puis faire défiler lentement dans les
+deux sens. Essayer de nommer l’action et son but sans remonter. Ouvrir les autres pistes, consulter une source
+et revenir à la phrase. Le repère doit céder la place avant « Ce qui peut faire illusion ». Refaire l’essai
+avec un texte agrandi et sur une autre fiche. Le confort de ce passage reste à observer avec des lecteurs.
+
 ## Les 25 points de l'audit
 
 | N° | Changement à vérifier |

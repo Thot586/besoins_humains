@@ -49,6 +49,10 @@ async function tester(browser) {
       return vus.filter((href, i) => vus.indexOf(href) !== i);
     }), [], path + ' · doubles');
     if (path.includes('/needs/') || path.startsWith('besoins/')) {
+      const nom = await el('#fiche h1').innerText();
+      assert((await el('#h-premier_pas').innerText()).includes(nom), path);
+      assert((await el('#premier_pas .why').innerText()).trim().length > 0, path);
+      assert.equal(await el('#h-nourrit').innerText(), await el('[data-plan] [href="#nourrit"]').innerText());
       for (const target of ['#signes', '#premier_pas']) {
         const a = el('.actions-need [href="' + target + '"]');
         const rect = await a.boundingBox();
@@ -60,6 +64,21 @@ async function tester(browser) {
         await stable();
       }
       assert(await page.evaluate(() => document.querySelector('.pager').offsetTop < document.querySelector('.footnotes').offsetTop));
+      // Au doigt, les deux titres se relaient. Aucun ne peut recouvrir la carte suivante.
+      for (const id of ['premier_pas', 'nourrit']) {
+        const bloc = el('#' + id);
+        const titre = el('#h-' + id);
+        await bloc.evaluate(e => window.scrollBy(0, e.getBoundingClientRect().top + 20));
+        await stable();
+        const barre = await el('.top').boundingBox();
+        const r = await titre.boundingBox();
+        assert(Math.abs(r.y - barre.y - barre.height) < 2, path + ' · ' + id);
+        assert(r.height <= 0.15 * 844, path + ' · titre trop haut');
+        await bloc.evaluate(e => scrollBy(0, e.getBoundingClientRect().bottom - 44));
+        await stable();
+        const fin = await titre.boundingBox();
+        assert(fin.y + fin.height <= barre.height + 1, path + ' · fin de ' + id);
+      }
     }
     await page.evaluate(() => document.querySelectorAll('details').forEach(e => { e.open = true; }));
     for (const appel of await el('[data-extrait]').all()) {
@@ -273,7 +292,21 @@ async function tester(browser) {
   assert.match(await mode(), /^y/);
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await mode(), 'none');
+  await ouvrir('besoins/protection.html#premier_pas');
+  const titresLibres = () => el('.practice h2').evaluateAll(titres =>
+    titres.length === 2 && titres.every(t => getComputedStyle(t).position !== 'sticky'));
+  assert(await titresLibres());
   await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:320, height:760});
+  assert(await titresLibres());
+  await page.setViewportSize({width:844, height:390});
+  assert(await titresLibres());
+  await page.setViewportSize({width:390, height:844});
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  assert(await titresLibres());
+  await page.emulateMedia({media:'print'});
+  assert(await titresLibres());
+  await page.emulateMedia({media:'screen'});
   await ouvrir('references.html');
   assert.equal(await mode(), 'none');
   await ouvrir('besoins/protection.html');
