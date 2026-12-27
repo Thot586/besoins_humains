@@ -29,8 +29,16 @@ LABELS = {
 }
 
 # Le socle d'abord (copie vérifiée dans vendor/socle), la feuille du site ensuite.
-STYLES = [f'vendor/socle/{name}.css' for name in ('polices/polices', 'jetons', 'base', 'luxe', 'luxe-nuit')]
+STYLES = [f'vendor/socle/{name}.css' for name in ('polices/polices', 'jetons', 'base', 'luxe', 'luxe-nuit', 'barre')]
 STYLES.append('assets/styles.css')
+
+# Où poser chaque nom sur la grande image : son centre, en % de l'image large puis de l'image en hauteur. Réglé à l'œil,
+# pour ne pas cacher les objets. Ici et pas dans zones.json, que scripts/images.py réécrit.
+NOMS = {
+    'repas': ((42.3, 33.1), (37.7, 27)), 'parapluie': ((66.5, 41.7), (14.5, 41.2)), 'transat': ((84.7, 56), (72, 35)),
+    'lettre': ((30, 51), (22, 70)), 'tablee': ((52, 63), (51, 55.5)), 'miroir': ((72.2, 74.5), (83, 56)),
+    'connaissances': ((14.8, 70.8), (81, 92.5)), 'chevalet': ((37, 82), (39.5, 95)), 'cage': ((58.7, 93), (55.2, 78)),
+}
 
 # Icônes tracées à la main, sur une grille de 24.
 ICONS = {
@@ -149,7 +157,11 @@ def shell(p, title, description, body, kind):
         c = f' class="{cls}"' if cls else ''
         return f'<a{c} href="{p.link(key)}"{current}>{label}</a>'
 
-    styles = '\n'.join(f'<link rel="stylesheet" href="{p.url(path)}">' for path in STYLES)
+    home_only = kind == 'home'
+    sheets = STYLES[:-1] + (['vendor/socle/ecran.css'] if home_only else []) + STYLES[-1:]
+    styles = '\n'.join(f'<link rel="stylesheet" href="{p.url(path)}">' for path in sheets)
+    modules = ''.join(f'\n<script type="module" src="{p.url(f"vendor/socle/{name}.js")}"></script>'
+                      for name in ('barre', *(['ecran'] if home_only else [])))
     author, role = t['auteur'].replace('T.J. ', 'T.J.' + chr(160)).rsplit(', ', 1)
     footer_links = ''.join(f'<li>{menu(k, nav[n])}</li>' for k, n in
                            (('home', 'accueil'), ('understand', 'comprendre'), ('sources', 'sources')))
@@ -172,14 +184,14 @@ def shell(p, title, description, body, kind):
 <link rel="alternate" hreflang="en" href="{absolute('en')}">
 <link rel="alternate" hreflang="x-default" href="{absolute('fr')}">
 <script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-<script defer src="{p.url('assets/main.js')}"></script>
+<script defer src="{p.url('assets/main.js')}"></script>{modules}
 </head>
 <body class="luxe page-{kind}">
 <a class="skip lx-touche lx-touche--petite" href="#main">{nav['contenu']}</a>
-<header class="top">
+<header class="top barre-fixe">
 <div class="wrap">
 <a class="brand" href="{p.link('home')}"{home_current} aria-label="{t['site']}">{brand_mark(list(groups), groups)}<span>{t['site']}</span></a>
-<nav class="menu" aria-label="{p.l['site_nav']}">{menu('home', nav['accueil'], 'menu-home')}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}</nav>
+<nav class="menu" aria-label="{p.l['site_nav']}">{menu('home', p.rich(nav['accueil']))}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}</nav>
 <nav class="lang" aria-label="{nav['langue']}"><a class="lx-touche lx-touche--petite" href="{p.url(ROUTES[p.key][other])}" lang="{other}" hreflang="{other}" aria-label="{p.l['other']}">{other.upper()}</a></nav>
 <button class="theme lx-touche lx-touche--petite" type="button" aria-label="{nav['theme']}">{icon('moon', 'icon moon')}{icon('sun', 'icon sun')}</button>
 </div>
@@ -213,32 +225,38 @@ def rounded(corners, part=0.14):
 
 
 def needs_map(p):
-    """La grande image : chaque objet est un lien. Le nom vient au survol, il est toujours là au doigt.
-    2 images : large, et haute pour le téléphone. Chacune a ses zones, mesurées au moment du rendu."""
+    """Les 9 besoins, rangés par groupe : sur la grande image, chaque nom et chaque objet est un lien. Dans une fenêtre
+    basse, les mêmes liens forment une grille avec les petites images (styles.css).
+    2 grandes images : large, et haute pour le téléphone. Chacune a ses zones, mesurées au moment du rendu."""
     shapes = json.loads((ROOT / 'src/contenu/zones.json').read_text(encoding='utf-8'))
-    items = []
-    for key, need in p.d['besoins'].items():
-        drawings, places = '', ''
-        for shape, axes in (('wide', 'xy'), ('tall', 'uv')):
-            zone = shapes[shape]['zones'][need['image']]
-            outline = ' '.join(f'{u},{v}' for u, v in zone['contour'])
-            drawings += (f'<svg class="{shape}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
-                         f'<path d="{rounded(zone["socle"])}"/><polygon points="{outline}"/></svg>')
-            middle = sum(corner[0] for corner in zone['socle']) / 4
-            bottom = max(corner[1] for corner in zone['socle'])
-            places += f'--{axes[0]}:{middle:.1f}%;--{axes[1]}:{bottom:.1f}%;'
-        items.append(f'''
-<li class="g-{need['groupe']}"><a href="{p.link(key)}">{drawings}
-<span class="tag lx-carte" style="{places}"><strong>{need['nom']}</strong><span>{p.rich(need['sous_titre'])}</span></span></a></li>''')
+    groups = []
+    for g, (name, _) in p.t['groupes'].items():
+        items = []
+        for key, need in p.d['besoins'].items():
+            if need['groupe'] != g:
+                continue
+            drawings, places = '', ''
+            for (shape, axes), (x, y) in zip((('wide', 'xy'), ('tall', 'uv')), NOMS[need['image']]):
+                zone = shapes[shape]['zones'][need['image']]
+                outline = ' '.join(f'{u},{v}' for u, v in zone['contour'])
+                drawings += (f'<svg class="{shape}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+                             f'<path d="{rounded(zone["socle"])}"/><polygon points="{outline}"/></svg>')
+                places += f'--{axes[0]}:{x}%;--{axes[1]}:{y}%;'
+            small = p.url(f'assets/images/{need["image"]}-detoure-480.webp')
+            items.append(f'''<li><a href="{p.link(key)}">{drawings}
+<span class="ec-image"><img src="{small}" width="480" height="480" alt="" loading="lazy" decoding="async"></span>
+<span class="tag" style="{places}"><span class="nom lx-carte">{need['nom']}</span></span></a></li>''')
+        groups.append(f'<li class="g-{g}"><p class="map-groupe">{name}</p>\n<ul>\n' + '\n'.join(items) + '\n</ul></li>')
     sizes = {shape: f'width="{v["taille"][0]}" height="{v["taille"][1]}"' for shape, v in shapes.items()}
     return (f'<div class="map">\n<picture><source media="(max-width: 43.99em)" srcset="{p.url("assets/images/neuf-besoins-vertical.webp")}" {sizes["tall"]}>'
             f'<img src="{p.url("assets/images/neuf-besoins.webp")}" {sizes["wide"]} '
-            f'alt="{plain(p.t["accueil"]["alt_image"])}" fetchpriority="high"></picture>\n<ul>{"".join(items)}\n</ul>\n</div>')
+            f'alt="{plain(p.t["accueil"]["alt_image"])}" fetchpriority="high"></picture>\n<ul class="map-groupes">\n'
+            + '\n'.join(groups) + '\n</ul>\n</div>')
 
 
 def home(p):
     a, needs = p.t['accueil'], p.d['besoins']
-    lead = p.rich(a['chapo'])
+    intro = p.rich(a['chapo'])
     ideas = ''.join(f'<li class="lx-carte"><span class="lx-medaillon" aria-hidden="true">{n}</span>'
                     f'<h3>{p.rich(h)}</h3><p>{p.rich(x)}</p></li>' for n, (h, x) in enumerate(a['idees'], 1))
     quote = ('«\u00a0', '\u00a0»') if p.lang == 'fr' else ('“', '”')
@@ -252,16 +270,19 @@ def home(p):
         groups.append(f'<section class="group g-{g}" id="{g}" aria-labelledby="h-{g}">\n'
                       f'<header><h3 id="h-{g}">{name}</h3><p>{p.rich(about)}</p></header>\n<ul class="cards">{cards}\n</ul>\n</section>')
     body = f'''<div class="wrap">
-<section class="hero">
-<div>
-<h1>{a['titre']}</h1>
-<p class="lead">{lead}</p>
-<p class="hero-actions"><a class="lx-touche lx-touche--pleine" href="#besoins">{a['bouton']}</a><a class="lx-touche" href="{p.link('understand')}">{a['bouton2']}</a></p>
+<section class="ec-premier accueil" aria-labelledby="h-accueil">
+<div class="accueil-titre">
+<h1 id="h-accueil">{a['titre']}</h1>
+<p class="question">{p.rich(a['question'])}</p>
 </div>
+<div class="accueil-choix">
 {needs_map(p)}
+</div>
+<p class="accueil-suite"><a class="lx-touche lx-touche--pleine" href="{p.link('understand')}">{a['bouton2']}</a></p>
 </section>
 <section class="ideas" aria-labelledby="h-ideas">
 <h2 id="h-ideas">{a['idees_titre']}</h2>
+<p class="intro">{intro}</p>
 <ol>{ideas}</ol>
 </section>
 <section class="needs" id="besoins" aria-labelledby="h-needs">
