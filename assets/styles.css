@@ -378,7 +378,7 @@ article.wrap { container-name: fiche; container-type: inline-size; }
 .pairs { row-gap: var(--gap); }
 .part.lx-carte { align-self: stretch; padding: 1.5rem clamp(1rem, 3vw, 1.5rem); }
 .part.together { padding-top: 1rem; }
-.part summary { cursor: pointer; min-height: var(--hauteur-touche); padding-top: 0.5rem; color: var(--link); font-weight: 600; }
+:is(.part, .hint) summary { cursor: pointer; min-height: var(--hauteur-touche); padding-top: 0.5rem; color: var(--link); font-weight: 600; }
 .part details { margin-top: 0.5rem; }
 .part:not(.together) > ul li:first-child { font-weight: 500; }
 .part:not(.together) > ul li:first-child::first-line { font-weight: 600; }
@@ -524,8 +524,8 @@ li a[href^='http'] { display: inline-block; min-width: 2.75rem; padding-block: 0
 .exercise label { font-weight: 600; }
 .exercise p { color: var(--soft); }
 .exercise select { color: var(--ink); font: inherit; max-width: 100%; min-height: var(--hauteur-touche); }
-.hint { border-left: 3px solid var(--brass); padding-left: 1rem; }
-.hint strong { display: block; color: var(--link); }
+.step-context:not([hidden]) { display: block; color: var(--soft); font-size: var(--small); font-weight: 600; margin-bottom: 0.25rem; }
+.hint p { border-left: 3px solid var(--brass); padding-left: 1rem; }
 :is(#lx, .luxe) .exercise .lx-touche { min-width: 0; margin-inline: 0; }
 .open-need { flex-basis: 100%; }
 .check li:not([hidden]) { display: flex; align-items: center; gap: 1rem; padding-block: 0.875rem; border-top: 1px solid var(--line); }
@@ -599,6 +599,7 @@ li a[href^='http'] { display: inline-block; min-width: 2.75rem; padding-block: 0
   .kinds tbody tr, .kinds td[role='cell'] { border: 1px solid var(--line); box-shadow: none; }
   .kinds tbody tr { background: none; }
   .shortcuts, .actions-need, .help, .groups, .to-plan, .overview, .exercise, .hint, summary, dialog { display: none !important; }
+  .step-context { display: none !important; }
   .check li[hidden] { display: flex; gap: 1rem; align-items: center; }
   .note { min-width: 0; min-height: 0; vertical-align: super; }
   .def { display: inline; position: static; inset: auto; width: auto; max-width: none; padding: 0; border: 0; box-shadow: none; font-size: inherit; }

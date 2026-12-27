@@ -72,6 +72,7 @@ async function tester(browser) {
       assert.equal(page.url(), url);
       assert(Math.abs(await position() - y) <= 1, path + ' · retour');
       assert(await appel.evaluate(a => a === document.activeElement));
+      assert(await appel.evaluate(a => !!a.closest('[data-reprise]')), path + ' · repère');
     }
   }
   console.log(pages.length, 'pages,', appels, 'appels et', mots, 'définitions');
@@ -151,14 +152,54 @@ async function tester(browser) {
   await el('.plan').tap();
   assert(!await el('.fenetre-dit').isVisible());
   await page.keyboard.press('Escape');
-  await ouvrir('comprendre.html#point');
-  for (let i = 0; i < 9; i++) {
-    await el('#besoin').selectOption({index:i});
-    for (let j = 0; j < 3; j++) {
-      assert(await el('.guidance li').nth(j).isVisible());
-      assert((await el('.hint span').textContent()).length > 5);
-      await el('.forward').tap();
+  for (const [path, mot] of [['comprendre.html', 'sur'], ['en/understand.html', 'of']]) {
+    await ouvrir(path + '#point');
+    for (let i = 0; i < 9; i++) {
+      await el('#besoin').selectOption({index:i});
+      const option = el('#besoin option:checked');
+      const nom = await option.textContent();
+      for (let j = 0; j < 3; j++) {
+        await stable();
+        const question = el('.guidance li').nth(j);
+        assert(await question.isVisible());
+        const contexte = question.locator('.step-context');
+        assert(await contexte.isVisible());
+        assert.equal(await contexte.innerText(), nom + ' · Question ' + (j + 1) + ' ' + mot + ' 3');
+        if (j) {
+          assert(await question.evaluate(e => e === document.activeElement));
+          assert((await contexte.boundingBox()).y >= (await el('.top').boundingBox()).height);
+        }
+        assert(!await el('.hint p').isVisible());
+        await el('.hint summary').tap();
+        assert(await el('.hint p').isVisible());
+        assert.equal(await el('.hint p').innerText(), await option.getAttribute('data-q' + j));
+        await el('.forward').tap();
+      }
+      assert(await el('#besoin').evaluate(e => e === document.activeElement));
     }
+    await el('.forward').tap();
+    await el('.hint summary').tap();
+    await el('.before').tap();
+    assert(!await el('.hint p').isVisible());
+    assert(await el('.guidance li').first().isVisible());
+    await el('.forward').tap();
+    await el('#besoin').selectOption({index:2});
+    assert(await el('.guidance li').first().isVisible());
+    assert.equal(await el('.selected-need:visible').innerText(), await el('#besoin option:checked').textContent());
+    await el('.forward').press('Enter');
+    await page.keyboard.press('Tab');
+    assert(await el('.hint summary').evaluate(e => e === document.activeElement));
+    await page.keyboard.press('Enter');
+    assert(await el('.hint p').isVisible());
+    await page.emulateMedia({media:'print'});
+    assert.equal(await el('.guidance li:visible').count(), 3);
+    assert.equal(await el('.step-context:visible, .hint:visible').count(), 0);
+    await page.emulateMedia({media:'screen'});
+    const sansScript = await browser.newPage({javaScriptEnabled:false, viewport:{width:320, height:568}});
+    await sansScript.goto(new URL(path + '#point', base).href);
+    assert.equal(await sansScript.locator('.guidance li:visible').count(), 3);
+    assert.equal(await sansScript.locator('.exercise:visible, .hint:visible, .step-context:visible').count(), 0);
+    await sansScript.close();
   }
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
   await ouvrir('references.html');
@@ -177,6 +218,9 @@ async function tester(browser) {
   await el('#appel-1-2').tap();
   await el('#explication .fenetre-fermer').tap();
   assert.equal(await page.evaluate(() => document.activeElement.id), 'appel-1-2');
+  await el('[data-reprise] #appel-1-2').waitFor();
+  await page.keyboard.press('Tab');
+  assert.equal(await el('[data-reprise]').count(), 0);
   await ouvrir('besoins/participation.html');
   await el('.apporte summary').tap();
   await el('.term').first().tap();

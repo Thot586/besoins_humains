@@ -465,11 +465,15 @@ def understand(p):
     overview = ''.join(f'<li><a href="#type-{i}">{s["nom"]}</a></li>' for i, s in enumerate(c['sortes'], 1))
     options = []
     for k, b in needs.items():
-        # Les pistes de la fiche restent des exemples, sans appel de note dupliqué sur cette page.
-        examples = [b['nourrit'][0], b['trompe'][0], b['premier_pas']]
-        attrs = ' '.join(f'data-q{i}="{plain(v.split("<em>")[0])}"' for i, v in enumerate(examples))
+        # Les trois exemples racontent une seule situation fictive pour chaque besoin.
+        examples = point['exemples'][k]
+        if len(examples) != len(point['questions']) or not all(v.strip() for v in examples):
+            raise ValueError(f"{p.lang} / {k} : il faut un exemple par question")
+        attrs = ' '.join(f'data-q{i}="{plain(v)}"' for i, v in enumerate(examples))
         options.append(f'<option value="{p.link(k)}" {attrs}>{b["nom"]}</option>')
-    questions = ''.join(f'<li aria-label="{ui["etape"].format(n)}"><span class="lx-medaillon" aria-hidden="true">{n}</span><span>{p.rich(q)}</span></li>'
+    questions = ''.join(f'<li><span class="lx-medaillon" aria-hidden="true">{n}</span>'
+                        f'<span><span class="step-context" hidden><span class="selected-need"></span> · {ui["etape"].format(n)}</span>'
+                        f'{p.rich(q)}</span></li>'
                         for n, q in enumerate(point['questions'], 1))
     check = f'''<section data-ancre class="check lx-carte lx-carte--grande" id="point" aria-labelledby="h-point">
 <h2 id="h-point">{point['titre']}</h2>
@@ -479,9 +483,9 @@ def understand(p):
 <select id="besoin" class="lx-champ">{''.join(options)}</select>
 <p>{ui['rien']}</p>
 </div>
-<div class="guidance" aria-live="polite" aria-atomic="true">
+<div class="guidance">
 <ol>{questions}</ol>
-<p class="hint" hidden><strong>{ui['exemple']}</strong> <span></span></p>
+<details class="hint" hidden><summary>{ui['exemple']}</summary><p></p></details>
 </div>
 <div class="exercise" hidden>
 <button type="button" class="lx-touche lx-touche--petite before">{ui['avant']}</button>

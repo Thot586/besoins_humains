@@ -182,6 +182,53 @@
           "Qu'est-ce qui fait illusion ?",
           "Quel petit pas cette semaine ?"
         ],
+        "exemples": {
+          "subsistance": [
+            "Quand je travaille tard, j’emporte un repas.",
+            "Je prends un café pour oublier ma faim. Elle revient vite.",
+            "Ce soir, je mets une part du dîner de côté pour demain."
+          ],
+          "protection": [
+            "Quand je rentre tard, je sais comment revenir chez moi.",
+            "Je vérifie dix fois l’heure du dernier bus sans chercher de solution si je le manque.",
+            "Je repère un deuxième trajet possible."
+          ],
+          "loisir": [
+            "Le dimanche, je joue de la guitare pour le plaisir.",
+            "Je transforme chaque pause en séance d’entraînement. Je finis par redouter le dimanche.",
+            "Je rejoue un morceau que j’aime, à mon rythme."
+          ],
+          "affection": [
+            "Avec mon frère, je peux raconter ma journée et écouter la sienne.",
+            "Je réagis à toutes ses photos, mais nos conversations me manquent.",
+            "Je lui propose un moment pour nous appeler."
+          ],
+          "participation": [
+            "Au jardin partagé, je donne mon avis sur les prochaines plantations.",
+            "Je reçois tous les comptes rendus, mais je ne sais pas comment proposer une idée.",
+            "Je demande comment ajouter un sujet à la prochaine réunion."
+          ],
+          "identite": [
+            "J’aime réparer les objets. Prendre soin de ce qui dure compte pour moi.",
+            "J’achète le même modèle que mes amis alors que je tiens à l’ancien.",
+            "Avant de remplacer ma lampe, je regarde si je peux la faire réparer."
+          ],
+          "comprehension": [
+            "Après une lecture, j’explique l’idée à un ami avec mes mots.",
+            "J’accumule des articles sur le sujet. J’ai encore du mal à donner un exemple.",
+            "Je reprends un article et je cherche une situation où l’idée s’applique."
+          ],
+          "creation": [
+            "J’invente des recettes avec ce que j’ai sous la main.",
+            "J’enregistre des dizaines de recettes, mais je n’essaie jamais mes idées.",
+            "Je change un ingrédient dans un plat que je connais bien."
+          ],
+          "liberte": [
+            "Je choisis comment passer ma soirée.",
+            "Je refuse chaque invitation par habitude, même quand j’ai envie de sortir.",
+            "À la prochaine invitation, je prends le temps de réfléchir avant de répondre."
+          ]
+        },
         "bouton": "Imprimer la grille",
         "colonne": "Besoin"
       },
@@ -233,7 +280,7 @@
       "avant": "Précédente",
       "fin": "Changer de besoin",
       "rien": "Réfléchissez à chaque question. Aucune réponse à saisir.",
-      "exemple": "Un exemple",
+      "exemple": "Voir un exemple",
       "sommaire": "Les 6 rubriques",
       "haut": "Début",
       "rubrique": "Dans le guide",

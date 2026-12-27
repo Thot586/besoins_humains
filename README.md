@@ -35,6 +35,10 @@ Dans un texte, `[[id]]` pose un appel de note vers la source `id`. `<em>(par ex.
 `<abbr title="définition">mot</abbr>` ajoute une définition qui s'ouvre au clic, au doigt ou au clavier. Sa tête porte
 le mot et « Fermer ».
 
+Pour « Faire le point », le champ `textes.comprendre.point.exemples` associe à chaque besoin une même
+situation fictive déclinée en trois phrases, dans l’ordre des questions. Modifier les deux langues ensemble.
+Le générateur vérifie la présence d’un exemple par question.
+
 La barre du haut commence par l'accueil (maison), puis le retour sur les autres pages (`vendor/socle/naviguer.css` et
 `naviguer.js`). Une page anglaise a l'accueil anglais. Le thème reste dans la barre. Le plan mène aux passages de la
 page et aux autres rubriques. Les notes et définitions utilisent la fenêtre de lecture du socle 0.13.0.

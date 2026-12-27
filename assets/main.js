@@ -66,10 +66,17 @@ if (choice) {
     index = step;
     const need = choice.selectedOptions[0];
     questions.forEach((question, i) => { question.hidden = i !== index; });
-    hint.querySelector('span').textContent = need.dataset['q' + index];
+    const context = questions[index].querySelector('.step-context');
+    context.querySelector('.selected-need').textContent = need.textContent;
+    context.hidden = false;
+    const example = need.dataset['q' + index];
+    const text = hint.querySelector('p');
+    if (text.textContent !== example) {
+      hint.open = false;
+      text.textContent = example;
+    }
     previous.disabled = !index;
     next.textContent = step === questions.length - 1 ? next.dataset.fin : label;
-    const link = document.querySelector('.open-need');
     link.href = choice.value;
     link.textContent = need.textContent + ' · ' + link.dataset.label;
   }

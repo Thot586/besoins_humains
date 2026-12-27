@@ -182,6 +182,53 @@
           "What only seems to help?",
           "What small step this week?"
         ],
+        "exemples": {
+          "subsistance": [
+            "When I work late, I bring a meal with me.",
+            "I drink coffee to forget I’m hungry. The hunger soon comes back.",
+            "Tonight I’ll set aside some dinner for tomorrow."
+          ],
+          "protection": [
+            "When I stay out late, I know how to get home.",
+            "I check the last bus time ten times without making a plan in case I miss it.",
+            "I’ll find a second way home."
+          ],
+          "loisir": [
+            "On Sundays I play guitar for fun.",
+            "I turn every break into a practice session. I start to dread Sundays.",
+            "I’ll play a song I love at my own pace."
+          ],
+          "affection": [
+            "My brother and I tell each other about our day.",
+            "I react to all his photos, but I miss our conversations.",
+            "I’ll suggest a time for a call."
+          ],
+          "participation": [
+            "At the community garden, I have a say in what we plant next.",
+            "I get all the minutes but have no idea how to suggest something.",
+            "I’ll ask how to put an idea on the agenda for the next meeting."
+          ],
+          "identite": [
+            "I enjoy fixing things. Looking after what lasts matters to me.",
+            "I buy the same model as my friends even though I’m fond of my old one.",
+            "Before replacing my lamp, I’ll see if I can get it repaired."
+          ],
+          "comprehension": [
+            "After reading, I explain the idea to a friend in my own words.",
+            "I collect articles on the subject. I still struggle to give an example.",
+            "I’ll go back to one article and think of a situation where the idea applies."
+          ],
+          "creation": [
+            "I invent recipes with what I have on hand.",
+            "I save dozens of recipes but never try out my ideas.",
+            "I’ll change one ingredient in a dish I know well."
+          ],
+          "liberte": [
+            "I choose how to spend my evenings.",
+            "I turn down every invitation out of habit, even when I feel like going out.",
+            "Next time somebody invites me, I’ll take a moment to think before I answer."
+          ]
+        },
         "bouton": "Print the grid",
         "colonne": "Need"
       },
@@ -233,7 +280,7 @@
       "avant": "Previous",
       "fin": "Change need",
       "rien": "Reflect on each question. No answers to enter.",
-      "exemple": "An example",
+      "exemple": "Show an example",
       "sommaire": "All 6 sections",
       "haut": "Start",
       "rubrique": "In this guide",

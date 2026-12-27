@@ -80,12 +80,12 @@ function ouvreLecture(evenement, appel) {
   cadre.scrollTop = 0;
   cadre.addEventListener('close', () => {
     veille.disconnect();
-    // Si un lien du plan a déplacé le focus, ne surtout pas le reprendre.
-    if (!appel.dataset.extrait || cadre.open || !appel.isConnected) return;
-    appel.focus({ preventScroll: true });
+    // Le dialogue a déjà rendu le focus. Entre la fermeture et cet événement,
+    // la personne a pu rejoindre un autre lien ou rouvrir le dialogue.
+    if (!appel.dataset.extrait || cadre.open || document.activeElement !== appel) return;
     const passage = appel.closest('p, li, th, td') || appel;
     passage.setAttribute('data-reprise', '');
-    setTimeout(() => passage.removeAttribute('data-reprise'), 1800);
+    appel.addEventListener('blur', () => passage.removeAttribute('data-reprise'), { once: true });
   }, { once: true });
 }
 

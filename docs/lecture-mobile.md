@@ -34,7 +34,7 @@ est trop bas. Vérifier la distance ressentie sur les appareils réels.
 | 13 | Les besoins liés, les fiches voisines et la liste des neuf besoins précèdent la bibliographie. |
 | 14 | Le lien du groupe indique son nom et le nombre de fiches. La maison et Retour gardent leurs fonctions respectives. |
 | 15 | Les cinq réponses se comparent d'abord par leur effet. Leurs exemples restent dans le tableau. Sur téléphone, des lignes simples décrivent les effets. |
-| 16 | « Faire le point » propose les trois questions avec des exemples du besoin choisi. Aucune saisie personnelle. La grille papier reste disponible. |
+| 16 | « Faire le point » rappelle le besoin et l’étape à chaque question. Un exemple facultatif suit la même situation sur trois questions. Aucune saisie personnelle. La grille papier reste disponible. |
 | 17 | « À propos du guide et aide » rejoint le bloc visible en bas de page. Le plan y mène aussi. |
 | 18 | Les noms longs prennent toute la largeur de la carte de situation. |
 | 19 | Les 94 appels sur les deux versions linguistiques ont des cibles d'au moins 44 × 44 px. |
@@ -65,6 +65,9 @@ Le programme vérifie les destinations internes. Il ne valide ni le contenu scie
 
 ## Essai à la main
 
+- Sur « Faire le point », choisir Compréhension. Avancer puis, après une pause, retrouver le besoin et l’étape
+  sans remonter. Ouvrir un exemple, revenir à la première question puis changer de besoin. Seul l’exemple de
+  la question en cours doit être proposé. Sur papier ou sans script, retrouver les trois questions.
 - Partir de « Je me sens coupable dès que je m'arrête ». Trouver le premier pas de Loisir, puis revenir à la phrase.
 - Consulter la deuxième citation de Sonnentag et Fritz. Fermer, relire la phrase et ouvrir le plan.
 - Dans Participation, déplier les autres effets, ouvrir « La réciprocité », faire glisser le doigt et fermer.
@@ -74,3 +77,16 @@ Le programme vérifie les destinations internes. Il ne valide ni le contenu scie
 
 Ces contrôles sur téléphone physique et l'observation de lecteurs complètent l'émulation. Noter le temps,
 les appuis accidentels et toute perte de position.
+
+## Ce qui reste à établir
+
+| Choix du guide | Observation avec une personne | Motif de révision |
+| --- | --- | --- |
+| Neuf entrées par objet et par nom | Demander une destination précise, puis proposer une situation ouverte à une autre personne. | Plusieurs appuis sur le même voisin ou impossibilité d’expliquer une différence. Accepter plusieurs choix motivés pour la situation. |
+| Repère de retour | Après la seconde citation, faire reprendre la lecture à voix haute. Le passage est teinté et le lien entouré tant qu’il garde le focus. | La personne repart de la première citation ou le contour gêne les lignes voisines. |
+| Calage des titres | Alterner lecture libre et calage souple sur deux fiches comparables. Inverser les ordres entre séances. Faire retrouver la ligne précédant le titre. | Des corrections répétées ou une ligne inaccessible justifient de revoir les points de calage. |
+| Exemple à la demande | Proposer une situation fictive. Vérifier si la personne trouve l’aide au besoin et peut ensuite imaginer une autre réponse. | L’aide passe inaperçue ou la personne croit devoir reproduire l’exemple. |
+
+Les neuf situations de « Faire le point » sont inventées pour illustrer la démarche. Elles ne servent ni à
+attribuer un score ni à interpréter une réponse. Conserver séparément les réussites sans aide, les abandons,
+les erreurs et le confort rapporté. Un test du navigateur ne mesure pas la compréhension.

@@ -153,6 +153,10 @@
     font-weight: bold;
   }
   [data-reprise] { background-color: color-mix(in srgb, var(--surligneur) 24%, transparent); }
+  /* Deux appels peuvent partager le même paragraphe. Le contour distingue celui qu'on vient de lire. */
+  [data-reprise] [data-extrait]:focus, [data-reprise][data-extrait]:focus {
+    outline: var(--pas-0) solid currentColor;
+  }
 }
 @media print {
   dialog.fenetre-lecture, [data-lecture]:not([data-extrait]) { display: none !important; }
