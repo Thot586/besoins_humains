@@ -264,7 +264,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ideas li .lx-medaillon { grid-row: span 2; }
 .ideas h3 { align-self: center; font-size: 1.25rem; line-height: 1.35; }
 .ideas li p { color: var(--soft); }
-@media (min-width: 52em) { .ideas ol { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 52em) { .ideas ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .ideas { padding-top: var(--section); }
 .ideas .intro { margin-block: -0.5rem 1.25rem; }
@@ -296,7 +296,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .card .quote { padding-top: 0.625rem; font-size: 1.1875rem; }
 }
 @media (min-width: 44em) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card .quote { min-height: calc(4.2em + 1rem); }   /* les 3 filets d'une rangée s'alignent */
 }
 .group-note { margin-top: 1.5rem; color: var(--soft); }
@@ -378,7 +378,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .together strong { font: 600 1.375rem var(--police-titre); color: var(--c); }
 .together a span span:not(.lx-niche) { color: var(--soft); }
 @media (hover: hover) { .together a:hover strong { text-decoration: underline; } }
-@media (min-width: 40em) { .together ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 40em) { .together ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Sources de la page */
 .footnotes { padding-top: var(--section); }
@@ -399,7 +399,7 @@ li a[href^='http'] { display: inline-block; min-width: 2.75rem; padding-block: 0
 }
 
 /* Précédent et suivant */
-.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: var(--section); padding-top: 1.5rem; border-top: 1px solid var(--brass); }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: var(--section); padding-top: 1.5rem; border-top: 1px solid var(--brass); }
 .pager a { display: flex; align-items: center; gap: 0.625rem; min-height: 4rem; min-width: 0; padding: 0.75rem; text-decoration: none; color: var(--ink); }
 .pager span span { display: block; font-size: var(--small); color: var(--soft); line-height: 1.4; }
 .pager strong { font: 600 1.25rem/1.3 var(--police-titre); overflow-wrap: anywhere; }
