@@ -389,18 +389,74 @@ article.wrap { container-name: fiche; container-type: inline-size; }
 .aside { margin-top: 0.75rem; padding: 1rem 1.25rem; }
 
 /* Le premier pas : la grande carte de la page, en émail. */
+.practice { display: contents; }
 .step {
   --lx-fond-carte: var(--lx-fond-email);
   margin-block: calc(var(--section) - var(--gap)); padding: 1.75rem var(--pad) 2rem; color: var(--feuille);
 }
-.step h2 { font-size: 1.375rem; color: var(--feuille); }
+.step h2 { font-size: 1.25rem; color: var(--feuille); }
 .step h2 .icon { width: 1.5rem; height: 1.5rem; }
 .step p { margin-top: 1rem; font: 500 clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem)/1.4 var(--police-titre); }
+.step .why { margin-top: 0.75rem; font: inherit; line-height: 1.5; max-width: 62ch; }
 .step .term { text-decoration-color: var(--feuille); }
 .step .note { color: var(--feuille); }
 
 .step .ex { color: var(--feuille); }
 :is(#lx, .luxe) .step :focus-visible { outline-color: var(--feuille); }
+
+/* La carte et ses pistes partagent une seule tranche de laiton sur téléphone. */
+@media screen and (max-width: 61.99em) {
+  .practice {
+    display: block;
+    margin-block: calc(var(--section) - var(--gap));
+    border-radius: var(--lx-rayon-grande);
+    box-shadow: var(--lx-ombre-carte-grande);
+  }
+  :is(#lx, .luxe) .practice .step {
+    margin: 0;
+    box-shadow: none;
+    border-radius: var(--lx-rayon-grande) var(--lx-rayon-grande) 0 0;
+    padding-block: 0;
+  }
+  #h-premier_pas {
+    margin-inline: calc(-1 * var(--pad));
+    padding: 0.75rem var(--pad);
+    border-radius: var(--lx-rayon-grande) var(--lx-rayon-grande) 0 0;
+    background: var(--lx-petrole-fonce);
+  }
+  .step h2 + p { margin-top: 0.75rem; }
+  .step .why { padding-block-end: 1.25rem; }
+  :is(#lx, .luxe) .practice .nourrit {
+    border-radius: 0 0 var(--lx-rayon-grande) var(--lx-rayon-grande);
+    box-shadow: none;
+    padding: 0 var(--pad) 1rem;
+  }
+  .practice .nourrit > ul { margin-top: 0; }
+  #h-nourrit {
+    padding-block: 0.875rem;
+    background: var(--lx-fond-carte);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    border-top: var(--pas-0) solid var(--brass);
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+  }
+}
+
+/* Chaque titre reste dans sa propre section. Le suivant le pousse sous la barre. */
+@media screen and (max-width: 61.99em) and (min-height: 40em) and (prefers-reduced-motion: no-preference) {
+  @container fiche (min-width: 20rem) {
+    :root[data-barre="fixe"] .practice section:not(:has(:focus-visible)) > h2 {
+      position: sticky;
+      inset-block-start: var(--barre-haut);
+      z-index: 1;
+      box-shadow: 0 var(--trait-filet) var(--line);
+    }
+    :root[data-barre="fixe"] .nourrit :is(summary, .term, .note, li) {
+      scroll-margin-block-start: 5.25rem;
+    }
+  }
+}
 
 .together ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .together li { display: flex; }

@@ -39,6 +39,10 @@ Pour « Faire le point », le champ `textes.comprendre.point.exemples` associe �
 situation fictive déclinée en trois phrases, dans l’ordre des questions. Modifier les deux langues ensemble.
 Le générateur vérifie la présence d’un exemple par question.
 
+Sur chaque fiche, écrire dans `premier_pas` un seul geste que la personne peut essayer, dans `pourquoi`
+ce qu’elle peut en attendre et dans `pistes_titre` le titre des alternatives. Le même titre se lit dans le
+menu. Le nom du besoin vient de `nom`. Conserver les identifiants `premier_pas` et `nourrit` pour les liens partagés.
+
 La barre du haut commence par l'accueil (maison), puis le retour sur les autres pages (`vendor/socle/naviguer.css` et
 `naviguer.js`). Une page anglaise a l'accueil anglais. « Menu » mène aux passages de la page et aux autres rubriques. Au
 téléphone, il porte aussi la langue et le thème. Les notes et définitions utilisent la fenêtre de lecture du socle 0.13.0.

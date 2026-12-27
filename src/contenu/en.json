@@ -16,22 +16,22 @@
     },
     "accueil": {
       "titre": "The 9 human needs",
-      "chapo": "Eating, loving, understanding, choosing. The economist Manfred Max-Neef described 9 needs, shared by everyone.[[maxneef1991]] This guide helps you see what nourishes you and what you lack.",
+      "chapo": "Which need would you like to focus on today? Explore the nine needs described by economist Manfred Max-Neef and choose something to try.[[maxneef1991]]",
       "question": "Choose an object or its name.",
       "alt_image": "9 objects on 9 linked bases: a meal, an umbrella, a deckchair, a letter, a round table, a mirror, a book, an easel, an open cage.",
       "idees_titre": "3 ideas to start",
       "idees": [
         [
-          "Everyone has the same needs.",
-          "What changes is how we meet them: from one person, time or culture to another.[[maxneef1992]]"
+          "What varies from person to person?",
+          "In Max-Neef’s model, we share the same needs. How we meet them varies across people, cultures and time.[[maxneef1992]]"
         ],
         [
-          "None comes before the others.",
-          "With one exception: staying alive.[[maxneef1992]]"
+          "Where do I start?",
+          "Survival comes first in this model. Beyond that, there is no fixed order.[[maxneef1992]]"
         ],
         [
-          "One answer can feed several needs.",
-          "An educational game, for example: you relax, you understand, you invent.[[maxneef1992]]"
+          "One activity, several needs",
+          "Making up a game with a child can help you relax, create and feel closer to them.[[maxneef1992]]"
         ]
       ],
       "liste_titre": "Which words sound like you?",
@@ -53,35 +53,34 @@
       ]
     },
     "besoin": {
-      "apporte": "What it brings",
-      "signes": "Signs that it is missing",
-      "signes_note": "One sign alone proves nothing. If it lasts or worries you, talk to a doctor.",
-      "nourrit": "What feeds it",
+      "apporte": "Why this need matters",
+      "signes": "Possible signs",
+      "signes_note": "These signs can have several causes. If they persist or worry you, talk to a doctor.",
       "trompe": "What only seems to help",
-      "trompe_note": "These answers give the feeling of meeting the need, without meeting it. Max-Neef calls them pseudo-satisfiers. The examples are this guide's own choice.",
+      "trompe_note": "Sometimes the relief passes and the need remains. Max-Neef calls these responses “pseudo-satisfiers”. What helps can vary from person to person.",
       "premier_pas": "A first step",
-      "liens": "It often goes with",
+      "liens": "Related needs",
       "sources": "Sources for this page",
       "dans_page": "On this page"
     },
     "comprendre": {
       "titre": "One need, many answers",
       "description": "Understand the difference between a need and an answer, recognise the answers that nourish, and take stock.",
-      "chapo": "The need does not change. Our answers do. Some nourish. Others only seem to.",
+      "chapo": "Sharing a meal, writing a letter and talking on the phone can all help you feel close to someone.",
       "parties": [
         {
           "id": "difference",
           "titre": "The need and the answer",
           "texte": [
-            "Food and shelter are not needs. They are answers to a need: subsistence.[[maxneef1992]]",
-            "Max-Neef calls these answers <strong>satisfiers</strong>: a gesture, a relationship, an institution, an object. The same need can have very different answers. It can also go unanswered."
+            "In Max-Neef’s model, subsistence is a need. Food and housing are two ways to meet it.[[maxneef1992]]",
+            "He calls these ways of meeting a need <strong>satisfiers</strong>. A shared meal can also meet a need for affection, depending on who’s at the table and how they feel together."
           ]
         },
         {
           "id": "force",
-          "titre": "A lack, and also a strength",
+          "titre": "What makes us want to act",
           "texte": [
-            "We feel a need when it is missing. It also sets us in motion.[[maxneef1992]] The need to understand drives us to learn. The need for affection draws us to others."
+            "Max-Neef suggests that our needs can prompt us to act.[[maxneef1992]] When something puzzles us, the desire to understand can lead us to pick up a book or ask a question."
           ]
         },
         {
@@ -172,7 +171,7 @@
           ]
         }
       ],
-      "retenir": "To remember: look for answers that feed several needs at once.",
+      "retenir": "Think of something you enjoy doing. Which needs does it meet for you?",
       "point": {
         "titre": "Take stock",
         "texte": "Take one need at a time. There is no score and no right result.",
@@ -233,14 +232,19 @@
       },
       "limites": {
         "titre": "Limits",
-        "texte": "This list helps you think. It is not a test or a validated measuring tool. Max-Neef designed it for groups and local communities. This guide also applies it to each person's life."
+        "texte": "Max-Neef developed this framework for groups and communities. This guide adapts it for personal reflection. It has not been validated as an individual test."
       }
     },
     "sources": {
       "titre": "Sources and method",
-      "types": { "ma": "Review", "rct": "Trial", "obs": "Observation", "th": "Theory" }
+      "types": {
+        "ma": "Review",
+        "rct": "Trial",
+        "obs": "Observation",
+        "th": "Theory"
+      }
     },
-    "securite": "This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe).",
+    "securite": "This guide cannot tell you whether you have a medical condition. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe).",
     "lecture": {
       "phrases": "Feelings",
       "principal": "Main navigation",
@@ -295,416 +299,434 @@
     "subsistance": {
       "page": "en/needs/subsistence.html",
       "nom": "Subsistence",
-      "sous_titre": "Inhabiting the body with care",
-      "texte": "The body carries everything we live. Sleeping well, eating well, moving regularly: this is the base on which everything else rests. Not a performance, but a daily care. When we neglect it, everything else becomes harder.",
-      "description": "Subsistence: inhabiting the body with care, so that attention remains free for what matters.",
+      "sous_titre": "Food, rest and shelter",
+      "texte": "After a late shift, you can be too hungry to wait and too tired to cook. Having enough to eat, a place to sleep and time to rest also depends on your schedule and what you can afford.",
+      "description": "Ideas for meals, rest and movement that fit your daily routine.",
       "apporte": [
-        "A body that is well supports <strong>clearer attention, better memory, better-regulated emotions</strong>. When it falters, everything else becomes fuzzier.[[mcewen2007]]",
-        "Regular sleep, sufficient meals and daily movement free up energy for what matters most.",
-        "Health is not a goal in itself. It helps you live what matters. It also depends on housing, work and income.[[marmot2020]]",
-        "Quiet consistency is worth more than heroic bursts we cannot keep up."
+        "Under prolonged stress, it can be harder to concentrate or remember what you’ve just read.[[mcewen2007]]",
+        "Eating enough and getting the sleep you need can leave you with more energy during the day.",
+        "Housing, working conditions and income also affect health.[[marmot2020]]",
+        "Cooking together can help spread the cost and the work."
       ],
       "signes": [
-        "<strong>Lasting fatigue</strong> that rest does not erase <em>(e.g. sleeping twelve hours on a Saturday and waking up just as drained)</em>.",
-        "Attention that scatters; even small decisions feel heavy.",
-        "Irritability without clear reason, unstable mood, unexplained body aches.",
-        "Loss of appetite for life, even for things you usually enjoy. If this lasts 2 weeks, see a doctor. It may be depression.[[simon2024]]"
+        "You <strong>still feel tired</strong> when you wake up, even after a long night’s sleep.",
+        "You struggle to concentrate and even small decisions feel like hard work.",
+        "You feel more irritable than usual or have aches you can’t explain.",
+        "You’ve lost interest in things you usually enjoy. Talk to a doctor, especially if this has lasted for 2 weeks. It can be a sign of depression.[[simon2024]]"
       ],
       "nourrit": [
-        "<strong>Keep regular sleep hours</strong>: go to bed and get up at roughly the same times, cool bedroom, low light in the evening. Regularity matters. So does duration: 7 to 9 hours a night for an adult, 7 to 8 hours after age 65.[[hirshkowitz2015]]",
-        "Draw inspiration from a Mediterranean-style diet (vegetables, fruit, whole grains, olive oil, fish), as a flexible frame, not a rigid rule.",
-        "<strong>Move every day</strong>. Regular activity (even moderate, even in short bouts: walking, stairs, cycling) is linked to a longer life. Regularity counts more than performance.[[ekelund2019]]",
-        "Lasting, unexplained fatigue deserves a medical opinion. The body often speaks before words do."
+        "<strong>Allow enough time for sleep.</strong> The National Sleep Foundation suggests 7 to 9 hours a night for adults aged 18 to 64 and 7 to 8 hours from age 65.[[hirshkowitz2015]]",
+        "Choose meals you enjoy and can afford. Rice with lentils and seasonal vegetables is one option.",
+        "<strong>Move at your own pace.</strong> Walking to a shop or taking the stairs counts too. In follow-up studies, more active people tend to live longer.[[ekelund2019]]",
+        "If you’re tired for a long time without an obvious reason, speak to your doctor."
       ],
       "trompe": [
-        "<strong>Piling up supplements</strong> instead of caring for the basics (sleep, meals, movement).",
-        "<strong>Repeated diets</strong> that lose and regain weight: often ineffective long-term, emotionally draining.",
-        "Discipline so strict that it forgets the simple pleasure of inhabiting a body.",
-        "Constantly tracking one's own data (steps, sleep, heart rate) like a dashboard <em>(e.g. checking step or sleep stats ten times a day, until measurement replaces the felt sense)</em>. The body becomes an object to optimise, and life retreats."
+        "Relying on supplements to make up for regularly missing meals.",
+        "Trying one demanding diet after another and feeling discouraged when the weight returns.",
+        "Following food rules so strict that you start turning down meals with friends.",
+        "Letting a low sleep score on your watch convince you that you slept badly, even when you wake up refreshed."
       ],
       "liens": [
         {
           "vers": "protection",
-          "raison": "Shared bodily foundations"
+          "raison": "A safe place to sleep"
         },
         {
           "vers": "loisir",
-          "raison": "Balance of effort &amp; recovery"
+          "raison": "Time to rest"
         }
       ],
       "groupe": "corps",
       "image": "repas",
       "alt_image": "A bowl of soup with its spoon. Bread with one slice cut. A jug of water.",
-      "signe_court": "The tiredness stays, even after rest.",
-      "premier_pas": "Tonight, go to bed at the same time as last night. Tomorrow, walk a little, even for 10 minutes."
+      "signe_court": "I wake up tired even after a long night.",
+      "premier_pas": "If you’ll be home late tomorrow, save a portion of tonight’s dinner in the fridge.",
+      "pourquoi": "You’ll have a meal ready when you get in, even if you’re too tired to cook.",
+      "pistes_titre": "Other ways to care for your body"
     },
     "protection": {
       "page": "en/needs/protection.html",
       "nom": "Protection",
-      "sous_titre": "Inner safety, a base for exploration",
-      "texte": "Feeling safe means living in a predictable world, free of lasting threat. This safety is not a wall that confines: it is a base that lets us explore, love, take chosen risks. It is built in early bonds and maintained throughout life.",
-      "description": "Protection: inner safety as a base for exploration and connection.",
+      "sous_titre": "Feeling safe",
+      "texte": "On your first day at a new job, you may wonder where to go or whom to ask for help. Knowing someone will be there to meet you can make it easier to walk in.",
+      "description": "How to make your day more predictable and find support when you need it.",
       "apporte": [
-        "Feeling safe inside <strong>opens</strong> us up: we become curious, we trust, we truly rest.[[elliot2003]]",
-        "The way adults experience love is linked to their attachment style.[[hazan1987]]",
-        "A predictable daily frame frees attention for what really matters.",
-        "Going through a hardship and recovering does not mean we were not hurt: it means we have the capacity to get moving again.[[southwick2014]]"
+        "Feeling <strong>safe with someone</strong> can make it easier to try something unfamiliar.[[elliot2003]]",
+        "In a relationship, some people turn to their partner for comfort. Others prefer a little space.[[hazan1987]]",
+        "Knowing who will pick the children up from school leaves you free to concentrate on what you’re doing.",
+        "After a difficult experience, you can gradually return to familiar routines and still have hard days.[[southwick2014]]"
       ],
       "signes": [
-        "<strong>Feeling on alert all the time</strong>, even when the situation is objectively safe <em>(e.g. flinching at the smallest noise at home, staying \"on watch\" even on a Sunday with nothing planned)</em>.",
-        "A need to control everything around us (those close, the environment) to feel at ease.",
-        "Difficulty delegating, trusting, accepting the help offered.",
-        "Fragile sleep, frequent awakenings, nightmares, a sense of being always \"on alert\"."
+        "You stay <strong>on guard</strong> even at home <em>(for example, you jump at the sound of a door closing)</em>.",
+        "Even a small change of plan leaves you worried for a long time.",
+        "You find it hard to let someone take over a task, even when you could use the help.",
+        "You often wake up during the night, sometimes after a nightmare."
       ],
       "nourrit": [
-        "Build <strong>regular routines</strong> (hours, places, small rituals) that create an inner sense of safety <em>(e.g. the same wake-up, the same breakfast, the same morning commute)</em>.",
-        "Learn to tell real present threats from fears that come from the past (long work, often done with a professional).",
-        "Prove to oneself, step by step, that one is capable, by taking on small challenges suited to one's current level.[[bandura1997]]",
-        "Accept <strong>asking, receiving, leaning</strong> on others when needed: that is a sign of maturity, not weakness <em>(e.g. letting a friend help carry a box on moving day, or admitting you need professional support without treating it as a defeat)</em>."
+        "<strong>Make mornings more predictable.</strong> If you often hunt for your keys on the way out, pick one place to put them every evening.",
+        "<strong>Know whom to call.</strong> If you’re worried about an appointment, ask someone you trust to come along.",
+        "Try a task that feels manageable. Getting it done can give you confidence to try the next one.[[bandura1997]]",
+        "When something brings back a difficult memory, take a moment to notice what’s different today. It may help to talk it over with someone."
       ],
       "trompe": [
-        "<strong>Piling up more and more things</strong> to calm a fear. Savings or insurance do protect you. Endless hoarding does not calm the fear.",
-        "<strong>Isolating preemptively</strong> to avoid any vulnerability.",
-        "Trying to control everyone around us: it creates an illusion of safety, but damages the bond.",
-        "Plunging into work to stop feeling the anxiety."
+        "Buying extra supplies to ease a worry that returns the very next day.",
+        "Turning down every invitation in case something goes wrong.",
+        "Insisting on knowing where loved ones are at all times. This can strain relationships while doing little to ease the worry.",
+        "Working late to put off the moment when worries return."
       ],
       "liens": [
         {
           "vers": "subsistance",
-          "raison": "Shared bodily foundations"
+          "raison": "A home where you feel safe"
         },
         {
           "vers": "affection",
-          "raison": "Safety through attachment"
+          "raison": "Someone you can rely on"
         }
       ],
       "groupe": "corps",
       "image": "parapluie",
       "alt_image": "A large open umbrella. Its curved handle is light red. Underneath, a pair of rain boots.",
       "signe_court": "I stay on my guard, even when all is calm.",
-      "premier_pas": "Pick one moment of the day. Do it every day at the same time, in the same place."
+      "premier_pas": "If you’re coming home late tonight, look up another way home in case you miss the last bus.",
+      "pourquoi": "You’ll know how to get home even if you stay out longer than planned.",
+      "pistes_titre": "Other ways to feel safe"
     },
     "loisir": {
       "page": "en/needs/leisure.html",
       "nom": "Leisure",
-      "sous_titre": "Doing nothing useful, with care",
-      "texte": "Playing, daydreaming, letting the mind wander. True leisure is not a way to work better afterwards, nor work carried on in disguise: it is time without purpose in which life is tasted directly.",
-      "description": "Leisure: doing nothing useful, with care. Time without purpose, so that life may be felt directly.",
+      "sous_titre": "Time to yourself",
+      "texte": "You finally sit down and immediately remember the laundry. When do you get to read, play or daydream without feeling as though you’re falling behind?",
+      "description": "Finding time to unwind and noticing what helps you rest.",
       "apporte": [
-        "<strong>Switching off</strong> from work in free time is linked to better well-being.[[sonnentag2007]]",
-        "The quality of rest matters, not only its length. A calm Sunday can be more restful than a tense week.",
-        "<abbr title=\"Activity with no external goal or imposed rule, played for its own sake (it may feed creativity).\">Free play</abbr> and sometimes boredom can feed creativity.",
-        "Knowing how to slow down is a skill, not laziness: it is learned, and it can also be forgotten."
+        "People who can switch off from work in their free time tend to report feeling better.[[sonnentag2007]]",
+        "A Sunday spent at your own pace can feel more restful than a packed week away.",
+        "<abbr title=\"Players decide what to do and can change the rules as they go.\">Free play</abbr> gives you room to try out ideas, invent characters or change the rules.",
+        "A hobby can also give you a reason to meet up with friends."
       ],
       "signes": [
-        "<strong>Guilt</strong> the moment you stop: rest itself becomes a performance <em>(e.g. running through the to-do list in bed on Sunday morning, or \"just checking\" work email on holiday)</em>.",
-        "Staying exhausted even after holidays.",
-        "Constantly scrolling as if it were rest: often, it does not restore you.",
-        "Trying to make every leisure useful or productive: goals and metrics invading free time."
+        "You <strong>feel guilty as soon as you stop</strong> <em>(for example, you spend a whole film thinking about the housework)</em>.",
+        "You feel just as tired after a holiday as you did before it.",
+        "You spend breaks scrolling through videos and rarely feel rested afterwards.",
+        "Even the activities you used to enjoy have turned into a list of targets."
       ],
       "nourrit": [
-        "<strong>Detach mentally</strong> from work outside hours, beyond simply being physically absent <em>(e.g. not opening your laptop on a day off, even \"just five minutes\")</em>.[[sonnentag2007]]",
-        "Treat free time as a non-negotiable priority, not a variable adjusted by what is left over.",
-        "Identify what truly rests you. Contact with nature improves mood, according to several studies.[[mcmahan2015]]",
-        "Turn off notifications and drop constant availability: attention is a limited resource."
+        "<strong>Switch off from work</strong> when you can <em>(for example, leave your work inbox closed on a day off)</em>.[[sonnentag2007]]",
+        "Set aside some time for something you enjoy. Which chores could wait?",
+        "Try a walk in a park if you can. Several studies report that people feel better after spending time in nature.[[mcmahan2015]]",
+        "Let people know when you’ll be available again, then mute notifications for the break."
       ],
       "trompe": [
-        "<strong>Over-planned holidays</strong> that leave no real room to unwind <em>(e.g. ticking off three countries in two weeks with a to-do list of monuments to see)</em>.",
-        "Using only alcohol and screens to switch off.",
-        "Highly competitive games that exhaust rather than relax.",
-        "Filling every minute with content to never meet oneself alone."
+        "Planning so many visits on holiday that there’s no time to rest.",
+        "Feeling that drinking is the only way to switch off.",
+        "Finishing every game more tense than when you started.",
+        "Filling every break with videos when what you really want is a bit of quiet."
       ],
       "liens": [
         {
           "vers": "subsistance",
-          "raison": "Bodily recovery"
+          "raison": "Time to rest"
         },
         {
           "vers": "creation",
-          "raison": "Incubation &amp; free play"
+          "raison": "Making up a game"
         }
       ],
       "groupe": "corps",
       "image": "transat",
       "alt_image": "A wooden deckchair with striped cloth. Beside it, a small table with a glass, and a hat on the ground.",
       "signe_court": "I feel guilty as soon as I stop.",
-      "premier_pas": "Set aside one hour this week, with no goal and no screen."
+      "premier_pas": "On your next break, put on a song you love and slip your phone into your pocket.",
+      "pourquoi": "When the song ends, notice whether you managed to switch off for a while.",
+      "pistes_titre": "Other ways to unwind"
     },
     "affection": {
       "page": "en/needs/affection.html",
       "nom": "Affection",
-      "sous_titre": "Loving and letting oneself be loved",
-      "texte": "Loving and feeling loved is no luxury. The quality of your bonds matters for your health and your taste for life. A few deep relationships matter a lot. Varied ties matter too.",
-      "description": "Affection: loving and letting oneself be loved, in a few deep relationships.",
+      "sous_titre": "Feeling close to someone",
+      "texte": "When you have good news, who do you want to call? Sometimes what you miss most is having someone who wants to hear about the little things that happened today.",
+      "description": "Ideas for reconnecting with someone you miss or keeping a friendship going.",
       "apporte": [
-        "A deep bond <strong>gives meaning</strong>: it connects us to someone who knows who we are, to whom we speak, and to whom we are missed when absent.[[baumeister1995]]",
-        "The quality of our relationships changes how stress moves through us.[[uchino2006]]",
-        "Receiving love is practised, just as much as giving it. Sometimes it is even the harder of the two <em>(e.g. letting a compliment land without brushing it off, or letting someone help us without rushing to pay them back)</em>.",
-        "Strong social ties are linked to a longer life. The gap is close to that between smoking and quitting. This comes from studies of over 300,000 people.[[holtlunstad2010]]"
+        "A friend who remembers an important appointment and asks how it went lets you know you matter to them.[[baumeister1995]]",
+        "Support from someone close can help you through a stressful time.[[uchino2006]]",
+        "It can be easier to offer help than to accept it <em>(for instance, letting a friend bring you a meal when you’re ill)</em>.",
+        "In studies of over 300,000 people, those with stronger social ties tended to live longer. Other factors may also help explain the difference.[[holtlunstad2010]]"
       ],
       "signes": [
-        "<strong>Feeling lonely</strong> even though one sees many people <em>(e.g. coming home from a lively evening with the sense of an inner absence, as if no one really saw us)</em>.[[cacioppo2010]]",
-        "Difficulty welcoming the affection received, as if it were not meant for us.",
-        "Endlessly seeking validation, without really investing in return.",
-        "Always feeling worn out by relationships, or avoiding them in advance out of fear."
+        "You feel <strong>lonely</strong> even in company <em>(for example, you come home from a party feeling you couldn’t tell anyone what was on your mind)</em>.[[cacioppo2010]]",
+        "When someone shows you affection, it’s hard to believe they mean it.",
+        "You often need reassurance about how someone close feels about you.",
+        "You’d like to see friends but worry that you’ll bother them if you get in touch."
       ],
       "nourrit": [
-        "Understand one's own <abbr title=\"From Bowlby and Ainsworth's work: the way we relate is shaped partly early in life. It tends to replay later, and can change.\"><strong>attachment style</strong></abbr> (more secure, anxious, or avoidant) to better recognise one's reactions in relationships.[[hazan1987]]",
-        "Give time to <strong>a few deep relationships</strong>. Keep lighter ties too: neighbours, groups, activities.",
-        "Dare to show a fragility, but only with someone who can receive it without judging.",
-        "Reduce the invisible barriers: overstuffed calendars, screens everywhere, attention constantly interrupted <em>(e.g. leaving the phone in another room during a visit)</em>."
+        "Notice how you feel when someone close takes a while to reply. Knowing your <abbr title=\"The way you tend to seek comfort or take space in a relationship. It can change over time.\">attachment style</abbr> may help you understand your reaction.[[hazan1987]]",
+        "Suggest meeting a friend regularly, even for a short walk.",
+        "Choose someone you trust to talk to about something you’ve been keeping to yourself.",
+        "Put your phone aside while you listen to someone."
       ],
       "trompe": [
-        "Piling up <strong>online contacts</strong> without ever building a deep bond.",
-        "Relying on a single person and letting friends and family drop away.",
-        "Stringing together relationships without ever committing: intimacy stays forever postponed.",
-        "Replacing concrete bonds with attachment to a cause, an abstract group, or an admired figure seen from afar."
+        "Having many online contacts but nobody you can talk to about a worry.",
+        "Expecting one person to meet all your needs and gradually losing touch with other people.",
+        "Meeting more and more people when what you really want is to get to know someone well.",
+        "Following a public figure’s life every day while wishing you had someone to tell about your own."
       ],
       "liens": [
         {
           "vers": "protection",
-          "raison": "Secure attachment"
+          "raison": "Someone to confide in"
         },
         {
           "vers": "participation",
-          "raison": "Bonds and belonging"
+          "raison": "Friends you meet through a group"
         }
       ],
       "groupe": "autres",
       "image": "lettre",
       "alt_image": "An open envelope with a written letter. A light red heart-shaped seal. A flower.",
       "signe_court": "I feel lonely, even with people around.",
-      "premier_pas": "Get in touch with someone who matters. Leave your phone aside while you talk."
+      "premier_pas": "Send someone you miss a message. “I walked past our café today and thought of you. Fancy a call this week?”",
+      "pourquoi": "Suggesting a call gives the other person a chance to reconnect.",
+      "pistes_titre": "Other ways to stay in touch"
     },
     "participation": {
       "page": "en/needs/participation.html",
       "nom": "Participation",
-      "sous_titre": "Contributing, holding a role",
-      "texte": "Belonging to a group and holding a role recognised by others, however modest. When a big personal goal fades or ends, contributing to something larger than oneself can give the next direction, not to shine, but to be useful together.",
-      "description": "Participation: contributing, holding a recognised role, belonging to a collective.",
+      "sous_titre": "Having a say in a group",
+      "texte": "You can go to every meeting and still feel that decisions are made without you. Being able to suggest an idea, talk it through and help decide what happens gives you a different role in the group.",
+      "description": "How to have a say and find a role that suits you in a group.",
       "apporte": [
-        "Active belonging <strong>anchors</strong> you in a place. Where more people join groups, there are fewer deaths.[[kawachi1997]] This link does not prove a cause.",
-        "Volunteering is linked to better mood.[[jenkinson2013]] The evidence is still limited.",
-        "Holding a role recognised by others gives our identity something concrete to hold on to.",
-        "<abbr title=\"Balance over time between giving, receiving, and returning, not instant bookkeeping, but sustained trust.\">Reciprocity</abbr> (giving, receiving, coming back to others) is the cement that holds bonds over time."
+        "In a US study, states with higher group membership also had lower death rates. Comparing states cannot tell us whether joining a group protects an individual.[[kawachi1997]]",
+        "Volunteers often report better wellbeing. It’s hard to tell how much of that difference comes from volunteering itself.[[jenkinson2013]]",
+        "When people count on you to welcome newcomers, you know where you fit in.",
+        "<abbr title=\"Each person can give and receive help at different times.\">Reciprocity</abbr> shows up in everyday favours. You cover a shift for a colleague and another day they help you out."
       ],
       "signes": [
-        "Feeling <strong>useless</strong> and on the margin, even when surrounded by others <em>(e.g. at work or in the family, feeling that everything would keep running just the same without us)</em>. Unemployment, for example, weighs on mental health.[[paul2009]]",
-        "Cynicism and disengagement from public life, born of repeated disappointments.",
-        "Difficulty investing long-term in a collective project.",
-        "Seeking belonging in extreme groups that want to absorb everything about us."
+        "You feel you no longer have a part to play. Losing a job can be particularly hard on morale.[[paul2009]]",
+        "After seeing your suggestions go unanswered, you’ve stopped speaking up.",
+        "You’d like to join a project but aren’t sure how you could help.",
+        "You often find out about decisions that affect you after they’ve been made."
       ],
       "nourrit": [
-        "Choose a commitment that matches your <strong>core values</strong>, not just any engagement <em>(e.g. giving time to a cause that genuinely moves you, rather than to whichever one is in the news that week)</em>.",
-        "Accept gradual, concrete responsibilities, at the scale of one's own life.",
-        "Cultivate reliability and reciprocity: show up again and again, rather than flaring briefly.",
-        "Connect your action to a purpose bigger than yourself, without asking it to save the world."
+        "Join a project you care about <em>(for example, a community garden if you enjoy growing things)</em>.",
+        "Offer to take on a specific job and say how much time you can give it.",
+        "Ask what others need before offering to help.",
+        "Talk things over after an activity. What helped? What would you like to change together?"
       ],
       "trompe": [
-        "<strong>Passive online belonging</strong>: consuming without ever giving anything back <em>(e.g. being a member of dozens of online groups without ever having posted a single message)</em>.",
-        "Joining a rigid ideology to find meaning there: belonging becomes more important than thinking.",
-        "Passively following influencers or closed communities, without ever holding an active role.",
-        "Constantly criticising as the only form of engagement, without ever stepping into action oneself."
+        "Reading every report without ever getting a say.",
+        "Staying quiet about a disagreement for fear of losing your place in the group.",
+        "Taking on all the jobs nobody else wants until you’re exhausted.",
+        "Attending meetings where every decision has already been made."
       ],
       "liens": [
         {
           "vers": "affection",
-          "raison": "Bonds &amp; belonging"
+          "raison": "Friendships that grow over time"
         },
         {
           "vers": "identite",
-          "raison": "Role &amp; recognition"
+          "raison": "The role you choose in a group"
         }
       ],
       "groupe": "autres",
       "image": "tablee",
       "alt_image": "A round table with 6 chairs around it. One light red chair is pulled out. Cups and a large sheet of paper.",
       "signe_court": "I feel useless, on the sidelines.",
-      "premier_pas": "Offer one specific kind of help to a group near you. A small task is enough."
+      "premier_pas": "Before your next meeting, suggest a topic you’d like the group to discuss.",
+      "pourquoi": "People will know what’s on your mind even if you find it hard to speak up on the day.",
+      "pistes_titre": "Other ways to take part"
     },
     "identite": {
       "page": "en/needs/identity.html",
       "nom": "Identity",
-      "sous_titre": "Continuity and coherence of self",
-      "texte": "A continuity with oneself, a stable value, a coherence between what we think and what we do. After a big goal, an identity built only on performance can waver: we then have to find what remains once the role fades. That is sometimes where life begins again.",
-      "description": "Identity: continuity and coherence of self, what remains once the role fades.",
+      "sous_titre": "What matters to me",
+      "texte": "If you’ve spent years introducing yourself by your job, what do you say when you change careers or retire? Your relationships, interests and beliefs are also part of your story.",
+      "description": "Recognising what matters to you as your roles and routines change.",
       "apporte": [
-        "<strong>Coherence</strong> between one's values and one's actions feeds meaning day after day.[[ryandeci2017]]",
-        "Telling one's own life story (past, present, future) builds identity: it is told, reshaped, refined over time.[[mcadams2001]]",
-        "Being kind to oneself <abbr title=\"Treating oneself with the kindness one would offer a struggling friend (Kristin Neff).\">(self-compassion)</abbr> can be learned. Therapies that teach it reduce anxiety and depression, though no more than other care.[[wilson2019]]",
-        "Learning to recognise oneself <strong>without depending on others' approval</strong>, a lifelong task."
+        "A choice can be easier to stand by when it reflects what matters to you.[[ryandeci2017]]",
+        "Telling your story can help you see connections between very different periods of your life.[[mcadams2001]]",
+        "Some therapies teach <abbr title=\"Speaking to yourself as kindly as you would to a friend going through a hard time.\">self-compassion</abbr>. It’s unclear whether they work better than other forms of care.[[wilson2019]]",
+        "You can recognise qualities you value in yourself, even when nobody else notices them."
       ],
       "signes": [
-        "<strong>A sense of identity emptiness</strong>, instability of self, sometimes after a loss or a big achievement <em>(e.g. landing the dream job and no longer knowing who you are without that project, or losing a loved one and feeling a part of yourself disappear with them)</em>.",
-        "Adapting to each person like a chameleon, until one no longer knows who one is.",
-        "Being very sensitive to even small criticism, dwelling on it long after.[[crocker2003]]",
-        "Instability in major life choices; decisions questioned endlessly."
+        "After a big change, you struggle to say who you are <em>(for instance, you feel lost when years of study come to an end)</em>.",
+        "You change how you speak or act so much around different people that you lose track of what feels like you.",
+        "A critical comment leaves you doubting your worth for a long time.[[crocker2003]]",
+        "You keep questioning major choices long after you’ve made them."
       ],
       "nourrit": [
-        "Distinguish <strong>one's true values</strong> (those that really belong to us) from values we adopted without choosing (from family, society) <em>(e.g. asking whether \"being successful\" still matters once you mute the family voice that keeps repeating it)</em>. Clarifying values may help, according to laboratory studies.[[ryandeci2017]][[levin2012]]",
-        "Act in line with one's values without waiting for outside approval, even when no one is watching.",
-        "Practise self-compassion regularly: speak to yourself as you would speak to a dear friend.",
-        "Build an <strong>integrated life story</strong> in which every chapter has its place, including the failures."
+        "Think about a family tradition and whether you want to keep it. Laboratory studies have explored the value of identifying what matters to you.[[ryandeci2017]][[levin2012]]",
+        "Pick an activity you enjoy even if nobody around you shares that interest.",
+        "After a mistake, ask yourself what you’d say to a friend in the same situation.",
+        "Describe a turning point in your life. What changed and what still matters to you?"
       ],
       "trompe": [
-        "Identity that depends entirely on <strong>others' recognition</strong>: success, applause, the gaze.",
-        "Showy purchases as a signal of who we are: we end up defining ourselves by what we own <em>(e.g. piling up visible labels so others can \"guess\" who we are)</em>.",
-        "Comparing oneself downward to feel better at someone else's expense.",
-        "Clinging to a rigid ideology to avoid doubt: certainty replaces reflection."
+        "Judging your worth entirely by the compliments you get.",
+        "Buying something to impress others at the expense of something you care about more.",
+        "Needing to put someone else down to feel good about yourself.",
+        "Repeating the opinions of those around you without knowing which ones you share."
       ],
       "liens": [
         {
           "vers": "liberte",
-          "raison": "Coherence values &amp; actions"
+          "raison": "Choices that feel right to you"
         },
         {
           "vers": "participation",
-          "raison": "Social recognition"
+          "raison": "Where you fit in"
         }
       ],
       "groupe": "autres",
       "image": "miroir",
       "alt_image": "An oval mirror on a small cabinet with a drawer. In front, a brush is reflected in the glass.",
       "signe_court": "I no longer really know who I am.",
-      "premier_pas": "Write down 3 things that matter to you. Ask yourself whether they really come from you."
+      "premier_pas": "Think of a recent decision you’re proud of. Jot down what mattered to you at the time.",
+      "pourquoi": "Perhaps you turned down overtime to keep a promise to someone. What does that choice tell you about yourself?",
+      "pistes_titre": "Other ways to get to know yourself"
     },
     "comprehension": {
       "page": "en/needs/understanding.html",
       "nom": "Understanding",
-      "sous_titre": "Learning, mastering, comprehending",
-      "texte": "Learning, understanding, becoming good in a field. The meaning of things also passes through the effort of understanding them: not only the world, but also what we do within it. Competence patiently built sustains engagement.",
-      "description": "Understanding: learning, mastering, comprehending so as to gain a foothold in the world.",
+      "sous_titre": "Figuring things out",
+      "texte": "An explanation makes sense as you read it. Then someone asks you a question and you can’t find the words. That can help you notice which part is still unclear.",
+      "description": "How to spot gaps in your understanding and keep learning.",
       "apporte": [
-        "Learning gives us <strong>a foothold</strong> on the world: it becomes less threatening, more habitable.[[bandura1997]]",
-        "Feeling competent feeds confidence and engagement, without constant need for outside encouragement.[[vansteenkiste2020]]",
-        "That state of being <strong>totally absorbed</strong> in a task, both focused and happy (called <abbr title=\"Psychologist Csikszentmihalyi's term: optimal experience where a challenge just matched to one's skill makes effort and time disappear.\">\"flow\"</abbr>), can signal that an activity suits you.[[csikszentmihalyi1990]]",
-        "Taking time to go deep into one field helps you feel competent in it."
+        "Solving a problem yourself can give you confidence to tackle the next one.[[bandura1997]]",
+        "Noticing your progress can make you want to keep learning.[[vansteenkiste2020]]",
+        "Have you ever lost track of time while solving a problem? Psychologists call this state of deep involvement <abbr title=\"A state of intense focus that can arise when the challenge of a task matches your skills.\">“flow”</abbr>.[[csikszentmihalyi1990]]",
+        "Once you understand the idea, you can put it to use in another situation."
       ],
       "signes": [
-        "<strong>Putting everything off</strong>, becoming unable to decide <em>(e.g. scrolling through online courses for weeks without ever enrolling in one)</em>. Putting things off often serves to escape a bad feeling in the moment.[[sirois2013]]",
-        "Perfectionism that blocks even the attempt.",
-        "Feeling like an impostor; giving up at the first difficulty.",
-        "Curiosity gone out: everything becomes grey."
+        "You keep putting a task off because you don’t know where to start. Delaying it can bring a moment of relief.[[sirois2013]]",
+        "You’re so worried about getting it wrong that you don’t try.",
+        "At the first hurdle, you start to think you’re not cut out for it.",
+        "You feel less and less inclined to ask questions."
       ],
       "nourrit": [
-        "<strong>Practise regularly with immediate feedback</strong> on what you do (corrections, guidance). Ericsson showed the importance of this kind of practice; later meta-analyses qualified it: its effect varies by domain.[[ericsson1993]][[macnamara2014]]",
-        "Choose a task a little above your level, with help if needed. Neither too easy nor too hard. This right level shifts over time <em>(e.g. learning a piece a notch above your current level, rather than the virtuoso piece that makes you quit at the first bar)</em>.[[vygotsky1978]]",
-        "Accept <strong>being bad at the start</strong>: it is a normal stage, not proof you cannot succeed.",
-        "Celebrate progress rather than only the final result."
+        "<strong>Ask for specific feedback</strong> after an attempt, then try again using the feedback. How much this kind of practice helps varies by field.[[ericsson1993]][[macnamara2014]]",
+        "Pick a task you can do with a little help <em>(for example, playing a few bars of music with your teacher)</em>.[[vygotsky1978]]",
+        "Find the point where you lose track so you can ask a specific question.",
+        "Try an exercise from a month ago and see what you can now do on your own."
       ],
       "trompe": [
-        "<strong>Collecting diplomas and certificates</strong> without really practising what they certify.",
-        "Passively watching videos or short content without ever engaging actively.",
-        "Comparing oneself to impossible standards: it paralyses any attempt.",
-        "Believing you must wait for motivation to start <em>(e.g. telling yourself \"I'll get to it once I'm ready\", while five clumsy minutes would be enough to get the wheel turning)</em>. Motivation often comes through action."
+        "Signing up for more courses without time to use what you’ve learned.",
+        "Watching tutorial after tutorial and finding you can’t repeat the steps on your own.",
+        "Comparing your first attempts with the work of someone who’s been practising for ten years.",
+        "Waiting until you understand everything before trying an exercise."
       ],
       "liens": [
         {
           "vers": "creation",
-          "raison": "Mastery &amp; expression"
+          "raison": "Trying an idea your way"
         },
         {
           "vers": "liberte",
-          "raison": "Cognitive agency"
+          "raison": "Making up your own mind"
         }
       ],
       "groupe": "agir",
       "image": "connaissances",
       "alt_image": "An open book, with cards and balls linked by rods rising from it.",
-      "signe_court": "I keep putting everything off.",
-      "premier_pas": "Choose just one thing to learn. Start today, for 5 minutes."
+      "signe_court": "I keep reading the same passage and still don’t understand it.",
+      "premier_pas": "Close the text you’ve just read and explain the main idea in your own words.",
+      "pourquoi": "If you get stuck, you’ll know which part to read again or what to ask about.",
+      "pistes_titre": "Other ways to learn"
     },
     "creation": {
       "page": "en/needs/creation.html",
       "nom": "Creation",
-      "sous_titre": "Inventing, expressing, producing",
-      "texte": "Creating, inventing, producing. Creating is worth doing for its own sake, not for the outcome. It opens a path when performance no longer suffices: a way to inhabit the world without needing to win anything.",
-      "description": "Creation: inventing, expressing, producing. A path that opens when performance is no longer enough.",
+      "sous_titre": "Bringing an idea to life",
+      "texte": "Changing a recipe, making up a bedtime story or inventing a tune are all ways to create. Is there something you’d like to try just to see how it turns out?",
+      "description": "Everyday ways to create with what you have to hand.",
       "apporte": [
-        "Creating is a <strong>personal way of inhabiting</strong> the world, leaving a mark, without claiming to speak for all.",
-        "The happy concentration of creating can be enough, whatever the result.[[csikszentmihalyi1990]]",
-        "Writing about what you have lived through can help a little. The measured effect is small.[[pennebaker1997]][[frattaroli2006]]",
-        "Creating is worth practising even without recognised talent: the value lies in the act, not in how it will be received <em>(e.g. keeping a notebook no one will see, or improvising on the piano without an audience)</em>."
+        "A sketch or a few lines of writing can help you express something you find hard to say aloud.",
+        "You can enjoy looking for the right colour or chord so much that you lose track of time.[[csikszentmihalyi1990]]",
+        "Some people find it helpful to write about their experiences. The average benefit in studies is small.[[pennebaker1997]][[frattaroli2006]]",
+        "Making something for someone can show how well you know them <em>(for example, telling your child a story featuring their favourite animals)</em>."
       ],
       "signes": [
-        "A sense of <strong>inner emptiness</strong>, deep boredom even in a life that is objectively full <em>(e.g. a smooth and outwardly successful life, with the vague sense that \"it isn't really me living it\")</em>.",
-        "Difficulty putting into words or expressing what we feel inside.",
-        "Consuming culture passively without ever producing anything oneself.",
-        "Perfectionism that blocks everything before we have even started."
+        "Your days are full but you feel bored. You wish you had time to make something of your own.",
+        "You want to express how you feel and can’t find the words.",
+        "You collect project ideas but struggle to find time to try them.",
+        "You delete the first few lines as soon as you’re unhappy with them."
       ],
       "nourrit": [
-        "<strong>Practise regularly without judging yourself</strong>: keep a journal, sketch, improvise, cook, take photos.",
-        "Separate creation from outside evaluation: create first for yourself, only then for an audience.",
-        "Set aside each week a protected, non-negotiable time to create.",
-        "Accept making \"bad work\": it is a necessary stage, and where the good begins."
+        "<strong>Start with what’s around you.</strong> Sketch an object on the table or photograph the same street at two different times of day.",
+        "Keep a draft to yourself until you feel like sharing it.",
+        "Keep a notebook or instrument handy so you can pick up an idea when you have a spare moment.",
+        "Try several versions of the same drawing to see which you like best."
       ],
       "trompe": [
-        "Creating while chasing <strong>external metrics</strong>: likes, sales, algorithms <em>(e.g. only posting a photo if it is likely to \"do well\", until you forget why you took it)</em>.",
-        "Waiting passively for inspiration: it tends to arrive in the act, rarely before.",
-        "Comparing oneself to professionals when what we are looking for is not the same as theirs.",
-        "Over-constraining oneself with performance goals that kill the pleasure of making."
+        "Letting the number of reactions online decide what you make next.",
+        "Collecting so many supplies that you spend your free time organising them.",
+        "Giving up on a first sketch because it doesn’t look like an artist’s finished work.",
+        "Setting a posting schedule that takes the pleasure out of creating."
       ],
       "liens": [
         {
           "vers": "comprehension",
-          "raison": "Mastery &amp; expression"
+          "raison": "Learning by trying"
         },
         {
           "vers": "loisir",
-          "raison": "Free play &amp; flow"
+          "raison": "Making things for fun"
         }
       ],
       "groupe": "agir",
       "image": "chevalet",
       "alt_image": "A wooden easel holds a canvas in progress. In front, a paint palette and a pot of brushes.",
       "signe_court": "I am bored, even when my days are full.",
-      "premier_pas": "Make something small with your hands, just for yourself. Show it to no one."
+      "premier_pas": "Next time you cook, swap one ingredient in a recipe you know well.",
+      "pourquoi": "Taste the result. What would you keep or change next time?",
+      "pistes_titre": "Other ways to create"
     },
     "liberte": {
       "page": "en/needs/freedom.html",
       "nom": "Freedom",
-      "sous_titre": "Acting on one's own values",
-      "texte": "Being the real driver of one's own life. Choosing in line with one's values, not out of mere reaction. Freedom is not escaping every commitment: it is engaging one's days with discernment, saying yes and no from oneself.",
-      "description": "Freedom: being the causal agent of one's own life, choosing according to one's own values.",
+      "sous_titre": "Having a choice",
+      "texte": "When someone invites you out, do you sometimes say yes before you know whether you want to go? Asking for time, suggesting another day or turning down the invitation gives you room to decide.",
+      "description": "Making time to choose and say what works for you in everyday situations.",
       "apporte": [
-        "Autonomy as <strong>inner coherence</strong>, not absolute independence from everyone.[[ryandeci2017]][[vansteenkiste2020]]",
-        "Acting on one's own values is a richer freedom than the mere absence of constraint. Economist Amartya Sen speaks of <abbr title=\"In Amartya Sen: the concrete possibilities to lead a life one has reason to value (capability approach).\">\"real freedoms\"</abbr>: actually being able to lead the life you find good.[[sen1999]]",
-        "Inner freedom can be built through small decisions repeated over time <em>(e.g. starting by saying no to a drink you don't want, then to a meeting that doesn't concern you, then to a project you didn't really choose)</em>.",
-        "Being able to say no <strong>opens</strong> the capacity to truly say yes. Without it, every yes stays ambiguous."
+        "You can ask for advice and still make the final decision. You can have that autonomy even when you rely on others.[[ryandeci2017]][[vansteenkiste2020]]",
+        "You may be entitled to take a course but have no way to get there. Amartya Sen uses the term <abbr title=\"The practical opportunities people have to lead a life they value.\">“real freedoms”</abbr> for the options actually available to you.[[sen1999]]",
+        "Choosing how to spend part of your day makes room for your own priorities.",
+        "Being able to turn down a request gives you time to decide what you’d like to agree to."
       ],
       "signes": [
-        "Difficulty <strong>deciding on your own</strong>, even for minor choices, without seeking someone else's approval <em>(e.g. hesitating between two dishes at a restaurant until you have asked everyone at the table)</em>.",
-        "Resentment towards figures of authority: they decide, one endures.",
-        "Rebellion by reaction, without a personal project: one knows what one is against, not what one is for.",
-        "Passivity after ordeals that could not be controlled: this is <abbr title=\"Idea from Seligman and Maier (1967), corrected by them in 2016, based mostly on animal work.\">learned helplessness</abbr>. Passivity seems to come by itself. What is learned is that you can act on the situation.[[maier2016]]"
+        "You seek approval even for decisions that affect only you.",
+        "You resent people who regularly make decisions for you.",
+        "You know what you’re against but struggle to say what you want.",
+        "After repeated experiences beyond your control, you may hesitate to act even when things have changed. This is one question explored in studies of <abbr title=\"This research, mostly conducted with animals, looks at how we learn that our actions can make a difference.\">learned helplessness</abbr>.[[maier2016]]"
       ],
       "nourrit": [
-        "Practise <strong>deciding more and more on your own</strong>: start with small things <em>(e.g. planning your weekend without asking anyone, then your next holiday, then a change of life without waiting for permission)</em>.",
-        "Spot the contexts that reduce your autonomy (relationships, contracts, habits) and those that support it.",
-        "Develop the capacity to assert yourself in key relationships: set your limits without justifying them endlessly.",
-        "Return regularly to your values, since they shift with experience."
+        "Choose something small that’s up to you <em>(for instance, your route home or what to have for dinner)</em>.",
+        "Notice where you feel free to speak and where you feel you have to stay quiet.",
+        "Say what you can do. “I can come on Saturday morning. I already have plans for the afternoon.”",
+        "Revisit a commitment when your circumstances change to see if it still suits you."
       ],
       "trompe": [
-        "<strong>Saying no to everything</strong> systematically: reaction is not freedom, it is another form of dependence.",
-        "Consumerism as fake freedom of choice: choosing among twenty brands is not choosing one's life.",
-        "Refusing every commitment in the name of freedom: freedom without commitment dissolves.",
-        "Defensive emotional independence that avoids vulnerability under the guise of autonomy."
+        "Turning down an invitation out of habit even though you’d love to go.",
+        "Spending time comparing twenty offers when none fits your budget.",
+        "Keeping every option open until you miss an opportunity you cared about.",
+        "Refusing help you could use because you’re worried about owing someone a favour."
       ],
       "liens": [
         {
           "vers": "identite",
-          "raison": "Coherence values &amp; actions"
+          "raison": "Knowing what matters to you"
         },
         {
           "vers": "comprehension",
-          "raison": "Cognitive agency"
+          "raison": "Understanding your options"
         }
       ],
       "groupe": "agir",
       "image": "cage",
       "alt_image": "An old brass cage, empty, with its door wide open. A feather lies outside.",
       "signe_court": "I find it hard to decide without others' advice.",
-      "premier_pas": "Make one small decision on your own today. Your meal, for example."
+      "premier_pas": "Next time you’re unsure about an invitation, try saying “I’ll let you know tomorrow.”",
+      "pourquoi": "That gives you time to think about what you’d enjoy and what fits your schedule.",
+      "pistes_titre": "Other ways to make your own choices"
     }
   },
   "sources": {

@@ -365,7 +365,8 @@ def need(p):
     name = p.t['groupes'][g][0]
     ui = p.ui
     sections = ['apporte', 'signes', 'premier_pas', 'nourrit', 'trompe', 'liens', 'sources']
-    p.entries = [('fiche', b['nom'], b['nom'])] + [(k, u[k], f'{b["nom"]} · {s}') for k, s in zip(sections, ui['courts'])]
+    titles = {**u, 'nourrit': b['pistes_titre']}
+    p.entries = [('fiche', b['nom'], b['nom'])] + [(k, titles[k], f'{b["nom"]} · {s}') for k, s in zip(sections, ui['courts'])]
     head = f'''<header data-ancre class="need-head" id="fiche">
 <div>
 <h1>{b['nom']}</h1>
@@ -384,14 +385,22 @@ def need(p):
     def listing(key, note=None):
         items = [f'<li>{p.rich(x)}</li>' for x in b[key]]
         extra = f'\n<p class="aside lx-creux">{p.rich(u[note])}</p>' if note else ''
-        return (f'<section data-ancre class="part lx-carte {key}" id="{key}" aria-labelledby="h-{key}">\n{p.heading(key, u[key])}\n'
+        return (f'<section data-ancre class="part lx-carte {key}" id="{key}" aria-labelledby="h-{key}">\n{p.heading(key, titles[key])}\n'
                 f'<ul>{"".join(items[:2])}</ul>{extra}\n'
                 f'<details><summary>{ui["plus"][key]}</summary><ul>{"".join(items[2:])}</ul></details>\n</section>')
 
-    parts = [listing('apporte'), listing('signes', 'signes_note'),
-             f'<section data-ancre class="step lx-carte lx-carte--grande" id="premier_pas" aria-labelledby="h-premier_pas">\n'
-             f'{p.heading("premier_pas", u["premier_pas"], medal=True)}\n<p>{p.rich(b["premier_pas"])}</p>\n</section>',
-             listing('nourrit'), listing('trompe', 'trompe_note')]
+    # Un seul exemple, puis des alternatives. Les deux ancres restent accessibles depuis le menu.
+    parts = [listing('apporte'), listing('signes', 'signes_note')]
+    step_title = f'{b["nom"]} · {u["premier_pas"]}'
+    parts.append(f'''<div class="practice">
+<section data-ancre class="step lx-carte lx-carte--grande" id="premier_pas" aria-labelledby="h-premier_pas">
+{p.heading('premier_pas', step_title, medal=True)}
+<p>{p.rich(b['premier_pas'])}</p>
+<p class="why">{p.rich(b['pourquoi'])}</p>
+</section>
+{listing('nourrit')}
+</div>''')
+    parts.append(listing('trompe', 'trompe_note'))
     links = ''.join(
         f'<li class="g-{needs[x["vers"]]["groupe"]}"><a class="lx-carte lx-carte--touche" href="{p.link(x["vers"])}">'
         f'<span class="lx-niche lx-niche--petite">{p.picture(needs[x["vers"]]["image"], "", "7rem")}</span>'
