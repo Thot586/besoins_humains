@@ -105,6 +105,8 @@ class Page:
         # L'exemple passe à la ligne ; la ponctuation qui le suit reste avec la phrase.
         s = re.sub(r'\s*<em>\((.*?)\)</em>([.,;:!?]*)((?:\[\[\w+\]\])*)', r'\2\3 <span class="ex">\1</span>', s)
         s = re.sub(r'<abbr title="([^"]*)">(.*?)</abbr>', self._term, s)
+        # Le type d'une étude s'écrit en un mot : un sigle demanderait une explication à chaque source.
+        s = re.sub(r'(<span class="ref-tag (\w+)">)\w+</span>\s*', lambda m: f'{m[1]}{self.t["sources"]["types"][m[2]]}</span> ', s)
         if self.lang == 'fr':
             s = re.sub(r' (?=[:;?!»])|(?<=«) ', '\u00a0', s)
         s = re.sub(r'(?<![\w-])(\d+) (?=[^\W\d])', '\\1\u00a0', s)
@@ -192,10 +194,12 @@ def shell(p, title, description, body, kind):
     ui = p.ui
     language = (f'<a class="lx-touche lx-touche--petite lang" href="{p.url(ROUTES[p.key][other])}" '
                 f'lang="{other}" hreflang="{other}" aria-label="{p.l["other"]}">{other.upper()}</a>')
-    label = p.d['besoins'][p.key]['nom'] if kind == 'need' else ui['menu']
+    # Le menu d'une fiche porte aussi son nom : en bas de page, la tête de la fiche n'est plus à l'écran.
+    title_menu = f'{ui["menu"]} · {p.d["besoins"][p.key]["nom"]}' if kind == 'need' else ui['menu']
+    theme = (f'type="button" aria-label="{nav["theme"]}">{icon("moon", "icon moon")}{icon("sun", "icon sun")}</button>')
     plan = ''.join(f'<a href="#{section}" data-court="{plain(short)}">{name}</a>' for section, name, short in p.entries)
     snap = '' if kind == 'sources' else (
-        '<div class="snap"><input type="checkbox" id="ancrage" checked>'
+        '<div class="snap"><input type="checkbox" id="ancrage">'
         f'<label class="lx-choix" for="ancrage"><span class="lx-clou" aria-hidden="true"></span>{ui["ancrage"]}</label></div>')
     close = f'<button type="button" class="lx-touche lx-touche--petite fenetre-fermer">{p.l["close"]}</button>'
     return f'''<!DOCTYPE html>
@@ -224,21 +228,22 @@ def shell(p, title, description, body, kind):
 {gestures}
 <p class="brand">{brand_mark(list(groups), groups)}<span>{t['site']}</span></p>
 <nav class="menu" aria-label="{ui['principal']}">
-<a href="#navigation" class="lx-touche lx-touche--petite plan" aria-labelledby="nom-menu contexte" aria-description="{ui['plan']}" data-lecture="menu" aria-haspopup="dialog">
-<span class="bars" aria-hidden="true"></span><span id="nom-menu" class="scope">{label}</span><span id="contexte" data-repere></span></a>
+<a href="#navigation" class="lx-touche lx-touche--petite plan" data-lecture="menu" aria-haspopup="dialog">
+<span class="bars" aria-hidden="true"></span><span>{ui['menu']}</span> <span data-repere></span></a>
 {menu('understand', nav['comprendre'], 'direct')}{menu('sources', nav['sources'], 'direct')}
 {language}
 </nav>
-<button class="theme theme-barre lx-touche lx-touche--petite" type="button" aria-label="{nav['theme']}">{icon('moon', 'icon moon')}{icon('sun', 'icon sun')}</button>
+<button class="theme theme-barre lx-touche lx-touche--petite" {theme}
 </div>
 </header>
-<dialog id="menu" class="fenetre-lecture lx-carte" aria-labelledby="titre-plan">
-<div class="fenetre-tete"><h2 id="titre-plan">{ui['plan']}</h2>
+<dialog id="menu" class="fenetre-lecture lx-carte" aria-labelledby="titre-menu">
+<div class="fenetre-tete"><h2 id="titre-menu">{title_menu}</h2>
 <button class="lx-touche lx-touche--petite fenetre-info" type="button" aria-expanded="false" aria-controls="a-propos"><span>{ui['info']}</span></button>
 {close}</div>
 <p class="fenetre-dit" hidden id="a-propos">{ui['explication']}</p>
-<nav data-plan aria-label="{t['besoin']['dans_page']}">{plan}<a href="#aide">{ui['aide']}</a></nav>
-<nav class="more" aria-label="{ui['rubrique']}">{menu('home', nav['accueil'])}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}{language}</nav>
+<nav data-plan aria-labelledby="titre-page"><h3 id="titre-page">{t['besoin']['dans_page']}</h3>{plan}<a href="#aide">{ui['aide']}</a></nav>
+<nav class="more" aria-labelledby="titre-guide"><h3 id="titre-guide">{ui['rubrique']}</h3>{menu('home', nav['accueil'])}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}
+<div>{language}<button class="theme lx-touche lx-touche--petite" {theme}</div></nav>
 {snap}
 </dialog>
 <dialog id="explication" class="fenetre-lecture lx-carte" aria-labelledby="titre-note">
@@ -334,7 +339,6 @@ def home(p):
 </div>
 <div class="accueil-suite">
 <a class="lx-touche lx-touche--pleine" href="#besoins">{ui['situation']}</a>
-<a class="concept" href="{p.link('understand')}">{a['bouton2']}</a>
 {p.help()}
 </div>
 </section>
@@ -361,7 +365,7 @@ def need(p):
     name = p.t['groupes'][g][0]
     ui = p.ui
     sections = ['apporte', 'signes', 'premier_pas', 'nourrit', 'trompe', 'liens', 'sources']
-    p.entries = [('fiche', b['nom'], ui['haut'])] + [(k, u[k], s) for k, s in zip(sections, ui['courts'])]
+    p.entries = [('fiche', b['nom'], b['nom'])] + [(k, u[k], f'{b["nom"]} · {s}') for k, s in zip(sections, ui['courts'])]
     head = f'''<header data-ancre class="need-head" id="fiche">
 <div>
 <h1>{b['nom']}</h1>
@@ -540,15 +544,9 @@ def sources(p):
     p.entries = [('sommaire', p.ui['sommaire'], p.ui['plan'])]
     p.entries += [(k, title, title.split('&')[0].split(',')[0]) for k, title in entries]
     content = content.replace('</section>', f'<a class="to-plan" href="#sommaire">{p.ui["retour"]}</a></section>')
-    # La légende de la méthode sert aussi de définition, à chaque occurrence du sigle.
-    method, refs = content.split('</section>', 1)
-    for code, full in re.findall(r'<span class="ref-tag \w+">(\w+)</span>\s*([^<]+)</li>', method):
-        refs = refs.replace(f'>{code}</span>', f'><abbr title="{plain(full)}">{code}</abbr></span>')
-    content = method + '</section>' + refs
     body = f'''<div class="wrap">
 <header class="page-head">
 <h1>{title}</h1>
-<div class="shortcuts"><a href="#sommaire">{p.ui['sommaire']}</a>{p.help()}</div>
 {p.rich(lede)}
 </header>
 <search class="find" hidden>

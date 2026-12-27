@@ -38,6 +38,16 @@ async function tester(browser) {
     assert.deepEqual(problemes, [], path);
     assert.equal(await el('.barre-accueil').count(), 1);
     assert.equal(await el('.barre-retour').count(), Number(!path.endsWith('index.html')));
+    // Les rubriques se voient sans ouvrir le menu, et aucune destination n'est en double sur le premier écran.
+    assert.equal(await el('.menu .direct:visible').count(), 2, path);
+    assert.match(await el('.plan').innerText(), /Menu/, path);
+    assert.deepEqual(await page.evaluate(() => {
+      const vus = [...document.querySelectorAll('a[href]:not(.note, .barre-retour)')].filter(a => {
+        const r = a.getBoundingClientRect();
+        return r.width && r.top < innerHeight && r.bottom > 0 && a.checkVisibility({visibilityProperty:true});
+      }).map(a => a.href);
+      return vus.filter((href, i) => vus.indexOf(href) !== i);
+    }), [], path + ' · doubles');
     if (path.includes('/needs/') || path.startsWith('besoins/')) {
       for (const target of ['#signes', '#premier_pas']) {
         const a = el('.actions-need [href="' + target + '"]');
@@ -238,31 +248,37 @@ async function tester(browser) {
   await page.setViewportSize({width:390, height:844});
   await stable();
   assert(Math.abs(await position() - y) <= 1);
-  await el('.theme').tap();
+  assert.equal(await el('.theme-barre:visible, .top .lang:visible').count(), 0);
+  await el('.plan').tap();
+  await el('#menu .theme').tap();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
   await ouvrir('besoins/protection.html');
   const mode = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
-  assert.match(await mode(), /^y/);
-  const positionTitre = await el('#signes').evaluate(section => {
-    const marge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-    scrollTo(0, section.getBoundingClientRect().top + scrollY - marge - 36);
-    return section.getBoundingClientRect().top - marge;
-  });
-  assert(Math.abs(positionTitre) < 2);
-  await el('.plan').tap();
-  await el('label[for=ancrage]').tap();
+  // Au départ, la page reste où la personne l'a laissée.
   assert.equal(await mode(), 'none');
-  await ouvrir('index.html');
-  assert.equal(await mode(), 'none');
+  assert.equal(await page.evaluate(() => {
+    let deplaces = 0;
+    for (let y = 0; y < document.body.scrollHeight - innerHeight; y += 40) {
+      scrollTo(0, y);
+      if (Math.abs(scrollY - y) > 1) deplaces++;
+    }
+    return deplaces;
+  }), 0);
   await el('.plan').tap();
   await el('label[for=ancrage]').tap();
   await page.keyboard.press('Escape');
+  assert.match(await mode(), /^y/);
+  await ouvrir('index.html');
   assert.match(await mode(), /^y/);
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await mode(), 'none');
   await page.emulateMedia({reducedMotion:'no-preference'});
   await ouvrir('references.html');
+  assert.equal(await mode(), 'none');
+  await ouvrir('besoins/protection.html');
+  await el('.plan').tap();
+  await el('label[for=ancrage]').tap();
   assert.equal(await mode(), 'none');
   assert.deepEqual(erreurs, []);
   console.log('Navigation, agrandissement du texte, orientation et exercice vérifiés.');

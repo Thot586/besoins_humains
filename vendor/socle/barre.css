@@ -37,8 +37,8 @@
   :root:not([data-barre]) .barre-fixe { position: static; }
 }
 
-/* Un début de chapitre proche se cale sous la barre. Un grand bloc garde sa hauteur naturelle et peut défiler
-   librement. Laisser passer plusieurs repères d'un seul geste. L'attribut se pose sur <html>, au choix du site. */
+/* Réglage éteint au départ : le calage déplace la page à plus d'un arrêt sur deux (docs/cognition-et-interfaces.md).
+   La personne peut l'allumer. L'attribut se pose alors sur <html>. */
 @media screen and (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
   :root[data-ancrage='souple']:not([data-barre='libre']) {
     scroll-snap-type: y proximity;

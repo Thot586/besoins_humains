@@ -150,11 +150,11 @@ if (search) {
   filter();
 }
 
-// Préférence de lecture, comme le thème. Le navigateur décide seul si le titre est assez proche.
+// L'arrêt sur les titres est éteint au départ : il déplace la page sous les yeux de la personne qui lit.
 const snap = document.getElementById('ancrage');
 if (snap) {
   function syncSnap() {
-    let mode = root.dataset.ancrage || 'souple';
+    let mode = root.dataset.ancrage || 'libre';
     try { mode = localStorage.getItem('ancrage') || mode; } catch {}
     root.dataset.ancrage = mode;
     snap.checked = root.dataset.ancrage === 'souple';

@@ -107,7 +107,12 @@
 /* Lire une note ou ouvrir un plan sans déplacer la page. La tête reste visible même à fort grossissement.
    Une marge garde « Fermer » et la dernière ligne loin du bord du téléphone. */
 @media screen {
-  html:has(dialog.fenetre-lecture[open]) { overflow: hidden; }
+  /* La place de la barre de défilement est gardée : sans elle, la page se décale à chaque ouverture. */
+  html:has(dialog.fenetre-lecture) { scrollbar-gutter: stable; }
+  html:has(dialog.fenetre-lecture[open]) {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--lx-petrole-fonce) 52%, var(--lx-papier));
+  }
   dialog.fenetre-lecture {
     box-sizing: border-box;
     position: fixed;
@@ -126,6 +131,9 @@
     overflow-wrap: anywhere;
   }
   dialog.fenetre-lecture:not([open]) { display: none; }
+  /* Un fond uni : le dégradé d'une carte recommencerait dans la tête, et ferait une bande. */
+  .fenetre-lecture { --fenetre-fond: var(--lx-papier); }
+  :is(#lx, .luxe) .fenetre-lecture.lx-carte { background: var(--fenetre-fond); }
   .fenetre-lecture::backdrop { background: color-mix(in srgb, var(--lx-petrole-fonce) 52%, transparent); }
   .fenetre-lecture .fenetre-tete { inset-block-start: calc(-1 * var(--pas-2)); }
   .fenetre-lecture .fenetre-tete > :first-child {

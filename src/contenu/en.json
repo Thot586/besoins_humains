@@ -17,8 +17,7 @@
     "accueil": {
       "titre": "The 9 human needs",
       "chapo": "Eating, loving, understanding, choosing. The economist Manfred Max-Neef described 9 needs, shared by everyone.[[maxneef1991]] This guide helps you see what nourishes you and what you lack.",
-      "question": "Tap an object or its name.",
-      "bouton2": "Understand the idea",
+      "question": "Choose an object or its name.",
       "alt_image": "9 objects on 9 linked bases: a meal, an umbrella, a deckchair, a letter, a round table, a mirror, a book, an easel, an open cage.",
       "idees_titre": "3 ideas to start",
       "idees": [
@@ -185,12 +184,12 @@
         "exemples": {
           "subsistance": [
             "When I work late, I bring a meal with me.",
-            "I drink coffee to forget I’m hungry. The hunger soon comes back.",
+            "I snack at my screen at lunchtime. By 3 pm I’m hungry again.",
             "Tonight I’ll set aside some dinner for tomorrow."
           ],
           "protection": [
             "When I stay out late, I know how to get home.",
-            "I check the last bus time ten times without making a plan in case I miss it.",
+            "I count on the last bus, with no idea what to do if I miss it.",
             "I’ll find a second way home."
           ],
           "loisir": [
@@ -238,7 +237,8 @@
       }
     },
     "sources": {
-      "titre": "Sources and method"
+      "titre": "Sources and method",
+      "types": { "ma": "Review", "rct": "Trial", "obs": "Observation", "th": "Theory" }
     },
     "securite": "This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe).",
     "lecture": {
@@ -251,7 +251,7 @@
       "explication": "Choose a section of this page or visit another part of the guide.",
       "situation": "Start with how I feel",
       "carte": "The 9 objects",
-      "aide": "About this guide and help",
+      "aide": "Find help",
       "groupe": "See the 3 needs in “{}”",
       "signes": "See the signs",
       "pas": "A first step",
@@ -279,7 +279,7 @@
       "suite": "Next question",
       "avant": "Previous",
       "fin": "Change need",
-      "rien": "Reflect on each question. No answers to enter.",
+      "rien": "Think about your answer. There is nothing to type.",
       "exemple": "Show an example",
       "sommaire": "All 6 sections",
       "haut": "Start",
@@ -288,7 +288,7 @@
       "liste": "Results",
       "aucun": "No references found. Try a name or year.",
       "effacer": "Clear",
-      "ancrage": "Snap to nearby headings"
+      "ancrage": "When I scroll, stop at the headings"
     }
   },
   "besoins": {

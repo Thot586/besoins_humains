@@ -85,7 +85,13 @@ function ouvreLecture(evenement, appel) {
     if (!appel.dataset.extrait || cadre.open || document.activeElement !== appel) return;
     const passage = appel.closest('p, li, th, td') || appel;
     passage.setAttribute('data-reprise', '');
-    appel.addEventListener('blur', () => passage.removeAttribute('data-reprise'), { once: true });
+    // Partir sur un autre onglet envoie aussi « blur », mais le lien reste l'élément actif : le repère attend.
+    function quitte() {
+      if (document.activeElement === appel) return;
+      passage.removeAttribute('data-reprise');
+      appel.removeEventListener('blur', quitte);
+    }
+    appel.addEventListener('blur', quitte);
   }, { once: true });
 }
 
@@ -119,11 +125,13 @@ function suisLePlan(plan) {
   let seuil = 0;
   let actif;
   function indique() {
-    let choix = sections.findLast(entree => entree.haut <= scrollY + seuil);
-    // Deux rubriques côte à côte peuvent commencer à la même hauteur.
-    if (choix && location.hash) {
-      choix = sections.find(entree => entree.haut === choix.haut && entree.lien.hash === location.hash) || choix;
-    }
+    const ligne = scrollY + seuil;
+    const passees = sections.filter(entree => entree.haut <= ligne);
+    const haut = Math.max(...passees.map(entree => entree.haut));
+    let choix = passees.find(entree => entree.haut === haut);
+    // Des rubriques côte à côte sont lues en même temps : celle que la personne a choisie l'emporte.
+    const voulue = passees.find(entree => entree.lien.hash === location.hash);
+    if (voulue?.bas > ligne && !voulue.section.contains(choix.section)) choix = voulue;
     if (choix === actif) return;
     actif?.lien.removeAttribute('aria-current');
     actif = choix;
@@ -133,7 +141,9 @@ function suisLePlan(plan) {
   function mesure() {
     seuil = Math.max(innerHeight / 4, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 1;
     for (const entree of sections) {
-      entree.haut = entree.section.getClientRects().length ? entree.section.getBoundingClientRect().top + scrollY : Infinity;
+      const { top, bottom } = entree.section.getBoundingClientRect();
+      entree.haut = entree.section.getClientRects().length ? top + scrollY : Infinity;
+      entree.bas = bottom + scrollY;
     }
     indique();
   }

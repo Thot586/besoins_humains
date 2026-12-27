@@ -40,8 +40,8 @@ situation fictive déclinée en trois phrases, dans l’ordre des questions. Mod
 Le générateur vérifie la présence d’un exemple par question.
 
 La barre du haut commence par l'accueil (maison), puis le retour sur les autres pages (`vendor/socle/naviguer.css` et
-`naviguer.js`). Une page anglaise a l'accueil anglais. Le thème reste dans la barre. Le plan mène aux passages de la
-page et aux autres rubriques. Les notes et définitions utilisent la fenêtre de lecture du socle 0.13.0.
+`naviguer.js`). Une page anglaise a l'accueil anglais. « Menu » mène aux passages de la page et aux autres rubriques. Au
+téléphone, il porte aussi la langue et le thème. Les notes et définitions utilisent la fenêtre de lecture du socle 0.13.0.
 
 [Retrouver les 25 changements et les parcours à vérifier](docs/lecture-mobile.md).
 
