@@ -21,7 +21,7 @@ Auteur : **Dr FENOHASINA T.J. Felicien**, psychiatre.
 | La liste des sources | `src/sources_fr.html`, `src/sources_en.html` |
 | La mise en page | `scripts/build.py` |
 | Le style | `assets/styles.css`, après le socle commun `vendor/socle/` (copie vérifiée : ne pas la modifier ici) |
-| Le thème, les définitions, l'impression | `assets/main.js` |
+| Le thème, la carte, l’exercice, la recherche et l’impression | `assets/main.js` |
 | Les images | `assets/images/` |
 
 Les pages HTML et `sitemap.xml` sont fabriqués : ne les modifiez pas à la main.
@@ -35,8 +35,15 @@ Dans un texte, `[[id]]` pose un appel de note vers la source `id`. `<em>(par ex.
 `<abbr title="définition">mot</abbr>` ajoute une définition qui s'ouvre au clic, au doigt ou au clavier. Sa tête porte
 le mot et « Fermer ».
 
+Pour « Faire le point », le champ `textes.comprendre.point.exemples` associe à chaque besoin une même
+situation fictive déclinée en trois phrases, dans l’ordre des questions. Modifier les deux langues ensemble.
+Le générateur vérifie la présence d’un exemple par question.
+
 La barre du haut commence par l'accueil (maison), puis le retour sur les autres pages (`vendor/socle/naviguer.css` et
-`naviguer.js`). Une page anglaise a l'accueil anglais. Sous 344 px de large, le thème passe en bas de page.
+`naviguer.js`). Une page anglaise a l'accueil anglais. « Menu » mène aux passages de la page et aux autres rubriques. Au
+téléphone, il porte aussi la langue et le thème. Les notes et définitions utilisent la fenêtre de lecture du socle 0.13.0.
+
+[Retrouver les 25 changements et les parcours à vérifier](docs/lecture-mobile.md).
 
 ## Les images
 
@@ -46,7 +53,7 @@ Chaque besoin a une pièce, nommée dans le champ `image` du JSON, en 2 fichiers
 - `<image>-detoure-480.webp` (480 px).
 
 `neuf-besoins.webp` est l'image de l'accueil, `neuf-besoins-vertical.webp` la même en hauteur pour le téléphone. `src/contenu/zones.json` dit où
-est chaque objet : un clic ouvre sa page. Les 9 noms sont toujours posés sur l'image ; leur place est réglée à la main dans `NOMS`, au début de
+est chaque objet : un clic ouvre sa page. Les 9 noms se posent sur l’image quand il y a assez de place ; leur place est réglée à la main dans `NOMS`, au début de
 `scripts/build.py`. Dans une fenêtre basse, les 9 noms forment une grille avec les petites images. `python3 scripts/images.py ../fenohasina-pieces`
 refait les images et les zones.
 Le texte de remplacement de chaque pièce est dans le champ `alt_image`.

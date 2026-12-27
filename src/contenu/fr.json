@@ -17,8 +17,7 @@
     "accueil": {
       "titre": "Les 9 besoins humains",
       "chapo": "Manger, aimer, comprendre, choisir. L'économiste Manfred Max-Neef a décrit 9 besoins, partagés par tous.[[maxneef1991]] Ce guide aide à voir ce qui vous nourrit et ce qui vous manque.",
-      "question": "Quel besoin vous parle ?",
-      "bouton2": "Comprendre l'idée",
+      "question": "Choisissez un objet ou son nom.",
       "alt_image": "9 objets posés sur 9 socles reliés entre eux : un repas, un parapluie, un transat, une lettre, une table ronde, un miroir, un livre, un chevalet, une cage ouverte.",
       "idees_titre": "3 idées pour commencer",
       "idees": [
@@ -35,9 +34,9 @@
           "Un jeu éducatif, par exemple : on se détend, on comprend, on invente.[[maxneef1992]]"
         ]
       ],
-      "liste_titre": "Quel besoin vous parle ?",
-      "liste_chapo": "Sous chaque besoin, une phrase qu'on se dit parfois quand il manque. Si elle vous parle, ouvrez la page.",
-      "liste_note": "Les 3 groupes sont un choix de ce guide, pour s'y retrouver."
+      "liste_titre": "Quelle phrase vous ressemble ?",
+      "liste_chapo": "Choisissez un groupe ou parcourez les 9 phrases. Chacune ouvre une fiche.",
+      "liste_note": "Les groupes vous aident à chercher. Vous pouvez commencer par celui que vous voulez."
     },
     "groupes": {
       "corps": [
@@ -182,6 +181,53 @@
           "Qu'est-ce qui fait illusion ?",
           "Quel petit pas cette semaine ?"
         ],
+        "exemples": {
+          "subsistance": [
+            "Quand je travaille tard, j’emporte un repas.",
+            "Je grignote devant mon écran à midi. À 15 heures, j’ai encore faim.",
+            "Ce soir, je mets une part du dîner de côté pour demain."
+          ],
+          "protection": [
+            "Quand je rentre tard, je sais comment revenir chez moi.",
+            "Je compte sur le dernier bus, sans savoir quoi faire si je le manque.",
+            "Je repère un deuxième trajet possible."
+          ],
+          "loisir": [
+            "Le dimanche, je joue de la guitare pour le plaisir.",
+            "Je transforme chaque pause en séance d’entraînement. Je finis par redouter le dimanche.",
+            "Je rejoue un morceau que j’aime, à mon rythme."
+          ],
+          "affection": [
+            "Avec mon frère, je peux raconter ma journée et écouter la sienne.",
+            "Je réagis à toutes ses photos, mais nos conversations me manquent.",
+            "Je lui propose un moment pour nous appeler."
+          ],
+          "participation": [
+            "Au jardin partagé, je donne mon avis sur les prochaines plantations.",
+            "Je reçois tous les comptes rendus, mais je ne sais pas comment proposer une idée.",
+            "Je demande comment ajouter un sujet à la prochaine réunion."
+          ],
+          "identite": [
+            "J’aime réparer les objets. Prendre soin de ce qui dure compte pour moi.",
+            "J’achète le même modèle que mes amis alors que je tiens à l’ancien.",
+            "Avant de remplacer ma lampe, je regarde si je peux la faire réparer."
+          ],
+          "comprehension": [
+            "Après une lecture, j’explique l’idée à un ami avec mes mots.",
+            "J’accumule des articles sur le sujet. J’ai encore du mal à donner un exemple.",
+            "Je reprends un article et je cherche une situation où l’idée s’applique."
+          ],
+          "creation": [
+            "J’invente des recettes avec ce que j’ai sous la main.",
+            "J’enregistre des dizaines de recettes, mais je n’essaie jamais mes idées.",
+            "Je change un ingrédient dans un plat que je connais bien."
+          ],
+          "liberte": [
+            "Je choisis comment passer ma soirée.",
+            "Je refuse chaque invitation par habitude, même quand j’ai envie de sortir.",
+            "À la prochaine invitation, je prends le temps de réfléchir avant de répondre."
+          ]
+        },
         "bouton": "Imprimer la grille",
         "colonne": "Besoin"
       },
@@ -191,9 +237,59 @@
       }
     },
     "sources": {
-      "titre": "Sources et méthode"
+      "titre": "Sources et méthode",
+      "types": { "ma": "Synthèse", "rct": "Essai", "obs": "Observation", "th": "Théorie" }
     },
-    "securite": "Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24h/24, gratuit). Danger immédiat&nbsp;: <strong>15</strong> ou <strong>112</strong>."
+    "securite": "Ce guide est une boussole, pas un diagnostic. Si vous traversez une période difficile, parlez-en à un professionnel. En France&nbsp;: <strong>3114</strong> (prévention du suicide, 24h/24, gratuit). Danger immédiat&nbsp;: <strong>15</strong> ou <strong>112</strong>.",
+    "lecture": {
+      "phrases": "Ressenti",
+      "principal": "Navigation principale",
+      "pied": "Liens de pied de page",
+      "menu": "Menu",
+      "plan": "Plan",
+      "info": "À quoi sert ce menu ?",
+      "explication": "Choisissez un passage de la page ou ouvrez une autre rubrique du guide.",
+      "situation": "Partir de mon ressenti",
+      "carte": "Les 9 objets",
+      "aide": "Trouver de l’aide",
+      "groupe": "Voir les 3 besoins du groupe « {} »",
+      "signes": "Voir les signes",
+      "pas": "Un premier pas",
+      "plus": {
+        "apporte": "Deux autres effets",
+        "signes": "Deux autres signes possibles",
+        "nourrit": "Deux autres pistes",
+        "trompe": "Deux autres exemples"
+      },
+      "courts": [
+        "Apports",
+        "Signes",
+        "Premier pas",
+        "Pistes",
+        "Illusions",
+        "Liens",
+        "Sources"
+      ],
+      "retour": "Retour au plan",
+      "appel": "Retour au passage {} de la source {}",
+      "comparer": "Comparer les 5 réponses",
+      "choix": "Choisissez un besoin",
+      "ouvrir": "Voir la fiche",
+      "etape": "Question {} sur 3",
+      "suite": "Question suivante",
+      "avant": "Précédente",
+      "fin": "Changer de besoin",
+      "rien": "Pensez à votre réponse. Il n’y a rien à écrire.",
+      "exemple": "Voir un exemple",
+      "sommaire": "Les 6 rubriques",
+      "haut": "Début",
+      "rubrique": "Dans le guide",
+      "chercher": "Auteur, année ou thème",
+      "liste": "Résultats",
+      "aucun": "Aucune source trouvée. Essayez un nom ou une année.",
+      "effacer": "Effacer",
+      "ancrage": "Quand je défile, s’arrêter sur les titres"
+    }
   },
   "besoins": {
     "subsistance": {

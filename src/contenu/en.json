@@ -17,8 +17,7 @@
     "accueil": {
       "titre": "The 9 human needs",
       "chapo": "Eating, loving, understanding, choosing. The economist Manfred Max-Neef described 9 needs, shared by everyone.[[maxneef1991]] This guide helps you see what nourishes you and what you lack.",
-      "question": "Which need speaks to you?",
-      "bouton2": "Understand the idea",
+      "question": "Choose an object or its name.",
       "alt_image": "9 objects on 9 linked bases: a meal, an umbrella, a deckchair, a letter, a round table, a mirror, a book, an easel, an open cage.",
       "idees_titre": "3 ideas to start",
       "idees": [
@@ -35,9 +34,9 @@
           "An educational game, for example: you relax, you understand, you invent.[[maxneef1992]]"
         ]
       ],
-      "liste_titre": "Which need speaks to you?",
-      "liste_chapo": "Under each need, a sentence people sometimes tell themselves when it is missing. If it speaks to you, open the page.",
-      "liste_note": "The 3 groups are this guide's own choice, to help you find your way."
+      "liste_titre": "Which words sound like you?",
+      "liste_chapo": "Choose a group or browse all 9 statements. Each opens a guide.",
+      "liste_note": "The groups help you find your way. Start with any of them."
     },
     "groupes": {
       "corps": [
@@ -182,6 +181,53 @@
           "What only seems to help?",
           "What small step this week?"
         ],
+        "exemples": {
+          "subsistance": [
+            "When I work late, I bring a meal with me.",
+            "I snack at my screen at lunchtime. By 3 pm I’m hungry again.",
+            "Tonight I’ll set aside some dinner for tomorrow."
+          ],
+          "protection": [
+            "When I stay out late, I know how to get home.",
+            "I count on the last bus, with no idea what to do if I miss it.",
+            "I’ll find a second way home."
+          ],
+          "loisir": [
+            "On Sundays I play guitar for fun.",
+            "I turn every break into a practice session. I start to dread Sundays.",
+            "I’ll play a song I love at my own pace."
+          ],
+          "affection": [
+            "My brother and I tell each other about our day.",
+            "I react to all his photos, but I miss our conversations.",
+            "I’ll suggest a time for a call."
+          ],
+          "participation": [
+            "At the community garden, I have a say in what we plant next.",
+            "I get all the minutes but have no idea how to suggest something.",
+            "I’ll ask how to put an idea on the agenda for the next meeting."
+          ],
+          "identite": [
+            "I enjoy fixing things. Looking after what lasts matters to me.",
+            "I buy the same model as my friends even though I’m fond of my old one.",
+            "Before replacing my lamp, I’ll see if I can get it repaired."
+          ],
+          "comprehension": [
+            "After reading, I explain the idea to a friend in my own words.",
+            "I collect articles on the subject. I still struggle to give an example.",
+            "I’ll go back to one article and think of a situation where the idea applies."
+          ],
+          "creation": [
+            "I invent recipes with what I have on hand.",
+            "I save dozens of recipes but never try out my ideas.",
+            "I’ll change one ingredient in a dish I know well."
+          ],
+          "liberte": [
+            "I choose how to spend my evenings.",
+            "I turn down every invitation out of habit, even when I feel like going out.",
+            "Next time somebody invites me, I’ll take a moment to think before I answer."
+          ]
+        },
         "bouton": "Print the grid",
         "colonne": "Need"
       },
@@ -191,9 +237,59 @@
       }
     },
     "sources": {
-      "titre": "Sources and method"
+      "titre": "Sources and method",
+      "types": { "ma": "Review", "rct": "Trial", "obs": "Observation", "th": "Theory" }
     },
-    "securite": "This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe)."
+    "securite": "This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe).",
+    "lecture": {
+      "phrases": "Feelings",
+      "principal": "Main navigation",
+      "pied": "Footer links",
+      "menu": "Menu",
+      "plan": "Contents",
+      "info": "What is this menu for?",
+      "explication": "Choose a section of this page or visit another part of the guide.",
+      "situation": "Start with how I feel",
+      "carte": "The 9 objects",
+      "aide": "Find help",
+      "groupe": "See the 3 needs in “{}”",
+      "signes": "See the signs",
+      "pas": "A first step",
+      "plus": {
+        "apporte": "Two more effects",
+        "signes": "Two more possible signs",
+        "nourrit": "Two more ideas",
+        "trompe": "Two more examples"
+      },
+      "courts": [
+        "Benefits",
+        "Signs",
+        "First step",
+        "Ideas",
+        "Pitfalls",
+        "Links",
+        "Sources"
+      ],
+      "retour": "Back to contents",
+      "appel": "Back to passage {} for source {}",
+      "comparer": "Compare the 5 answers",
+      "choix": "Choose a need",
+      "ouvrir": "View this need",
+      "etape": "Question {} of 3",
+      "suite": "Next question",
+      "avant": "Previous",
+      "fin": "Change need",
+      "rien": "Think about your answer. There is nothing to type.",
+      "exemple": "Show an example",
+      "sommaire": "All 6 sections",
+      "haut": "Start",
+      "rubrique": "In this guide",
+      "chercher": "Author, year or topic",
+      "liste": "Results",
+      "aucun": "No references found. Try a name or year.",
+      "effacer": "Clear",
+      "ancrage": "When I scroll, stop at the headings"
+    }
   },
   "besoins": {
     "subsistance": {
