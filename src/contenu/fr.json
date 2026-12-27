@@ -240,7 +240,8 @@
       "chercher": "Auteur, année ou thème",
       "liste": "Résultats",
       "aucun": "Aucune source trouvée. Essayez un nom ou une année.",
-      "effacer": "Effacer"
+      "effacer": "Effacer",
+      "ancrage": "Caler le défilement sur les titres"
     }
   },
   "besoins": {

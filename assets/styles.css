@@ -639,3 +639,9 @@ li a[href^='http'] { display: inline-block; min-width: 2.75rem; padding-block: 0
   .find { display: none; }
   .method[hidden], .refs[hidden], .refs li[hidden] { display: block !important; }
 }
+
+.snap { margin-top: 1rem; }
+@media (prefers-reduced-motion: reduce), (max-height: 29.99rem) {
+  .snap { display: none; }
+}
+:root[data-barre='libre'] .snap { display: none; }

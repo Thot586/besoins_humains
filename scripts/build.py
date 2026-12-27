@@ -134,7 +134,7 @@ class Page:
                 f'{icon("up")}{i if len(anchors) > 1 else ""}</a>' for i, anchor in enumerate(anchors, 1))
             items.append(f'<li id="{source}"><p id="ref-{number}">{self.rich(self.d["sources"][source])}</p>'
                          f'<div>{backs}</div></li>')
-        return (f'<section class="footnotes" id="sources" aria-labelledby="h-sources">\n'
+        return (f'<section data-ancre class="footnotes" id="sources" aria-labelledby="h-sources">\n'
                 f'{self.heading("sources", self.t["besoin"]["sources"])}\n<ol>\n' + '\n'.join(items) + '\n</ol>\n</section>')
 
     def heading(self, ident, title, level=2, medal=False):
@@ -194,6 +194,9 @@ def shell(p, title, description, body, kind):
                 f'lang="{other}" hreflang="{other}" aria-label="{p.l["other"]}">{other.upper()}</a>')
     label = p.d['besoins'][p.key]['nom'] if kind == 'need' else ui['menu']
     plan = ''.join(f'<a href="#{section}" data-court="{plain(short)}">{name}</a>' for section, name, short in p.entries)
+    snap = '' if kind == 'sources' else (
+        '<div class="snap"><input type="checkbox" id="ancrage" checked>'
+        f'<label class="lx-choix" for="ancrage"><span class="lx-clou" aria-hidden="true"></span>{ui["ancrage"]}</label></div>')
     close = f'<button type="button" class="lx-touche lx-touche--petite fenetre-fermer">{p.l["close"]}</button>'
     return f'''<!DOCTYPE html>
 <html lang="{p.lang}">
@@ -236,6 +239,7 @@ def shell(p, title, description, body, kind):
 <p class="fenetre-dit" hidden id="a-propos">{ui['explication']}</p>
 <nav data-plan aria-label="{t['besoin']['dans_page']}">{plan}<a href="#aide">{ui['aide']}</a></nav>
 <nav class="more" aria-label="{ui['rubrique']}">{menu('home', nav['accueil'])}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}{language}</nav>
+{snap}
 </dialog>
 <dialog id="explication" class="fenetre-lecture lx-carte" aria-labelledby="titre-note">
 <div class="fenetre-tete"><h2 id="titre-note"></h2>{close}</div>
@@ -317,10 +321,10 @@ def home(p):
 <span class="lx-niche">{p.picture(b['image'], '', '(min-width: 44em) 22rem, (min-width: 30em) 12rem, 42vw')}</span>
 <h4>{b['nom']}</h4><div><p class="sub">{p.rich(b['sous_titre'])}</p><p class="quote" id="phrase-{k}">{quote[0]}{p.rich(b['signe_court'])}{quote[1]}</p></div>
 </a></li>''' for k, b in needs.items() if b['groupe'] == g)
-        groups.append(f'<section class="group g-{g}" id="{g}" aria-labelledby="h-{g}">\n'
+        groups.append(f'<section data-ancre class="group g-{g}" id="{g}" aria-labelledby="h-{g}">\n'
                       f'<header><h3 id="h-{g}">{name}</h3><p>{p.rich(about)}</p></header>\n<ul class="cards">{cards}\n</ul>\n</section>')
     body = f'''<div class="wrap">
-<section class="ec-premier accueil" data-serre="3" data-ec-repli="3" aria-labelledby="h-accueil">
+<section data-ancre class="ec-premier accueil" data-serre="3" data-ec-repli="3" aria-labelledby="h-accueil">
 <div class="accueil-titre">
 <h1 id="h-accueil">{a['titre']}</h1>
 <p class="question">{p.rich(a['question'])}</p>
@@ -334,14 +338,14 @@ def home(p):
 {p.help()}
 </div>
 </section>
-<section class="needs" id="besoins" aria-labelledby="h-needs">
+<section data-ancre class="needs" id="besoins" aria-labelledby="h-needs">
 <h2 id="h-needs">{p.rich(a['liste_titre'])}</h2>
 <p class="intro">{p.rich(a['liste_chapo'])}</p>
 <nav class="groups" aria-label="{a['liste_titre']}">{choices}</nav>
 <p class="group-note">{p.rich(a['liste_note'])}</p>
 {chr(10).join(groups)}
 </section>
-<section class="ideas" id="ideas" aria-labelledby="h-ideas">
+<section data-ancre class="ideas" id="ideas" aria-labelledby="h-ideas">
 <h2 id="h-ideas">{a['idees_titre']}</h2>
 <p class="intro">{intro}</p>
 <ol>{ideas}</ol>
@@ -358,7 +362,7 @@ def need(p):
     ui = p.ui
     sections = ['apporte', 'signes', 'premier_pas', 'nourrit', 'trompe', 'liens', 'sources']
     p.entries = [('fiche', b['nom'], ui['haut'])] + [(k, u[k], s) for k, s in zip(sections, ui['courts'])]
-    head = f'''<header class="need-head" id="fiche">
+    head = f'''<header data-ancre class="need-head" id="fiche">
 <div>
 <h1>{b['nom']}</h1>
 <p class="sub">{p.rich(b['sous_titre'])}</p>
@@ -376,12 +380,12 @@ def need(p):
     def listing(key, note=None):
         items = [f'<li>{p.rich(x)}</li>' for x in b[key]]
         extra = f'\n<p class="aside lx-creux">{p.rich(u[note])}</p>' if note else ''
-        return (f'<section class="part lx-carte {key}" id="{key}" aria-labelledby="h-{key}">\n{p.heading(key, u[key])}\n'
+        return (f'<section data-ancre class="part lx-carte {key}" id="{key}" aria-labelledby="h-{key}">\n{p.heading(key, u[key])}\n'
                 f'<ul>{"".join(items[:2])}</ul>{extra}\n'
                 f'<details><summary>{ui["plus"][key]}</summary><ul>{"".join(items[2:])}</ul></details>\n</section>')
 
     parts = [listing('apporte'), listing('signes', 'signes_note'),
-             f'<section class="step lx-carte lx-carte--grande" id="premier_pas" aria-labelledby="h-premier_pas">\n'
+             f'<section data-ancre class="step lx-carte lx-carte--grande" id="premier_pas" aria-labelledby="h-premier_pas">\n'
              f'{p.heading("premier_pas", u["premier_pas"], medal=True)}\n<p>{p.rich(b["premier_pas"])}</p>\n</section>',
              listing('nourrit'), listing('trompe', 'trompe_note')]
     links = ''.join(
@@ -389,7 +393,7 @@ def need(p):
         f'<span class="lx-niche lx-niche--petite">{p.picture(needs[x["vers"]]["image"], "", "7rem")}</span>'
         f'<span><strong>{needs[x["vers"]]["nom"]}</strong> <span>{p.rich(x["raison"])}</span></span></a></li>'
         for x in b['liens'])
-    parts.append(f'<section class="part together" id="liens" aria-labelledby="h-liens">\n'
+    parts.append(f'<section data-ancre class="part together" id="liens" aria-labelledby="h-liens">\n'
                  f'{p.heading("liens", u["liens"])}\n<ul>{links}</ul>\n</section>')
 
     keys = list(needs)
@@ -421,7 +425,7 @@ def understand(p):
                 f'stroke-linecap="round" aria-hidden="true">{shapes[kind]}</svg>')
 
     def part(x):
-        return (f'<section class="text" id="{x["id"]}" aria-labelledby="h-{x["id"]}">\n<h2 id="h-{x["id"]}">{x["titre"]}</h2>\n'
+        return (f'<section data-ancre class="text" id="{x["id"]}" aria-labelledby="h-{x["id"]}">\n<h2 id="h-{x["id"]}">{x["titre"]}</h2>\n'
                 + ''.join(f'<p>{p.rich(t)}</p>' for t in x['texte']) + '\n</section>')
 
     first, second, third = c['parties']
@@ -467,7 +471,7 @@ def understand(p):
         options.append(f'<option value="{p.link(k)}" {attrs}>{b["nom"]}</option>')
     questions = ''.join(f'<li aria-label="{ui["etape"].format(n)}"><span class="lx-medaillon" aria-hidden="true">{n}</span><span>{p.rich(q)}</span></li>'
                         for n, q in enumerate(point['questions'], 1))
-    check = f'''<section class="check lx-carte lx-carte--grande" id="point" aria-labelledby="h-point">
+    check = f'''<section data-ancre class="check lx-carte lx-carte--grande" id="point" aria-labelledby="h-point">
 <h2 id="h-point">{point['titre']}</h2>
 <p>{p.rich(point['texte'])}</p>
 <div class="exercise" hidden>
@@ -486,7 +490,7 @@ def understand(p):
 </div>
 <button type="button" class="lx-touche lx-touche--pleine print-grid">{icon('print')}{point['bouton']}</button>
 </section>'''
-    limits = f'''<section class="text" id="limites" aria-labelledby="h-limites">
+    limits = f'''<section data-ancre class="text" id="limites" aria-labelledby="h-limites">
 <h2 id="h-limites">{c['limites']['titre']}</h2>
 <p>{p.rich(c['limites']['texte'])}</p>
 </section>'''
@@ -499,7 +503,7 @@ def understand(p):
 <p class="sheet-foot">{p.t['site']}, {p.t['auteur']}</p>
 </div>'''
     body = f'''<div class="wrap">
-<header class="page-head">
+<header data-ancre class="page-head">
 <h1>{p.rich(c['titre'])}</h1>
 <div class="shortcuts"><a class="lx-touche lx-touche--pleine" href="#point">{point['titre']}</a>
 <a href="#{third['id']}">{ui['comparer']}</a></div>{p.help()}

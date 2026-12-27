@@ -5,6 +5,16 @@ et trouver un premier pas. Si elle consulte un mot ou une étude, elle reprend l
 La barre mène au plan et à l'accueil. Le retour reprend le contexte précédent ou remonte à la page parente.
 Les textes de fond, leurs réserves et les références restent lisibles en français et en anglais.
 
+## Défilement par étapes
+
+Sur l'accueil, les fiches et Comprendre, un geste qui finit près d'un titre cale la section sous la barre.
+Le navigateur choisit la distance d'accroche. Un grand geste peut passer plusieurs étapes. Au milieu d'une longue
+section, on reste libre de lire. Les références détaillées sur la page Sources défilent librement.
+
+Pour changer cette préférence, ouvrir le plan et utiliser « Caler le défilement sur les titres ». Le réglage est
+gardé dans ce navigateur, comme le thème. L'accroche est suspendue si les mouvements sont réduits ou si l'écran
+est trop bas. Vérifier la distance ressentie sur les appareils réels.
+
 ## Les 25 points de l'audit
 
 | N° | Changement à vérifier |

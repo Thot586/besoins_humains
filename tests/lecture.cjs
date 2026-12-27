@@ -197,6 +197,29 @@ async function tester(browser) {
   await el('.theme').tap();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
   await page.keyboard.press('Tab');
+  await ouvrir('besoins/protection.html');
+  const mode = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
+  assert.match(await mode(), /^y/);
+  const positionTitre = await el('#signes').evaluate(section => {
+    const marge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    scrollTo(0, section.getBoundingClientRect().top + scrollY - marge - 36);
+    return section.getBoundingClientRect().top - marge;
+  });
+  assert(Math.abs(positionTitre) < 2);
+  await el('.plan').tap();
+  await el('label[for=ancrage]').tap();
+  assert.equal(await mode(), 'none');
+  await ouvrir('index.html');
+  assert.equal(await mode(), 'none');
+  await el('.plan').tap();
+  await el('label[for=ancrage]').tap();
+  await page.keyboard.press('Escape');
+  assert.match(await mode(), /^y/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await mode(), 'none');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await ouvrir('references.html');
+  assert.equal(await mode(), 'none');
   assert.deepEqual(erreurs, []);
   console.log('Navigation, agrandissement du texte, orientation et exercice vérifiés.');
 }

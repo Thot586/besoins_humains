@@ -240,7 +240,8 @@
       "chercher": "Author, year or topic",
       "liste": "Results",
       "aucun": "No references found. Try a name or year.",
-      "effacer": "Clear"
+      "effacer": "Clear",
+      "ancrage": "Snap to nearby headings"
     }
   },
   "besoins": {

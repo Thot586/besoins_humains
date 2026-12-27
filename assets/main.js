@@ -142,3 +142,20 @@ if (search) {
   addEventListener('pageshow', filter);
   filter();
 }
+
+// Préférence de lecture, comme le thème. Le navigateur décide seul si le titre est assez proche.
+const snap = document.getElementById('ancrage');
+if (snap) {
+  function syncSnap() {
+    let mode = root.dataset.ancrage || 'souple';
+    try { mode = localStorage.getItem('ancrage') || mode; } catch {}
+    root.dataset.ancrage = mode;
+    snap.checked = root.dataset.ancrage === 'souple';
+  }
+  syncSnap();
+  addEventListener('pageshow', syncSnap);
+  snap.addEventListener('change', () => {
+    root.dataset.ancrage = snap.checked ? 'souple' : 'libre';
+    try { localStorage.setItem('ancrage', root.dataset.ancrage); } catch {}
+  });
+}
