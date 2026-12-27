@@ -20,16 +20,19 @@ ROUTES = {
     'sources': {'fr': 'references.html', 'en': 'en/references.html'},
     **{k: {l: DATA[l]['besoins'][k]['page'] for l in LANGS} for k in DATA['fr']['besoins']},
 }
-# Les seuls textes écrits ici : des noms lus par les lecteurs d'écran, et 1 description reprise.
+# Les seuls textes écrits ici : les gestes de navigation, des noms lus par les lecteurs d'écran, et 1 description reprise.
 LABELS = {
     'fr': {'source': 'Source', 'back': 'Retour au texte', 'site_nav': 'Menu du guide', 'other': 'EN, English',
+           'home': 'Accueil', 'previous': 'Retour', 'close': 'Fermer',
            'sources_desc': 'Références et méthodologie du guide sur les besoins humains fondamentaux.'},
     'en': {'source': 'Source', 'back': 'Back to the text', 'site_nav': 'Guide menu', 'other': 'FR, Français',
+           'home': 'Home', 'previous': 'Back', 'close': 'Close',
            'sources_desc': 'References and methodology of the guide on fundamental human needs.'},
 }
 
 # Le socle d'abord (copie vérifiée dans vendor/socle), la feuille du site ensuite.
-STYLES = [f'vendor/socle/{name}.css' for name in ('polices/polices', 'jetons', 'base', 'luxe', 'luxe-nuit', 'barre')]
+STYLES = [f'vendor/socle/{name}.css'
+          for name in ('polices/polices', 'jetons', 'base', 'luxe', 'luxe-nuit', 'barre', 'naviguer')]
 STYLES.append('assets/styles.css')
 
 # Où poser chaque nom sur la grande image : son centre, en % de l'image large puis de l'image en hauteur. Réglé à l'œil,
@@ -108,8 +111,13 @@ class Page:
     def _term(self, m):
         self.defs += 1
         i = f'def-{self.defs}'
+        # La définition est une fenêtre : sa tête porte le mot et « Fermer ».
+        word = re.sub(r'<[^>]+>', '', m[2]).strip('()')
+        head = (f'<span class="fenetre-tete"><strong id="{i}-mot">{word}</strong><button type="button" '
+                f'class="lx-touche lx-touche--petite fenetre-fermer" popovertarget="{i}" popovertargetaction="hide">'
+                f'{self.l["close"]}</button></span>')
         return (f'<button type="button" class="term" popovertarget="{i}">{m[2]}</button>'
-                f'<span class="def lx-carte" id="{i}" popover>{m[1]}</span>')
+                f'<span class="def lx-carte" id="{i}" popover role="dialog" aria-labelledby="{i}-mot">{head}{m[1]}</span>')
 
     def _note(self, m):
         anchors = self.notes.setdefault(m[1], [])
@@ -161,12 +169,21 @@ def shell(p, title, description, body, kind):
     sheets = STYLES[:-1] + (['vendor/socle/ecran.css'] if home_only else []) + STYLES[-1:]
     styles = '\n'.join(f'<link rel="stylesheet" href="{p.url(path)}">' for path in sheets)
     modules = ''.join(f'\n<script type="module" src="{p.url(f"vendor/socle/{name}.js")}"></script>'
-                      for name in ('barre', *(['ecran'] if home_only else [])))
+                      for name in ('barre', 'naviguer', *(['ecran'] if home_only else [])))
     author, role = t['auteur'].replace('T.J. ', 'T.J.' + chr(160)).rsplit(', ', 1)
     footer_links = ''.join(f'<li>{menu(k, nav[n])}</li>' for k, n in
                            (('home', 'accueil'), ('understand', 'comprendre'), ('sources', 'sources')))
     groups = {k: b['groupe'] for k, b in p.d['besoins'].items()}
     home_current = ' aria-current="page"' if p.key == 'home' else ''
+    # La maison et la flèche : la page parente est l'accueil de la langue. Depuis une page anglaise, data-site garde le
+    # retour vers la page française d'où l'on vient.
+    gestures = (f'<a class="barre-accueil lx-touche lx-touche--petite" href="{p.link("home")}"{home_current}>'
+                f'<span>{p.l["home"]}</span></a>')
+    if p.key != 'home':
+        root = p.url('.') + '/'
+        site = f' data-site="{root}"' if p.lang != 'fr' else ''
+        gestures += (f'\n<a class="barre-retour lx-touche lx-touche--petite" href="{p.link("home")}"{site}>'
+                     f'<span>{p.l["previous"]}</span></a>')
     safety = re.sub(r'<strong>(\d+)</strong>', r'<a class="call" href="tel:\1"><strong>\1</strong></a>', p.rich(t['securite']))
     return f'''<!DOCTYPE html>
 <html lang="{p.lang}">
@@ -190,10 +207,11 @@ def shell(p, title, description, body, kind):
 <a class="skip lx-touche lx-touche--petite" href="#main">{nav['contenu']}</a>
 <header class="top barre-fixe">
 <div class="wrap">
-<a class="brand" href="{p.link('home')}"{home_current} aria-label="{t['site']}">{brand_mark(list(groups), groups)}<span>{t['site']}</span></a>
-<nav class="menu" aria-label="{p.l['site_nav']}">{menu('home', p.rich(nav['accueil']))}{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}</nav>
+{gestures}
+<p class="brand">{brand_mark(list(groups), groups)}<span>{t['site']}</span></p>
+<nav class="menu" aria-label="{p.l['site_nav']}">{menu('understand', nav['comprendre'])}{menu('sources', nav['sources'])}</nav>
 <nav class="lang" aria-label="{nav['langue']}"><a class="lx-touche lx-touche--petite" href="{p.url(ROUTES[p.key][other])}" lang="{other}" hreflang="{other}" aria-label="{p.l['other']}">{other.upper()}</a></nav>
-<button class="theme lx-touche lx-touche--petite" type="button" aria-label="{nav['theme']}">{icon('moon', 'icon moon')}{icon('sun', 'icon sun')}</button>
+<button class="theme theme-barre lx-touche lx-touche--petite" type="button" aria-label="{nav['theme']}">{icon('moon', 'icon moon')}{icon('sun', 'icon sun')}</button>
 </div>
 </header>
 <main id="main">
@@ -202,7 +220,7 @@ def shell(p, title, description, body, kind):
 </main>
 <footer class="lx-bande lx-bande--bas lx-pied">
 <p><strong>{author}</strong><span>{role}</span></p>
-<nav aria-label="{p.l['site_nav']}"><ul>{footer_links}<li><button type="button" class="print">{nav['imprimer']}</button></li></ul></nav>
+<nav aria-label="{p.l['site_nav']}"><ul>{footer_links}<li class="pied-theme"><button type="button" class="theme">{nav['theme']}</button></li><li><button type="button" class="print">{nav['imprimer']}</button></li></ul></nav>
 </footer>
 </body>
 </html>

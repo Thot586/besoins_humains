@@ -2,10 +2,13 @@ const root = document.documentElement;
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => (root.dataset.theme ?? (darkQuery.matches ? 'dark' : 'light')) === 'dark';
 
-document.querySelector('.theme').addEventListener('click', () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-});
+// La touche est dans la barre. Sur un écran très étroit, elle est en bas de page.
+for (const button of document.querySelectorAll('.theme')) {
+  button.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  });
+}
 
 for (const button of document.querySelectorAll('.print')) button.addEventListener('click', () => print());
 
