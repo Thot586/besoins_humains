@@ -63,20 +63,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :is(#lx, .luxe) .skip { position: absolute; left: 0.75rem; top: -7rem; z-index: calc(var(--barre-rang) + 1); }
 :is(#lx, .luxe) .skip:focus { top: 0.875rem; }
 
-/* La barre fixe : une rangée de 56 px, dès 320 px. Fond opaque : le texte passe dessous. */
+/* La barre fixe : une rangée de 56 px, dès 320 px. Fond opaque : le texte passe dessous. La maison et la flèche
+   (naviguer.css) ouvrent la rangée. */
 .top { background: var(--bg); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; min-height: 3.5rem; padding-inline: 0.125rem; }
-.top a, .theme { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; }
-/* Les 2 touches de l'en-tête : étroites, centrées avec leur chant. */
+.top a, .theme-barre { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; }
+/* Les touches de l'en-tête : étroites, centrées avec leur chant. */
 :is(#lx, .luxe) .top .lx-touche { min-width: 2.75rem; margin: 0 1px 4px; padding-inline: 0.25rem; }
-.brand { gap: 0.625rem; color: var(--ink); text-decoration: none; font: 600 var(--text) var(--police-titre); }
-.brand span { display: none; }
+/* Le nom du guide, en texte : la maison mène à l'accueil. Il revient quand la rangée a la place. */
+.brand { display: none; align-items: center; gap: 0.625rem; margin-inline-start: 0.5rem; font: 600 var(--text) var(--police-titre); }
 .mark { width: 2rem; height: 2rem; flex: none; }
 .mark rect { fill: var(--c); }
-/* Un nom long passe sur 2 lignes dans sa cible de 44 px. */
-.menu { display: flex; flex-wrap: wrap; flex: 1 1 0; min-width: min-content; justify-content: space-between; margin-inline: 0.125rem; }
+.menu { display: flex; flex: 1 1 0; min-width: min-content; justify-content: space-evenly; margin-inline: 0.125rem; }
 .menu a, .lang a { color: var(--ink); text-decoration: none; font-size: var(--small); font-weight: 500; line-height: 1.2; text-align: center; }
-.menu a:first-child { inline-size: min-content; }
+.menu a { white-space: nowrap; }
 /* La page ouverte : un trait et un gras, pas la couleur seule. */
 .menu a[aria-current] { color: var(--link); font-weight: 700; box-shadow: inset 0 -3px 0 var(--brass); }
 .theme .sun { display: none; }
@@ -86,28 +86,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   :root:not([data-theme='light']) .theme .sun { display: block; }
   :root:not([data-theme='light']) .theme .moon { display: none; }
 }
-/* Sur téléphone, le signe laisse sa place aux 3 liens. « Les 9 besoins » mène aussi à l'accueil. */
+.pied-theme { display: none; }
 @media (max-width: 29.99em) {
-  .top .brand { display: none; }
   .top .wrap { padding-inline: 0; }
-  .menu { margin-inline: 0.25rem; }
   .menu a { font-weight: 400; }
   :is(#lx, .luxe) .top .lx-touche { margin-inline: 0; }
 }
-/* À 320 px, les lettres se serrent un peu pour laisser un blanc entre les 3 liens. */
-@media (max-width: 21.49em) { .menu a { letter-spacing: -0.02em; } }
-/* Dès qu'il y a la place : chaque lien tient sur une ligne, et les 2 touches se séparent. */
-@media (min-width: 22.5em) {
-  .menu a { white-space: nowrap; }
-  .menu a:first-child { inline-size: auto; }
+/* Sous 344 px, la rangée ne tient pas entière : le thème passe en bas de page. La maison et la flèche restent. */
+@media (max-width: 21.49em) {
+  :is(#lx, .luxe) .top .theme-barre { display: none; }
+  .pied-theme { display: list-item; }
 }
 @media (min-width: 24.25em) {
   .top .wrap { padding-inline: 0.5rem; }
   .menu { margin-inline-end: 0.75rem; }
   .lang { margin-inline-end: 0.25rem; }
-}
-@media (min-width: 30em) {
-  .menu { justify-content: space-evenly; }
 }
 @media (min-width: 40em) {
   .top .wrap { gap: 0 0.5rem; padding-inline: var(--pad); }
@@ -115,7 +108,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .menu a { padding-inline: 0.75rem; }
   .lang { margin-inline: 0.5rem 0; }
 }
-@media (min-width: 60em) { .brand span { display: inline; } }
+/* La maison et la flèche ont leurs mots (naviguer.css). */
+@media (min-width: 60em) {
+  .brand { display: flex; }
+  :is(#lx, .luxe) .top :is(.barre-accueil, .barre-retour) { padding-inline: 0.875rem; }
+}
 
 /* Appels de note, exemples, définitions */
 .note {
@@ -140,6 +137,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   /* Le fond des touches : en sombre, la définition se détache de la carte qu'elle couvre. */
   --lx-fond-carte: var(--lx-fond-ivoire);
 }
+/* La tête d'une définition : le mot, puis « Fermer ». Le texte est court et ne défile pas : la tête ne colle pas, et le
+   fond de la carte reste d'une pièce. */
+.def .fenetre-tete { position: static; padding-block: 0 0.5rem; background: none; font-family: var(--police-titre); }
 
 /* Accueil : le premier écran montre la question et les 9 noms. vendor/socle/ecran.js pose data-serre quand la
    fenêtre est basse. */
@@ -535,6 +535,7 @@ li a[href^='http'] { display: inline-block; min-width: 2.75rem; padding-block: 0
   .kinds tbody tr, .kinds td[role='cell'] { border: 1px solid var(--line); box-shadow: none; }
   .kinds tbody tr { background: none; }
   .def:not(:popover-open), .def { display: inline; position: static; inset: auto; width: auto; max-width: none; padding: 0; border: 0; box-shadow: none; font-size: inherit; }
+  .def .fenetre-tete { display: none; }
   .def::before { content: ' ('; }
   .def::after { content: ')'; }
   .alert { margin-top: 0.75rem; break-inside: avoid; }

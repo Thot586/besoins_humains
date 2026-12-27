@@ -32,7 +32,11 @@ python3 scripts/build.py --check  # sort 1 si une page n'est pas à jour
 ```
 
 Dans un texte, `[[id]]` pose un appel de note vers la source `id`. `<em>(par ex. ...)</em>` met l'exemple à la ligne.
-`<abbr title="définition">mot</abbr>` ajoute une définition qui s'ouvre au clic, au doigt ou au clavier.
+`<abbr title="définition">mot</abbr>` ajoute une définition qui s'ouvre au clic, au doigt ou au clavier. Sa tête porte
+le mot et « Fermer ».
+
+La barre du haut commence par l'accueil (maison), puis le retour sur les autres pages (`vendor/socle/naviguer.css` et
+`naviguer.js`). Une page anglaise a l'accueil anglais. Sous 344 px de large, le thème passe en bas de page.
 
 ## Les images
 
