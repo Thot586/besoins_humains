@@ -1,0 +1,66 @@
+# Lire et choisir sur téléphone
+
+Une personne ouvre l'accueil ou reçoit un lien vers une fiche. Elle peut reconnaître une phrase, choisir un besoin
+et trouver un premier pas. Si elle consulte un mot ou une étude, elle reprend là où elle lisait.
+La barre mène au plan et à l'accueil. Le retour reprend le contexte précédent ou remonte à la page parente.
+Les textes de fond, leurs réserves et les références restent lisibles en français et en anglais.
+
+## Les 25 points de l'audit
+
+| N° | Changement à vérifier |
+| --- | --- |
+| 1 | Chaque appel ouvre sa source sur place. Fermer ramène au bon appel, même pour la deuxième citation du même livre. La bibliographie propose tous les retours. |
+| 2 | Les définitions restent stables. La page derrière la fenêtre ne défile plus. |
+| 3 | Les commandes pour les signes et le premier pas sont en tête des neuf fiches. |
+| 4 | Si les zones des noms se touchent quand le texte grandit, les mêmes liens passent en liste illustrée. |
+| 5 | Les six rubriques de Sources sont accessibles au téléphone. Chaque groupe ramène au plan. Les sigles s'expliquent sur place. La recherche locale accepte auteur, thème et année. |
+| 6 | « Partir de mon ressenti » mène à la suite de l'accueil. « Comprendre l'idée » ouvre la théorie. |
+| 7 | Les situations et les trois groupes passent avant les idées générales. La personne choisit librement son point de départ. |
+| 8 | La consigne sur l'objet et la question sur le ressenti ont deux fonctions distinctes. |
+| 9 | L'image profite de la largeur. L'espace au-dessus et au-dessous laisse la place au chemin par situation. |
+| 10 | Sur téléphone, la vignette accompagne le nom et la phrase repère au lieu d'occuper tout le haut de la fiche. |
+| 11 | La commande du plan signale le passage lu. Le clavier et les lecteurs d'écran disposent aussi du nom de la rubrique courante. |
+| 12 | Deux idées ouvrent chaque liste. Un volet nommé donne les deux compléments. Les réserves restent visibles. |
+| 13 | Les besoins liés, les fiches voisines et la liste des neuf besoins précèdent la bibliographie. |
+| 14 | Le lien du groupe indique son nom et le nombre de fiches. La maison et Retour gardent leurs fonctions respectives. |
+| 15 | Les cinq réponses se comparent d'abord par leur effet. Leurs exemples restent dans le tableau. Sur téléphone, des lignes simples décrivent les effets. |
+| 16 | « Faire le point » propose les trois questions avec des exemples du besoin choisi. Aucune saisie personnelle. La grille papier reste disponible. |
+| 17 | « À propos du guide et aide » rejoint le bloc visible en bas de page. Le plan y mène aussi. |
+| 18 | Les noms longs prennent toute la largeur de la carte de situation. |
+| 19 | Les 94 appels sur les deux versions linguistiques ont des cibles d'au moins 44 × 44 px. |
+| 20 | La fermeture replace le focus et marque brièvement le passage d'origine. |
+| 21 | Les ancres sautent directement au passage voulu. Les notes locales laissent l'historique intact. |
+| 22 | La navigation principale, le plan et les liens de pied de page portent des noms accessibles distincts. |
+| 23 | Chaque nom a son propre rectangle. Le contour de l'objet renvoie au même lien. Vérifier les deux séparément. |
+| 24 | Le thème reste au même endroit dans la barre. La langue reste disponible dans le menu et au pied de la page. |
+| 25 | La composition surveille la hauteur utile, la largeur et la taille du texte. Les mesures sont regroupées. La barre d'adresse réelle reste à vérifier sur appareil. |
+
+## Reproduire les contrôles
+
+Utiliser Node.js avec Playwright et Chromium pour les tests. Le site lui-même ne charge aucune de ces dépendances.
+Depuis la racine du guide, vérifier la génération puis démarrer un serveur local.
+
+```sh
+python3 scripts/build.py --check
+python3 -m http.server 8055 --bind 127.0.0.1
+```
+
+Dans un second terminal, depuis la même racine, avec Playwright installé et son navigateur disponible, lancer
+`node tests/lecture.cjs`. La variable `CHROMIUM` accepte le chemin d'un autre exécutable. Pour un autre port,
+passer l'adresse locale complète, avec la barre finale, en argument.
+
+Les essais parcourent les 24 pages, les appels et les définitions. Ils activent les objets et les liens des deux
+compositions puis vérifient les principaux gabarits en portrait, en paysage et avec un texte agrandi.
+Le programme vérifie les destinations internes. Il ne valide ni le contenu scientifique ni les sites tiers.
+
+## Essai à la main
+
+- Partir de « Je me sens coupable dès que je m'arrête ». Trouver le premier pas de Loisir, puis revenir à la phrase.
+- Consulter la deuxième citation de Sonnentag et Fritz. Fermer, relire la phrase et ouvrir le plan.
+- Dans Participation, déplier les autres effets, ouvrir « La réciprocité », faire glisser le doigt et fermer.
+- Dans Sources, atteindre Identité et Liberté, expliquer le sigle d'une étude, chercher « Neff » et effacer la recherche.
+- Essayer une arrivée directe sur une fiche, la rotation, le retour système, la barre d'adresse qui se replie,
+  le texte à 200 %, VoiceOver et TalkBack. Imprimer une fiche repliée puis la grille seule.
+
+Ces contrôles sur téléphone physique et l'observation de lecteurs complètent l'émulation. Noter le temps,
+les appuis accidentels et toute perte de position.

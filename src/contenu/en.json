@@ -17,7 +17,7 @@
     "accueil": {
       "titre": "The 9 human needs",
       "chapo": "Eating, loving, understanding, choosing. The economist Manfred Max-Neef described 9 needs, shared by everyone.[[maxneef1991]] This guide helps you see what nourishes you and what you lack.",
-      "question": "Which need speaks to you?",
+      "question": "Tap an object or its name.",
       "bouton2": "Understand the idea",
       "alt_image": "9 objects on 9 linked bases: a meal, an umbrella, a deckchair, a letter, a round table, a mirror, a book, an easel, an open cage.",
       "idees_titre": "3 ideas to start",
@@ -35,9 +35,9 @@
           "An educational game, for example: you relax, you understand, you invent.[[maxneef1992]]"
         ]
       ],
-      "liste_titre": "Which need speaks to you?",
-      "liste_chapo": "Under each need, a sentence people sometimes tell themselves when it is missing. If it speaks to you, open the page.",
-      "liste_note": "The 3 groups are this guide's own choice, to help you find your way."
+      "liste_titre": "Which words sound like you?",
+      "liste_chapo": "Choose a group or browse all 9 statements. Each opens a guide.",
+      "liste_note": "The groups help you find your way. Start with any of them."
     },
     "groupes": {
       "corps": [
@@ -193,7 +193,55 @@
     "sources": {
       "titre": "Sources and method"
     },
-    "securite": "This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe)."
+    "securite": "This guide is a compass, not a diagnosis. If you are going through a difficult time, reach out to a professional or a crisis line in your country. In immediate danger, call your local emergency number (<strong>112</strong> in Europe).",
+    "lecture": {
+      "phrases": "Feelings",
+      "principal": "Main navigation",
+      "pied": "Footer links",
+      "menu": "Menu",
+      "plan": "Contents",
+      "info": "What is this menu for?",
+      "explication": "Choose a section of this page or visit another part of the guide.",
+      "situation": "Start with how I feel",
+      "carte": "The 9 objects",
+      "aide": "About this guide and help",
+      "groupe": "See the 3 needs in “{}”",
+      "signes": "See the signs",
+      "pas": "A first step",
+      "plus": {
+        "apporte": "Two more effects",
+        "signes": "Two more possible signs",
+        "nourrit": "Two more ideas",
+        "trompe": "Two more examples"
+      },
+      "courts": [
+        "Benefits",
+        "Signs",
+        "First step",
+        "Ideas",
+        "Pitfalls",
+        "Links",
+        "Sources"
+      ],
+      "retour": "Back to contents",
+      "appel": "Back to passage {} for source {}",
+      "comparer": "Compare the 5 answers",
+      "choix": "Choose a need",
+      "ouvrir": "View this need",
+      "etape": "Question {} of 3",
+      "suite": "Next question",
+      "avant": "Previous",
+      "fin": "Change need",
+      "rien": "Reflect on each question. No answers to enter.",
+      "exemple": "An example",
+      "sommaire": "All 6 sections",
+      "haut": "Start",
+      "rubrique": "In this guide",
+      "chercher": "Author, year or topic",
+      "liste": "Results",
+      "aucun": "No references found. Try a name or year.",
+      "effacer": "Clear"
+    }
   },
   "besoins": {
     "subsistance": {

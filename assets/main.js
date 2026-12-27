@@ -2,7 +2,6 @@ const root = document.documentElement;
 const darkQuery = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => (root.dataset.theme ?? (darkQuery.matches ? 'dark' : 'light')) === 'dark';
 
-// La touche est dans la barre. Sur un écran très étroit, elle est en bas de page.
 for (const button of document.querySelectorAll('.theme')) {
   button.addEventListener('click', () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';
@@ -21,19 +20,125 @@ for (const button of document.querySelectorAll('.print-grid')) {
 }
 addEventListener('afterprint', () => root.classList.remove('only-grid'));
 
-// Une définition s'ouvre sous son mot (clavier, doigt et souris : popover natif) et le suit au défilement.
-function place(def) {
-  const word = document.querySelector(`[popovertarget="${def.id}"]`).getBoundingClientRect();
-  def.style.cssText = 'margin:0;right:auto;bottom:auto';
-  const box = def.getBoundingClientRect();
-  const left = Math.max(12, Math.min(word.left, root.clientWidth - box.width - 12));
-  const below = word.bottom + 4;
-  def.style.left = `${left}px`;
-  def.style.top = `${below + box.height > innerHeight - 12 ? Math.max(12, word.top - box.height - 4) : below}px`;
+// Un seul lien accessible par besoin. Son contour et son étiquette réagissent ensemble.
+// Un glissement reste un défilement natif. Seul un clic aboutit à la fiche.
+for (const zone of document.querySelectorAll('[data-objet]')) {
+  const link = document.getElementById('objet-' + zone.dataset.objet);
+  zone.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) window.open(link.href, '_blank', 'noopener');
+    else link.click();
+  });
 }
-for (const def of document.querySelectorAll('.def')) {
-  def.addEventListener('toggle', event => { if (event.newState === 'open') place(def); });
+
+// Un lien direct vers un appel de note doit aussi marcher quand le complément est replié.
+function revealPassage() {
+  const target = document.getElementById(location.hash.slice(1));
+  const details = target?.closest('details:not([open])');
+  if (details) {
+    details.open = true;
+    target.scrollIntoView();
+  }
 }
-for (const type of ['scroll', 'resize']) {
-  addEventListener(type, () => document.querySelectorAll('.def:popover-open').forEach(place), { passive: true });
+addEventListener('hashchange', revealPassage);
+revealPassage();
+
+// L'impression comprend les exemples et les réserves, même si on n'a rien déplié à l'écran.
+let folded = [];
+addEventListener('beforeprint', () => {
+  folded = [...document.querySelectorAll('details:not([open])')];
+  for (const details of folded) details.open = true;
+});
+addEventListener('afterprint', () => {
+  for (const details of folded) details.open = false;
+  folded = [];
+});
+
+// La réflexion reste personnelle. Aucune saisie, aucun score, aucune sauvegarde.
+const choice = document.querySelector('#besoin');
+if (choice) {
+  const questions = [...document.querySelectorAll('.guidance li')];
+  const hint = document.querySelector('.hint');
+  const next = document.querySelector('.forward');
+  const previous = document.querySelector('.before');
+  const label = next.textContent;
+  let index = 0;
+  function show(step) {
+    index = step;
+    const need = choice.selectedOptions[0];
+    questions.forEach((question, i) => { question.hidden = i !== index; });
+    hint.querySelector('span').textContent = need.dataset['q' + index];
+    previous.disabled = !index;
+    next.textContent = step === questions.length - 1 ? next.dataset.fin : label;
+    const link = document.querySelector('.open-need');
+    link.href = choice.value;
+    link.textContent = need.textContent + ' · ' + link.dataset.label;
+  }
+  const link = document.querySelector('.open-need');
+  link.dataset.label = link.textContent;
+  function go(step) {
+    show(step);
+    const current = questions[index];
+    current.tabIndex = -1;
+    current.focus({ preventScroll: true });
+    current.scrollIntoView({ block: 'start' });
+  }
+  choice.addEventListener('change', () => show(0));
+  previous.addEventListener('click', () => go(index - 1));
+  next.addEventListener('click', () => {
+    if (index < questions.length - 1) go(index + 1);
+    else {
+      show(0);
+      choice.focus();
+      choice.scrollIntoView({ block: 'center' });
+    }
+  });
+  document.querySelectorAll('.exercise').forEach(element => { element.hidden = false; });
+  hint.hidden = false;
+  show(0);
+  addEventListener('pageshow', () => show(index));
+}
+
+// Chercher dans la bibliographie sans envoyer la requête. Les titres de rubrique comptent aussi.
+const search = document.querySelector('.find');
+if (search) {
+  const field = search.querySelector('input');
+  const status = search.querySelector('[role=status]');
+  const clear = search.querySelector('button');
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const sections = [...document.querySelectorAll('.refs')].map(section => ({
+    section,
+    entries: [...section.querySelectorAll('li')].map(li => ({
+      li,
+      text: normalize(section.querySelector('h2').textContent + ' ' + li.textContent),
+    })),
+  }));
+  function filter() {
+    const words = normalize(field.value).split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const {section, entries} of sections) {
+      for (const {li, text} of entries) {
+        li.hidden = !words.every(word => text.includes(word));
+        if (!li.hidden) count++;
+      }
+      section.hidden = entries.every(entry => entry.li.hidden);
+    }
+    document.querySelector('.method').hidden = Boolean(words.length);
+    document.querySelector('.toc').hidden = Boolean(words.length);
+    clear.disabled = !field.value;
+    status.textContent = words.length ? (count ? status.dataset.count + ' · ' + count : status.dataset.none) : '';
+  }
+  function reset() {
+    field.value = '';
+    filter();
+  }
+  search.hidden = false;
+  field.addEventListener('input', filter);
+  clear.addEventListener('click', () => { reset(); field.focus(); });
+  // Un lien du plan, un favori ou le retour du navigateur doit toujours atteindre sa rubrique.
+  document.addEventListener('click', e => {
+    if (field.value && e.target.closest('a[href^="#"]:not([data-lecture])')) reset();
+  });
+  addEventListener('hashchange', reset);
+  addEventListener('pageshow', filter);
+  filter();
 }

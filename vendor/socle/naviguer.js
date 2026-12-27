@@ -53,3 +53,97 @@ export function quandOnFerme(ferme) {
   veille.onclose = ferme;
   return () => veille.destroy();
 }
+
+// Lecture sur place. L'appel garde son href de secours. Une même explication peut avoir plusieurs appels.
+// Le navigateur ferme le dialogue sur Échap ou Retour système. Aucune entrée d'historique pour la consultation.
+function ouvreLecture(evenement, appel) {
+  const cadre = document.getElementById(appel.dataset.lecture);
+  if (!cadre?.showModal || cadre.open || document.querySelector('dialog[open]')) return;
+  if (appel.dataset.extrait) {
+    const source = document.getElementById(appel.dataset.extrait);
+    const titre = document.getElementById(cadre.getAttribute('aria-labelledby'));
+    const corps = cadre.querySelector('[data-contenu]');
+    if (!source || !titre || !corps) return;
+    titre.textContent = appel.getAttribute('aria-label') || appel.textContent;
+    corps.replaceChildren(...Array.from(source.childNodes, noeud => noeud.cloneNode(true)));
+    corps.querySelectorAll('[id]').forEach(noeud => noeud.removeAttribute('id'));
+  }
+  evenement.preventDefault();
+  appel.focus({ preventScroll: true });
+  cadre.showModal();
+  // Le focus d'un lien ne doit pas défiler sous la tête pendant la navigation au clavier.
+  const tete = cadre.querySelector('.fenetre-tete');
+  const veille = new ResizeObserver(() => {
+    if (tete) cadre.style.scrollPaddingBlockStart = tete.offsetHeight + 'px';
+  });
+  if (tete) veille.observe(tete);
+  cadre.scrollTop = 0;
+  cadre.addEventListener('close', () => {
+    veille.disconnect();
+    // Si un lien du plan a déplacé le focus, ne surtout pas le reprendre.
+    if (!appel.dataset.extrait || cadre.open || !appel.isConnected) return;
+    appel.focus({ preventScroll: true });
+    const passage = appel.closest('p, li, th, td') || appel;
+    passage.setAttribute('data-reprise', '');
+    setTimeout(() => passage.removeAttribute('data-reprise'), 1800);
+  }, { once: true });
+}
+
+globalThis.document?.addEventListener('click', evenement => {
+  if (evenement.defaultPrevented || evenement.button || evenement.ctrlKey || evenement.metaKey ||
+      evenement.shiftKey || evenement.altKey) return;
+  const cible = evenement.target;
+  const cadre = cible.closest?.('dialog.fenetre-lecture');
+  if (cadre) {
+    if (cible.closest('.fenetre-fermer, a[href]')) cadre.close();
+    else if (cible === cadre) {
+      const r = cadre.getBoundingClientRect();
+      if (evenement.clientX < r.left || evenement.clientX > r.right ||
+          evenement.clientY < r.top || evenement.clientY > r.bottom) cadre.close();
+    }
+    return;
+  }
+  const appel = cible.closest?.('[data-lecture]');
+  if (appel) ouvreLecture(evenement, appel);
+});
+
+// Un plan de page. Les mesures se font à la mise en page, jamais à chaque mouvement du doigt.
+// Le repère n'est pas une annonce en direct : le lecteur d'écran le lit quand la personne rejoint la barre.
+function suisLePlan(plan) {
+  const sections = [...plan.querySelectorAll('a[href^="#"]')].map(lien => ({
+    lien, section: document.getElementById(lien.hash.slice(1)),
+  })).filter(entree => entree.section);
+  const cadre = plan.closest('dialog');
+  const repere = [...document.querySelectorAll('[data-lecture]')]
+    .find(appel => appel.dataset.lecture === cadre?.id)?.querySelector('[data-repere]');
+  let seuil = 0;
+  let actif;
+  function indique() {
+    let choix = sections.findLast(entree => entree.haut <= scrollY + seuil);
+    // Deux rubriques côte à côte peuvent commencer à la même hauteur.
+    if (choix && location.hash) {
+      choix = sections.find(entree => entree.haut === choix.haut && entree.lien.hash === location.hash) || choix;
+    }
+    if (choix === actif) return;
+    actif?.lien.removeAttribute('aria-current');
+    actif = choix;
+    actif?.lien.setAttribute('aria-current', 'location');
+    if (repere) repere.textContent = actif?.lien.dataset.court || actif?.lien.textContent || '';
+  }
+  function mesure() {
+    seuil = Math.max(innerHeight / 4, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 1;
+    for (const entree of sections) {
+      entree.haut = entree.section.getClientRects().length ? entree.section.getBoundingClientRect().top + scrollY : Infinity;
+    }
+    indique();
+  }
+  const veille = new ResizeObserver(mesure);
+  veille.observe(document.body);
+  sections.forEach(entree => veille.observe(entree.section));
+  addEventListener('scroll', indique, { passive: true });
+  addEventListener('resize', mesure);
+  addEventListener('pageshow', mesure);
+  addEventListener('hashchange', mesure);
+  mesure();
+}
+globalThis.document?.querySelectorAll('[data-plan]').forEach(suisLePlan);
