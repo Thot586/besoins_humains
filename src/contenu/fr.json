@@ -17,7 +17,7 @@
     "accueil": {
       "titre": "Les 9 besoins humains",
       "chapo": "Manger, aimer, comprendre, choisir. L'économiste Manfred Max-Neef a décrit 9 besoins, partagés par tous.[[maxneef1991]] Ce guide aide à voir ce qui vous nourrit et ce qui vous manque.",
-      "bouton": "Voir les 9 besoins",
+      "question": "Quel besoin vous parle ?",
       "bouton2": "Comprendre l'idée",
       "alt_image": "9 objets posés sur 9 socles reliés entre eux : un repas, un parapluie, un transat, une lettre, une table ronde, un miroir, un livre, un chevalet, une cage ouverte.",
       "idees_titre": "3 idées pour commencer",

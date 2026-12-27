@@ -42,7 +42,9 @@ Chaque besoin a une pièce, nommée dans le champ `image` du JSON, en 2 fichiers
 - `<image>-detoure-480.webp` (480 px).
 
 `neuf-besoins.webp` est l'image de l'accueil, `neuf-besoins-vertical.webp` la même en hauteur pour le téléphone. `src/contenu/zones.json` dit où
-est chaque objet : son nom vient au survol, un clic ouvre sa page. `python3 scripts/images.py ../fenohasina-pieces` refait tout.
+est chaque objet : un clic ouvre sa page. Les 9 noms sont toujours posés sur l'image ; leur place est réglée à la main dans `NOMS`, au début de
+`scripts/build.py`. Dans une fenêtre basse, les 9 noms forment une grille avec les petites images. `python3 scripts/images.py ../fenohasina-pieces`
+refait les images et les zones.
 Le texte de remplacement de chaque pièce est dans le champ `alt_image`.
 
 ## Voir le site
