@@ -470,11 +470,15 @@ def understand(p):
 </tbody>
 </table>
 </div>'''
-    point = c['point']
+    point, application = c['point'], c['application']
     ui = p.ui
     p.entries = [('main', c['titre'], ui['haut'])] + [(x['id'], x['titre'], x['titre']) for x in c['parties']]
-    p.entries += [('point', point['titre'], point['titre']), ('limites', c['limites']['titre'], c['limites']['titre']),
-                  ('sources', p.t['besoin']['sources'], p.t['nav']['sources'])]
+    p.entries += [
+        ('application', application['titre'], application['titre']),
+        ('point', point['titre'], point['titre']),
+        ('limites', c['limites']['titre'], c['limites']['titre']),
+        ('sources', p.t['besoin']['sources'], p.t['nav']['sources']),
+    ]
     overview = ''.join(f'<li><a href="#type-{i}">{s["nom"]}</a></li>' for i, s in enumerate(c['sortes'], 1))
     options = []
     for k, b in needs.items():
@@ -507,6 +511,14 @@ def understand(p):
 </div>
 <button type="button" class="lx-touche lx-touche--pleine print-grid">{icon('print')}{point['bouton']}</button>
 </section>'''
+    practice = f'''<section data-ancre class="application part lx-carte" id="application" aria-labelledby="h-application">
+<h2 id="h-application">{p.rich(application['titre'])}</h2>
+{''.join(f'<p>{p.rich(t)}</p>' for t in application['situation'])}
+<ol>{''.join(f'<li>{p.rich(q)}</li>' for q in application['questions'])}</ol>
+<details><summary>{p.rich(application['bouton'])}</summary>
+{''.join(f'<p>{p.rich(t)}</p>' for t in application['correction'])}
+</details>
+</section>'''
     limits = f'''<section data-ancre class="text" id="limites" aria-labelledby="h-limites">
 <h2 id="h-limites">{c['limites']['titre']}</h2>
 <p>{p.rich(c['limites']['texte'])}</p>
@@ -533,6 +545,7 @@ def understand(p):
 {part(third)}
 <ol class="overview">{overview}</ol>
 {table}
+{practice}
 <p class="remember">{p.rich(c['retenir'])}</p>
 <div class="pairs">
 {check}

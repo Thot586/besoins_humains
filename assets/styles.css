@@ -562,6 +562,16 @@ li a[href^='http'] { display: inline-block; min-width: 2.75rem; padding-block: 0
   .kinds td[role='cell'].none { display: none; }
 }
 
+.application { margin-top: var(--section); }
+.application :is(p, ol) { max-width: 36em; }
+.application p { margin-block: 0.6rem; }
+.application ol { list-style: decimal; padding-inline-start: 1.5rem; }
+.application.part li { padding-inline-start: 0; }
+.application.part li::before { content: none; }
+@media print {
+  .application details::details-content { content-visibility: visible; }
+}
+
 .remember { margin-top: var(--section); padding-block: 1.5rem; border-block: 2px solid var(--brass); font: 500 clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem)/1.4 var(--police-titre); text-wrap: balance; }
 .check { margin-top: var(--section); padding: 1.75rem var(--pad) 2rem; }
 .check > p { margin-top: 0.75rem; }

@@ -182,6 +182,19 @@ async function tester(browser) {
   assert(!await el('.fenetre-dit').isVisible());
   await page.keyboard.press('Escape');
   for (const [path, mot] of [['comprendre.html', 'sur'], ['en/understand.html', 'of']]) {
+    await ouvrir(path + '#application');
+    const application = el('#application');
+    const correction = application.locator('details > p').first();
+    assert.equal(await application.locator('ol li').count(), 2);
+    assert(await el('[data-plan] [href="#application"]').count());
+    assert(!await correction.isVisible());
+    await application.locator('summary').press('Enter');
+    assert(await correction.isVisible());
+    await page.keyboard.press('Space');
+    assert(!await correction.isVisible());
+    await page.emulateMedia({media:'print'});
+    assert(await correction.isVisible());
+    await page.emulateMedia({media:'screen'});
     await ouvrir(path + '#point');
     for (let i = 0; i < 9; i++) {
       await el('#besoin').selectOption({index:i});
@@ -225,6 +238,11 @@ async function tester(browser) {
     assert.equal(await el('.step-context:visible, .hint:visible').count(), 0);
     await page.emulateMedia({media:'screen'});
     const sansScript = await browser.newPage({javaScriptEnabled:false, viewport:{width:320, height:568}});
+    await sansScript.goto(new URL(path + '#application', base).href);
+    const reponse = sansScript.locator('#application details > p').first();
+    assert(!await reponse.isVisible());
+    await sansScript.locator('#application summary').press('Enter');
+    assert(await reponse.isVisible());
     await sansScript.goto(new URL(path + '#point', base).href);
     assert.equal(await sansScript.locator('.guidance li:visible').count(), 3);
     assert.equal(await sansScript.locator('.exercise:visible, .hint:visible, .step-context:visible').count(), 0);
