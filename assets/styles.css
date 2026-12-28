@@ -65,7 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* La barre fixe : une rangée de 56 px, dès 320 px. Fond opaque : le texte passe dessous. La maison et la flèche
    (naviguer.css) ouvrent la rangée. */
-.top { background: var(--bg); border-bottom: 1px solid var(--line); }
+.top { container: entete / inline-size; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; min-height: 56px; padding-inline: 4px; gap: 4px; }
 .top a, .theme-barre { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hauteur-touche); min-width: var(--hauteur-touche); }
 /* Les touches de l'en-tête : étroites, centrées avec leur chant. */
@@ -98,13 +98,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   :root:not([data-theme='light']) .theme .sun { display: block; }
   :root:not([data-theme='light']) .theme .moon { display: none; }
 }
-@media (min-width: 32rem) {
+@container entete (min-width: 32rem) {
   :is(#lx, .luxe) .top :is(.lang, .theme-barre) { display: inline-flex; }
   .top .wrap { gap: 0.5rem; padding-inline: var(--pad); }
   .menu { gap: 0.5rem; }
   .menu .direct { padding-inline: 0.5rem; }
 }
-@media (min-width: 78rem) {
+@container entete (min-width: 78rem) {
   .top .wrap { width: min(100%, 82rem); }
   .brand { display: flex; line-height: 1.1; white-space: nowrap; }
   :is(#lx, .luxe) .top :is(.barre-accueil, .barre-retour) { padding-inline: 0.625rem; }
