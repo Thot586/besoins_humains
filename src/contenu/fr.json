@@ -172,6 +172,23 @@
         }
       ],
       "retenir": "Pensez à une activité que vous aimez. À quels besoins répond-elle pour vous ?",
+      "application": {
+        "titre": "À l’atelier de réparation",
+        "situation": [
+          "M. veut comprendre pourquoi le frein de son vélo frotte.",
+          "La personne qui anime l’atelier explique chaque étape et fait la réparation seule.",
+          "M. regarde. Il aimerait aussi essayer."
+        ],
+        "questions": [
+          "Quel besoin l’explication peut-elle nourrir ? Quel moyen est utilisé ?",
+          "Quel autre besoin M. exprime-t-il ? Que changer dans l’atelier ?"
+        ],
+        "bouton": "Voir une réponse expliquée",
+        "correction": [
+          "<strong>Compréhension.</strong> L’explication est le moyen utilisé. Elle peut aider M. à comprendre les étapes de la réparation.",
+          "<strong>Participation.</strong> M. aimerait prendre part à la réparation. La personne peut lui proposer de choisir une étape et de l’essayer avec elle. Le même atelier lui permet alors de comprendre et de participer."
+        ]
+      },
       "point": {
         "titre": "Faire le point",
         "texte": "Prenez un besoin à la fois. Il n'y a ni note ni bon résultat.",

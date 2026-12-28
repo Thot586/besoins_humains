@@ -172,6 +172,23 @@
         }
       ],
       "retenir": "Think of something you enjoy doing. Which needs does it meet for you?",
+      "application": {
+        "titre": "At the repair workshop",
+        "situation": [
+          "M. wants to understand why the brake on their bike rubs.",
+          "The workshop lead explains each step and does the repair alone.",
+          "M. watches and would like a turn."
+        ],
+        "questions": [
+          "Which need could the explanation meet? How does it do that?",
+          "What other need does M. express? What would you change in the workshop?"
+        ],
+        "bouton": "See an example answer",
+        "correction": [
+          "<strong>Understanding.</strong> The explanation is a way of meeting this need. It can help M. understand the steps of the repair.",
+          "<strong>Participation.</strong> M. would like to take part in the repair. The workshop lead could let M. choose a step and try it with them. The same workshop now gives M. a chance to understand and take part."
+        ]
+      },
       "point": {
         "titre": "Take stock",
         "texte": "Take one need at a time. There is no score and no right result.",
