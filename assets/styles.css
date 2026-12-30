@@ -65,7 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* La barre fixe : une rangée de 56 px, dès 320 px. Fond opaque : le texte passe dessous. La maison et la flèche
    (naviguer.css) ouvrent la rangée. */
-.top { container: entete / inline-size; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top { container: entete / inline-size; padding-bottom: 5px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; min-height: 56px; padding-inline: 4px; gap: 4px; }
 .top a, .theme-barre { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hauteur-touche); min-width: var(--hauteur-touche); }
 /* Les touches de l'en-tête : étroites, centrées avec leur chant. */
