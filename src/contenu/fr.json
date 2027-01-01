@@ -171,7 +171,7 @@
           "note": "Même le besoin visé n'est pas comblé."
         }
       ],
-      "retenir": "Pensez à une activité que vous aimez. À quels besoins répond-elle pour vous ?",
+      "retenir": "Quelle activité aimez-vous ? À quels besoins répond-elle ?",
       "application": {
         "titre": "À l’atelier de réparation",
         "situation": [
@@ -300,7 +300,7 @@
       "suite": "Question suivante",
       "avant": "Précédente",
       "fin": "Changer de besoin",
-      "rien": "Pensez à votre réponse. Il n’y a rien à écrire.",
+      "rien": "Vous pouvez garder votre réponse pour vous.",
       "exemple": "Voir un exemple",
       "sommaire": "Les 6 rubriques",
       "haut": "Début",
@@ -597,7 +597,7 @@
       "image": "miroir",
       "alt_image": "Un miroir ovale sur un petit meuble à tiroir. Devant, une brosse se reflète dans la glace.",
       "signe_court": "Je ne sais plus très bien qui je suis.",
-      "premier_pas": "Repensez à une décision récente dont vous êtes fier. Notez ce qui comptait pour vous à ce moment-là.",
+      "premier_pas": "De quelle décision récente êtes-vous fier ? Qu’est-ce qui comptait alors pour vous ?",
       "pourquoi": "Vous avez peut-être refusé des heures supplémentaires pour tenir une promesse faite à un proche. Qu’est-ce que ce choix dit de vous ?",
       "pistes_titre": "Autres pistes pour mieux se connaître"
     },
