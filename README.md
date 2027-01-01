@@ -45,7 +45,7 @@ menu. Le nom du besoin vient de `nom`. Conserver les identifiants `premier_pas` 
 
 La barre du haut commence par l'accueil (maison), puis le retour sur les autres pages (`vendor/socle/naviguer.css` et
 `naviguer.js`). Une page anglaise a l'accueil anglais. « Menu » mène aux passages de la page et aux autres rubriques. Au
-téléphone, il porte aussi la langue et le thème. Les notes et définitions utilisent la fenêtre de lecture du socle 0.13.0.
+téléphone, il porte aussi la langue et le thème. Les notes et définitions utilisent la fenêtre de lecture du socle.
 
 [Retrouver les 25 changements et les parcours à vérifier](docs/lecture-mobile.md).
 
